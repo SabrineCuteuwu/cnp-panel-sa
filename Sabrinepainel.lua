@@ -1,7 +1,7 @@
 -- =====================================================================
--- CNP PANEL by Sabrine uwu
--- TikTok : @sbrine._glossygal
--- Cheap price
+-- sabrine Painel | @sabrine
+-- Tiktok (alt account ): @Rebelliousdollx | off
+-- TikTok: @sbrine._glossygal sabrine
 -- =====================================================================
 
 local Players = game:GetService("Players")
@@ -20,6 +20,174 @@ local player = Players.LocalPlayer
 local pg = player:WaitForChild("PlayerGui")
 local bp = player:WaitForChild("Backpack")
 local mouse = player:GetMouse()
+
+-- @sabrine | EN: language on run | VI: chọn ngôn ngữ | BR: escolher idioma
+local LANG = "EN"
+do
+    local done = false
+    local pick = Instance.new("ScreenGui")
+    pick.Name = "CNP_LangPick"
+    pick.IgnoreGuiInset = true
+    pick.DisplayOrder = 2147483647
+    pick.ResetOnSpawn = false
+    pcall(function() pick.Parent = game:GetService("CoreGui") end)
+    if not pick.Parent then pick.Parent = pg end
+    local dim = Instance.new("Frame", pick)
+    dim.Size = UDim2.fromScale(1, 1)
+    dim.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    dim.BackgroundTransparency = 0.4
+    dim.BorderSizePixel = 0
+    local box = Instance.new("Frame", pick)
+    box.Size = UDim2.fromOffset(260, 180)
+    box.Position = UDim2.new(0.5, -130, 0.5, -90)
+    box.BackgroundColor3 = Color3.fromRGB(255, 252, 250)
+    box.BorderSizePixel = 0
+    Instance.new("UICorner", box).CornerRadius = UDim.new(0, 8)
+    local tl = Instance.new("TextLabel", box)
+    tl.Size = UDim2.new(1, -16, 0, 36)
+    tl.Position = UDim2.fromOffset(8, 8)
+    tl.BackgroundTransparency = 1
+    tl.Font = Enum.Font.GothamBold
+    tl.TextSize = 15
+    tl.TextColor3 = Color3.fromRGB(210, 40, 45)
+    tl.Text = "Language / Ngôn ngữ / Idioma"
+    local function mk(label, code, y)
+        local b = Instance.new("TextButton", box)
+        b.Size = UDim2.new(1, -24, 0, 32)
+        b.Position = UDim2.fromOffset(12, y)
+        b.BackgroundColor3 = Color3.fromRGB(210, 40, 45)
+        b.Text = label
+        b.TextColor3 = Color3.new(1, 1, 1)
+        b.Font = Enum.Font.Gotham
+        b.TextSize = 14
+        b.BorderSizePixel = 0
+        Instance.new("UICorner", b).CornerRadius = UDim.new(0, 6)
+        b.Activated:Connect(function()
+            LANG = code
+            done = true
+            pick:Destroy()
+        end)
+    end
+    mk("English (EN)", "EN", 52)
+    mk("Tiếng Việt (VI)", "VI", 92)
+    mk("Português BR", "BR", 132)
+    while not done do task.wait(0.05) end
+end
+
+local function T(en, vi, br)
+    if LANG == "VI" then return vi or en end
+    if LANG == "BR" then return br or en end
+    return en
+end
+
+-- Key gate (after language) @sabrine
+do
+    local PANEL_KEY = "SABRINE-P8LUV-MELUV"
+    local okKey = false
+    local gate = Instance.new("ScreenGui")
+    gate.Name = "CNP_KeyGate"
+    gate.IgnoreGuiInset = true
+    gate.ResetOnSpawn = false
+    gate.DisplayOrder = 2147483647
+    pcall(function() gate.Parent = game:GetService("CoreGui") end)
+    if not gate.Parent then gate.Parent = pg end
+
+    local dim = Instance.new("Frame", gate)
+    dim.Size = UDim2.fromScale(1, 1)
+    dim.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    dim.BackgroundTransparency = 0.45
+    dim.BorderSizePixel = 0
+
+    local box = Instance.new("Frame", gate)
+    box.Size = UDim2.fromOffset(280, 160)
+    box.Position = UDim2.new(0.5, -140, 0.5, -80)
+    box.BackgroundColor3 = Color3.fromRGB(18, 18, 20)
+    box.BorderSizePixel = 0
+    Instance.new("UICorner", box).CornerRadius = UDim.new(0, 10)
+    local st = Instance.new("UIStroke", box)
+    st.Color = Color3.fromRGB(50, 50, 55)
+    st.Thickness = 1
+
+    local tl = Instance.new("TextLabel", box)
+    tl.Size = UDim2.new(1, -20, 0, 28)
+    tl.Position = UDim2.fromOffset(10, 12)
+    tl.BackgroundTransparency = 1
+    tl.Font = Enum.Font.SourceSansBold
+    tl.TextSize = 16
+    tl.TextColor3 = Color3.fromRGB(245, 245, 248)
+    tl.Text = T("Enter key", "Nhập key", "Digite a key")
+
+    local boxIn = Instance.new("TextBox", box)
+    boxIn.Size = UDim2.new(1, -24, 0, 34)
+    boxIn.Position = UDim2.fromOffset(12, 48)
+    boxIn.BackgroundColor3 = Color3.fromRGB(28, 28, 32)
+    boxIn.TextColor3 = Color3.fromRGB(245, 245, 248)
+    boxIn.PlaceholderText = "Enter the key"
+    boxIn.PlaceholderColor3 = Color3.fromRGB(120, 120, 128)
+    boxIn.Font = Enum.Font.SourceSans
+    boxIn.TextSize = 15
+    boxIn.ClearTextOnFocus = false
+    boxIn.Text = ""
+    boxIn.BorderSizePixel = 0
+    Instance.new("UICorner", boxIn).CornerRadius = UDim.new(0, 6)
+
+    local err = Instance.new("TextLabel", box)
+    err.Size = UDim2.new(1, -20, 0, 18)
+    err.Position = UDim2.fromOffset(10, 86)
+    err.BackgroundTransparency = 1
+    err.Font = Enum.Font.SourceSans
+    err.TextSize = 12
+    err.TextColor3 = Color3.fromRGB(165, 55, 55)
+    err.Text = ""
+
+    local go = Instance.new("TextButton", box)
+    go.Size = UDim2.new(1, -24, 0, 34)
+    go.Position = UDim2.fromOffset(12, 110)
+    go.BackgroundColor3 = Color3.fromRGB(55, 145, 95)
+    go.TextColor3 = Color3.new(1, 1, 1)
+    go.Font = Enum.Font.SourceSansBold
+    go.TextSize = 15
+    go.Text = T("Unlock", "Mở khóa", "Desbloquear")
+    go.BorderSizePixel = 0
+    Instance.new("UICorner", go).CornerRadius = UDim.new(0, 6)
+
+    local function tryUnlock()
+        local typed = string.upper(string.gsub(boxIn.Text or "", "%s+", ""))
+        local need = string.upper(string.gsub(PANEL_KEY, "%s+", ""))
+        if typed == need then
+            okKey = true
+            gate:Destroy()
+        else
+            err.Text = T("Wrong key", "Sai key", "Key errada")
+            boxIn.Text = ""
+        end
+    end
+    go.Activated:Connect(tryUnlock)
+    boxIn.FocusLost:Connect(function(enter)
+        if enter then tryUnlock() end
+    end)
+    while not okKey do task.wait(0.05) end
+end
+
+-- UI theme early (fog + panel share) @sabrine
+local UI = {
+    -- dark gray + black panel | ON green-gray | OFF red-gray
+    bg     = Color3.fromRGB(18, 18, 20),
+    row    = Color3.fromRGB(28, 28, 32),
+    hover  = Color3.fromRGB(40, 40, 44),
+    line   = Color3.fromRGB(50, 50, 55),
+    text   = Color3.fromRGB(245, 245, 248),
+    dim    = Color3.fromRGB(160, 160, 168),
+    accent = Color3.fromRGB(55, 145, 95),   -- green + gray
+    off    = Color3.fromRGB(165, 55, 55),   -- red + gray
+    gold   = Color3.fromRGB(55, 145, 95),
+    cream  = Color3.fromRGB(18, 18, 20),
+    pine   = Color3.fromRGB(55, 145, 95),
+    font   = Enum.Font.Gotham,
+    titleFont = Enum.Font.GothamSemibold,
+    corner = 7,
+}
+
 
 -- ===== VIEWPORT / MOBILE DETECT =====
 local function getViewport()
@@ -56,7 +224,7 @@ pcall(function() RunService:UnbindFromRenderStep("CNP_Shiftlock2023") end)
 -- =====================================================================
 -- UNIFIED DRAG SYSTEM
 -- =====================================================================
-local Drag = { obj = nil, startPos = nil, startObjPos = nil, moved = false, threshold = 4 }
+local Drag = { obj = nil, startPos = nil, startObjPos = nil, moved = false, threshold = 18 }
 
 UserInputService.InputChanged:Connect(function(input)
     if not Drag.obj then return end
@@ -82,7 +250,7 @@ local function beginDrag(obj, input, threshold)
     Drag.startPos = input.Position
     Drag.startObjPos = obj.Position
     Drag.moved = false
-    Drag.threshold = threshold or 4
+    Drag.threshold = threshold or 18
 end
 
 local function makeDraggable(frame, handle, threshold)
@@ -109,20 +277,20 @@ local SPEED_SAFE_TOOLS = {
 local COOLDOWN_DURATION = 2
 local BASE_SPEED = 16
 -- SPEED (after unlock):  no flick = 45  |  flick = slider value  |  shake hard = even higher
-local SPEED_VALUE = 110       -- slider 80..300 : stable default while flicking
+local SPEED_VALUE = 80        -- slightly slower default @sabrine
 local FLICK_SENS = 1.8
 local STRAFE_MULT = 1.12      -- A/D while flicking feeds a little more into the shake
 local FORWARD_MULT = 1.05
 local SPEEDCFG = {
-    -- tuned for stable walk / less rubberband (NO AI XMAS 2023)
-    noFlick = 42,        -- base air speed when unlocked, not flicking
-    flickFullAt = 5.5,   -- need clearer flick before full slider speed
-    overAt = 26,         -- hard-shake region starts later
-    overshoot = 0.18,    -- soft extra on hard shake (was 0.40)
-    hardCap = 260,       -- hard ceiling — stable, no wild spikes
-    upTime = 0.14,       -- slower rise → less jitter
-    downTime = 0.32,     -- softer release
-    hold = 0.16,         -- hold flick a bit longer for smooth shake
+    -- balanced speed glitch (no flick)
+    noFlick = 36,
+    flickFullAt = 5.5,
+    overAt = 26,
+    overshoot = 0.10,
+    hardCap = 170,
+    upTime = 0.18,
+    downTime = 0.36,
+    hold = 0.12,
 }
 function SPEEDCFG.target(boost)
     local V = SPEED_VALUE
@@ -380,6 +548,9 @@ end
 local speedConnections = {}
 local isUnlocked = false
 local emotePlayedFirst = false
+local unlockMode = nil -- "hold" (speed1) | "unequip" (speed2) | nil
+local toolHoldStart = 0
+local SHORT_UNEQUIP = 2 -- under 2s from equip → unequip → speed2
 local lastCamYaw = nil
 local flickBoost = 0
 local smoothMouseRate = 0
@@ -398,6 +569,8 @@ local function speedDisconnectAll()
     for i = #speedConnections, 1, -1 do speedConnections[i] = nil end
     isUnlocked = false
     emotePlayedFirst = false
+    unlockMode = nil
+    toolHoldStart = 0
 end
 
 local function checkIsEmoting(humanoid)
@@ -444,6 +617,8 @@ end
 local function speedResetUnlock()
     isUnlocked = false
     emotePlayedFirst = false
+    unlockMode = nil
+    toolHoldStart = 0
     memorizedTool = nil
     memorizedToolName = nil
     flickBoost = 0
@@ -569,56 +744,35 @@ local function speedSetupCharacter(char)
         local root = char:FindFirstChild("HumanoidRootPart")
         local now = os.clock()
 
-        -- no emote / tool condition: speed is active as soon as the toggle is on
+        -- only scan anims until unlocked (less lag)
         if speedEnabled and not isUnlocked then
-            isUnlocked = true
+            isEmoting = checkIsEmoting(speedHumanoid)
+            if isEmoting then emotePlayedFirst = true end
         end
 
-        local speedOk = speedEnabled and canSpeedWithTool(currentTool)
+        if speedEnabled and not isUnlocked then
+            if currentTool and (emotePlayedFirst or isEmoting) then
+                isUnlocked = true
+                unlockMode = "hold"
+                toolHoldStart = os.clock()
+                memorizedTool = currentTool
+                memorizedToolName = currentTool.Name
+            end
+        end
+
+        local speedOk = speedEnabled and isUnlocked
             and not SPEEDCFG.gearActive(char, currentTool)
 
         if speedOk then
             if inAir then
                 landSlideUntil = 0
-                -- flick strength: fast attack, short hold, smooth release
-                do
-                    local target = renderFlickTarget
-                    local k = math.clamp(dt * 60, 0, 4)
-                    if target > flickBoost then
-                        flickBoost = flickBoost + (target - flickBoost) * (1 - 0.5 ^ k)
-                        SPD.hold = now + SPEEDCFG.hold
-                    elseif now > SPD.hold then
-                        flickBoost = math.max(target, flickBoost * math.exp(-dt * 4.8))
-                        if flickBoost < 0.2 then flickBoost = 0 end
-                    end
+                local flickAmt = renderFlickTarget or 0
+                local desired
+                if flickAmt > 6 then
+                    desired = math.clamp(SPEED_VALUE, BASE_SPEED, SPEED_VALUE)
+                else
+                    desired = 26 + (os.clock() % 1) * 4 -- ~26-30, not random() spam
                 end
-
-                local keyA = UserInputService:IsKeyDown(Enum.KeyCode.A)
-                local keyD = UserInputService:IsKeyDown(Enum.KeyCode.D)
-                local keyW = UserInputService:IsKeyDown(Enum.KeyCode.W)
-                if not (keyA or keyD or keyW) then
-                    local mdir = speedHumanoid.MoveDirection
-                    local cam = Workspace.CurrentCamera
-                    if cam and mdir.Magnitude > 0.1 then
-                        local lv = cam.CFrame:VectorToObjectSpace(mdir)
-                        if math.abs(lv.X) > 0.25 then keyA = true; keyD = true end
-                        if lv.Z < -0.25 then keyW = true end
-                    end
-                end
-
-                local boost = flickBoost
-                local keyMul = 1
-                if (keyA or keyD) and boost > 1.5 then
-                    keyMul = keyMul * (STRAFE_MULT + math.clamp(boost / 60, 0, 0.3))
-                end
-                if keyW and boost > 1.5 then
-                    keyMul = keyMul * FORWARD_MULT
-                end
-                boost = boost * keyMul
-                prevInAir = true
-
-                -- no flick -> 45 | flick -> slider value | hard shake -> higher
-                local desired = SPEEDCFG.target(boost)
                 local tConst = (desired > smoothWalkSpeed) and SPEEDCFG.upTime or SPEEDCFG.downTime
                 smoothWalkSpeed, SPD.vel = SPEEDCFG.damp(smoothWalkSpeed, desired, SPD.vel, tConst, dt)
                 if math.abs(speedHumanoid.WalkSpeed - smoothWalkSpeed) > 0.08 then
@@ -637,11 +791,11 @@ local function speedSetupCharacter(char)
                             local cur = Vector3.new(v.X, 0, v.Z)
                             local along = cur:Dot(dir)
                             if along < smoothWalkSpeed * 0.88 then
-                                local add = dir * ((smoothWalkSpeed - math.max(along, 0)) * math.clamp(dt * 3.2, 0, 0.20))
+                                local add = dir * ((smoothWalkSpeed - math.max(along, 0)) * math.clamp(dt * 2.4, 0, 0.14))
                                 local nv = cur + add
                                 -- soft cap horizontal so assist never overshoots hard
                                 local hmag = math.sqrt(nv.X * nv.X + nv.Z * nv.Z)
-                                local cap = smoothWalkSpeed * 1.05
+                                local cap = smoothWalkSpeed * 1.02
                                 if hmag > cap and hmag > 0.01 then
                                     local s = cap / hmag
                                     nv = Vector3.new(nv.X * s, 0, nv.Z * s)
@@ -711,13 +865,38 @@ local function speedSetupCharacter(char)
     table.insert(speedConnections, char.ChildAdded:Connect(function(child)
         if not child:IsA("Tool") then return end
         if not speedEnabled then return end
-        -- remember any tool after emote; unlock sticks
+        -- speed2: equip bất kỳ tool lại → mất speed
+        if unlockMode == "unequip" and isUnlocked then
+            isUnlocked = false
+            unlockMode = nil
+            emotePlayedFirst = false
+            toolHoldStart = 0
+            return
+        end
+        -- emote + tool → speed1 (cầm lâu vẫn speed1)
         if emotePlayedFirst or isEmoting then
             memorizedTool = child
             memorizedToolName = child.Name
             isUnlocked = true
-        elseif isUnlocked then
+            unlockMode = "hold"
+            toolHoldStart = os.clock()
+        elseif isUnlocked and unlockMode == "hold" then
             memorizedTool = child
+            toolHoldStart = os.clock()
+        end
+    end))
+    table.insert(speedConnections, char.ChildRemoved:Connect(function(child)
+        if not child:IsA("Tool") then return end
+        if not speedEnabled then return end
+        local held = toolHoldStart > 0 and (os.clock() - toolHoldStart) or 999
+        -- dưới 2s: emote + cầm + unequip → speed2
+        if (emotePlayedFirst or unlockMode == "hold") and held < SHORT_UNEQUIP then
+            isUnlocked = true
+            unlockMode = "unequip"
+            toolHoldStart = 0
+        elseif unlockMode == "hold" then
+            -- cầm lâu rồi bỏ: vẫn speed1 (hold), không đổi sang speed2
+            toolHoldStart = 0
         end
     end))
 
@@ -749,11 +928,6 @@ local function doClimbLaunch()
         return
     end
     local power = LAUNCH_SPEED + math.random(0, 25)
-    local flicking = (renderFlickTarget and renderFlickTarget > 6)
-        or (flickBoost and flickBoost > 6)
-    if flicking then
-        power = LAUNCH_FLICK + math.random(0, 30)
-    end
     power = math.clamp(power, 120, LAUNCH_MAX)
 
     local bv = Instance.new("BodyVelocity")
@@ -836,7 +1010,7 @@ local LS = {
     MinWidth = 40, MinHeight = 30,
     CornerRadius = 4,
     MaxBubbles = 3, BubbleTime = 10, OldBubbleTime = 5, FadeTime = 0.5,
-    NewBubbleTransparency = 0, OldBubbleTransparency = 0.4,
+    NewBubbleTransparency = 0.01, OldBubbleTransparency = 0.01,
     HeadGap = 0.45,
     MaxDistance = 100, FarDistance = 40, ScaleStart = 15, MinScale = 0.6,
     Gap = 4,
@@ -847,10 +1021,11 @@ local LS = {
     -- (+Z = behind head, -Z = in front of face)
     -- Stack like reference pic: mic on top, chat under it (above head)
     ChatOffset = Vector3.new(0, 0.45, 0),
-    MicOffset  = Vector3.new(0, 1.5, 0),
-    MicCornerRadius = 7, MicHeight = 1.5, MicTailSize = 10,
+    MicOffset  = Vector3.new(0, 2.5, 0), -- studs above head center @sabrine
+    -- @sabrine mic: bubble 36x36, icon 20x20, pad 8, corner 11
+    MicCornerRadius = 11, MicHeight = 1.5, MicTailSize = 8,
     MicDecal = "rbxasset://textures/ui/VoiceChat/Muted.png",
-    MicX = 0, MicY = 0, MicSize = 32,
+    MicX = 0, MicY = 0, MicSize = 36, MicIconSize = 20,
 }
 LS.Padding_X = 10
 LS.Padding_Y = 4
@@ -891,28 +1066,30 @@ local function clearPlayerGui(plr)
 end
 
 local function createTail(parent, yOffset, zIndex)
+    -- classic pointed tail (no clip so tip visible) @sabrine
     local tailHolder = Instance.new("Frame")
     tailHolder.Name = "TailHolder"
     tailHolder.Size = UDim2.fromOffset(LS.TailSize, LS.TailProtrusion)
     tailHolder.AnchorPoint = Vector2.new(0.5, 0)
     tailHolder.Position = UDim2.new(0.5, LS.TailOffsetX, 0, yOffset + LS.TailOffsetY)
     tailHolder.BackgroundTransparency = 1
-    tailHolder.ClipsDescendants = true
+    tailHolder.ClipsDescendants = false -- keep pointed tip
     tailHolder.ZIndex = zIndex + LS.TailOffsetZ
     tailHolder.Parent = parent
 
     local diamond = Instance.new("Frame")
     diamond.Name = "Diamond"
-    diamond.Size = UDim2.fromOffset(LS.TailSize, LS.TailSize)
+    -- smaller diamond = sharper tip under bubble
+    local ds = math.floor(LS.TailSize * 0.55)
+    diamond.Size = UDim2.fromOffset(ds, ds)
     diamond.AnchorPoint = Vector2.new(0.5, 0.5)
-    diamond.Position = UDim2.new(0.5, 0, 0, 0)
+    diamond.Position = UDim2.new(0.5, 0, 0, 2)
     diamond.Rotation = 45
     diamond.BackgroundColor3 = Color3.new(1, 1, 1)
-    diamond.BackgroundTransparency = LS.NewBubbleTransparency
+    diamond.BackgroundTransparency = 0
     diamond.BorderSizePixel = 0
     diamond.ZIndex = tailHolder.ZIndex
     diamond.Parent = tailHolder
-    Instance.new("UICorner", diamond).CornerRadius = UDim.new(0, 2)
 
     return tailHolder, diamond
 end
@@ -976,41 +1153,49 @@ local function rebuildBubbles(plr)
         local age = #data - index
         local wrapper = Instance.new("Frame")
         wrapper.Name = "Row"
+        -- space for classic tail under newest bubble @sabrine
         wrapper.Size = UDim2.fromOffset(b.width, b.height + (age == 0 and LS.TailProtrusion or 0))
         wrapper.LayoutOrder = index; wrapper.BackgroundTransparency = 1
-        wrapper.BorderSizePixel = 0; wrapper.Parent = stack
+        wrapper.BorderSizePixel = 0; wrapper.ClipsDescendants = false
+        wrapper.Parent = stack
 
+        -- @sabrine | tin1 = 0 | tin2 = +0.25 | tin3 = +0.50
+        local ageAlpha = (age == 0 and 0) or (age == 1 and 0.08) or 0.18 -- soft fade bubble chat @sabrine
         local frame = Instance.new("Frame")
-        frame.Name = "Bubble"; frame.Size = UDim2.fromOffset(b.width, b.height)
+        frame.Name = "Bubble"
+        frame.Size = UDim2.fromOffset(b.width, b.height)
         frame.BackgroundColor3 = Color3.new(1, 1, 1)
-        frame.BackgroundTransparency = LS.NewBubbleTransparency
-        frame.BorderSizePixel = 0; frame.ZIndex = 2
-        frame:SetAttribute("BubbleID", b.id); frame.Parent = wrapper
+        frame.BackgroundTransparency = ageAlpha
+        frame.BorderSizePixel = 0
+        frame.ZIndex = 10
+        frame.ClipsDescendants = false
+        frame:SetAttribute("BubbleID", b.id)
+        frame.Parent = wrapper
         b.frame = frame
         Instance.new("UICorner", frame).CornerRadius = UDim.new(0, LS.CornerRadius)
 
-        local pad = Instance.new("UIPadding")
-        pad.PaddingTop = UDim.new(0, LS.Padding_Y); pad.PaddingBottom = UDim.new(0, LS.Padding_Y)
-        pad.PaddingLeft = UDim.new(0, LS.Padding_X); pad.PaddingRight = UDim.new(0, LS.Padding_X)
-        pad.Parent = frame
-
         local label = Instance.new("TextLabel")
-        label.Name = "Message"; label.BackgroundTransparency = 1; label.BorderSizePixel = 0
-        label.Size = UDim2.fromScale(1, 1); label.Text = b.text; label.Font = LS.Font
-        label.TextSize = LS.TextSize; label.TextColor3 = LS.TextColor
-        label.TextWrapped = true; label.TextXAlignment = Enum.TextXAlignment.Center
-        label.TextYAlignment = Enum.TextYAlignment.Center; label.ZIndex = 3; label.Parent = frame
+        label.Name = "Message"
+        label.BackgroundTransparency = 1
+        label.BorderSizePixel = 0
+        label.Size = UDim2.fromScale(1, 1)
+        label.Text = b.text
+        label.Font = LS.Font
+        label.TextSize = LS.TextSize
+        label.TextColor3 = Color3.fromRGB(50, 50, 50)
+        label.TextTransparency = ageAlpha
+        label.TextWrapped = true
+        label.TextXAlignment = Enum.TextXAlignment.Center
+        label.TextYAlignment = Enum.TextYAlignment.Center
+        label.ZIndex = 20
+        label.Parent = frame
+        local pad = Instance.new("UIPadding", frame)
+        pad.PaddingTop = UDim.new(0, LS.Padding_Y)
+        pad.PaddingBottom = UDim.new(0, LS.Padding_Y)
+        pad.PaddingLeft = UDim.new(0, LS.Padding_X)
+        pad.PaddingRight = UDim.new(0, LS.Padding_X)
 
-        if age >= 1 then
-            local overlay = Instance.new("Frame")
-            overlay.Name = "WhiteOverlay"; overlay.Size = UDim2.fromScale(1, 1)
-            overlay.BackgroundColor3 = Color3.new(1, 1, 1)
-            overlay.BackgroundTransparency = LS.OldBubbleTransparency
-            overlay.BorderSizePixel = 0; overlay.ZIndex = 5; overlay.Parent = frame
-            Instance.new("UICorner", overlay).CornerRadius = UDim.new(0, LS.CornerRadius)
-            label.TextTransparency = LS.OldBubbleTransparency
-        end
-
+        -- classic tail under bubble (diamond) — only newest
         if age == 0 then
             b.tailHolder, b.tailDiamond = createTail(wrapper, b.height, 1)
         end
@@ -1089,6 +1274,8 @@ local function addBubble(plr, text)
     end)
 end
 
+local classicBubbleLoaded = false
+
 local function destroyOldChat()
     pcall(function() RunService:UnbindFromRenderStep("CNP_ChatBubblePositions") end)
     for _, c in ipairs(chatConnections) do
@@ -1100,35 +1287,86 @@ local function destroyOldChat()
     end
     for k in pairs(playerBubbles) do playerBubbles[k] = nil end
     if chatGui then chatGui:Destroy(); chatGui = nil end
+    -- restore modern bubble if classic path was used
     pcall(function() TextChatService.BubbleChatConfiguration.Enabled = true end)
+    pcall(function()
+        local g = pg:FindFirstChild("Chat")
+        if g then g:Destroy() end
+    end)
+    classicBubbleLoaded = false
 end
 
 local function initOldChat()
-    if chatGui then return end
-    pcall(function() TextChatService.BubbleChatConfiguration.Enabled = false end)
+    if classicBubbleLoaded or chatGui then return end
+    -- old chat (classic bubble) @sabrine — no year label
+    -- keep full modern chat window, hide 2026 bubble, load classic bubbles
+    pcall(function()
+        TextChatService.ChatWindowConfiguration.Enabled = true
+        TextChatService.ChatInputBarConfiguration.Enabled = true
+        TextChatService.BubbleChatConfiguration.Enabled = false
+    end)
+    pcall(function()
+        game:GetService("Chat").BubbleChatEnabled = true
+    end)
 
+    local okClassic = pcall(function()
+        local objs = game:GetObjects("rbxassetid://122252029612413")
+        if objs and objs[1] then objs[1].Parent = Workspace end
+        local rbxmSuite = loadstring(game:HttpGet(
+            "https://raw.githubusercontent.com/yeku/forks/refs/heads/main/Scripts/RBXMSuite.luau"
+        ))()
+        task.wait()
+        rbxmSuite.launch("rbxassetid://111872120766790", {
+            runscripts = true,
+            deferred = true,
+            nocache = false,
+            nocirculardeps = true,
+            debug = false,
+            verbose = false,
+        })
+    end)
+
+    if okClassic then
+        classicBubbleLoaded = true
+        task.spawn(function()
+            local chatGuiOld = pg:WaitForChild("Chat", 10)
+            if chatGuiOld then
+                local frame = chatGuiOld:FindFirstChild("Frame")
+                if frame then frame.Visible = false end
+            end
+        end)
+        -- keep modern bubble disabled while active
+        task.spawn(function()
+            while classicBubbleLoaded do
+                pcall(function() TextChatService.BubbleChatConfiguration.Enabled = false end)
+                pcall(function() game:GetService("Chat").BubbleChatEnabled = true end)
+                task.wait(3)
+            end
+        end)
+        return
+    end
+
+    -- fallback: custom bubble stack (if classic load fails)
+    pcall(function() TextChatService.BubbleChatConfiguration.Enabled = false end)
+    pcall(function() game:GetService("Chat").BubbleChatEnabled = false end)
     local previous = pg:FindFirstChild("Old2023ChatGui")
     if previous then previous:Destroy() end
-
     chatGui = Instance.new("ScreenGui")
     chatGui.Name = "Old2023ChatGui"
     chatGui.ResetOnSpawn = false
     chatGui.IgnoreGuiInset = true
     chatGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-    chatGui.DisplayOrder = 10 -- chat behind mic
+    chatGui.DisplayOrder = 1000
     chatGui.Parent = pg
-
     table.insert(chatConnections, TextChatService.MessageReceived:Connect(function(message)
         if not message.TextSource then return end
         local plr = Players:GetPlayerByUserId(message.TextSource.UserId)
         if plr then addBubble(plr, message.Text) end
     end))
-
     table.insert(chatConnections, Players.PlayerRemoving:Connect(function(plr)
         playerBubbles[plr] = nil
         clearPlayerGui(plr)
     end))
-
     local bubbleRP = RaycastParams.new()
     bubbleRP.FilterType = Enum.RaycastFilterType.Exclude
     bubbleRP.IgnoreWater = true
@@ -1139,7 +1377,6 @@ local function initOldChat()
         local cameraPos = camera.CFrame.Position
         local vp = camera.ViewportSize
         local margin = 200
-
         for plr, data in pairs(playerBubbles) do
             local container = getContainer(plr)
             if container and #data > 0 then
@@ -1147,38 +1384,32 @@ local function initOldChat()
                 if not head then
                     container.Visible = false
                 else
-                    -- use head CFrame so shiftlock / CameraOffset stays accurate
                     local headPos = head.CFrame.Position
                     local distance = (cameraPos - headPos).Magnitude
-                    local visibleThroughWall = true
+                    local blockedByWall = false
                     if distance <= LS.MaxDistance then
                         local filter = { camera }
-                        if plr.Character then table.insert(filter, plr.Character) end
-                        if player.Character then table.insert(filter, player.Character) end
+                        for _, p2 in ipairs(Players:GetPlayers()) do
+                            if p2.Character then table.insert(filter, p2.Character) end
+                        end
                         bubbleRP.FilterDescendantsInstances = filter
                         local direction = headPos - cameraPos
-                        local hit = Workspace:Raycast(cameraPos, direction, bubbleRP)
-                        if hit then
-                            visibleThroughWall = false
+                        if direction.Magnitude > 0.05 then
+                            local hit = Workspace:Raycast(cameraPos, direction, bubbleRP)
+                            if hit then blockedByWall = true end
                         end
                     end
-
-                    if distance > LS.MaxDistance or not visibleThroughWall then
+                    if distance > LS.MaxDistance or blockedByWall then
                         container.Visible = false
                     else
-                        -- local XYZ on head (ChatOffset): Y height, -Z in front
                         local worldPos = head.CFrame:PointToWorldSpace(
                             Vector3.new(LS.ChatOffset.X, head.Size.Y / 2 + LS.ChatOffset.Y, LS.ChatOffset.Z)
                         )
-                        local sp, onScreen = camera:WorldToViewportPoint(worldPos)
+                        local sp = camera:WorldToViewportPoint(worldPos)
                         if sp.Z > 0 and sp.X > -margin and sp.X < vp.X + margin
                            and sp.Y > -margin and sp.Y < vp.Y + margin then
                             container.Visible = true
-                            -- floor to whole pixels — reduces shiftlock “lệch” jitter
-                            container.Position = UDim2.fromOffset(
-                                math.floor(sp.X + 0.5),
-                                math.floor(sp.Y + 0.5)
-                            )
+                            container.Position = UDim2.fromOffset(math.floor(sp.X + 0.5), math.floor(sp.Y + 0.5))
                             local t = (distance - LS.ScaleStart) / (LS.MaxDistance - LS.ScaleStart)
                             local scale = math.clamp(1 - t * (1 - LS.MinScale), LS.MinScale, 1)
                             local us = container:FindFirstChild("DistanceScale")
@@ -1199,78 +1430,162 @@ local function initOldChat()
 end
 
 -- =====================================================================
--- MICROPHONE
+-- MICROPHONE @sabrine
+-- EN: Classic voice chat bubble
+-- VI: Bong bóng mic voice chat cổ điển
+-- BR: Balão clássico de microfone
 -- =====================================================================
+
 local function destroyMic()
-    pcall(function() RunService:UnbindFromRenderStep("CNP_ChatMicPosition") end)
-    if micGui then micGui:Destroy(); micGui = nil end
+    pcall(function()
+        RunService:UnbindFromRenderStep("CNP_ChatMicPosition")
+    end)
+
+    if micGui then
+        micGui:Destroy()
+        micGui = nil
+    end
+
     micFrame = nil
 end
 
 local function initMic()
     if micGui then return end
+
     micGui = Instance.new("ScreenGui")
     micGui.Name = "CNP_MicGui"
     micGui.ResetOnSpawn = false
     micGui.IgnoreGuiInset = true
     micGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-    micGui.DisplayOrder = 15 -- mic overlay in front of chat bubble
+    micGui.DisplayOrder = 1001
     micGui.Parent = pg
 
+    -- MIC FRAME
+    -- Body: 36x36
+    -- Tail: 10x6
     micFrame = Instance.new("Frame")
     micFrame.Name = "MicBubble"
     micFrame.AnchorPoint = Vector2.new(0.5, 1)
-    micFrame.Size = UDim2.fromOffset(LS.MicSize, LS.MicSize)
+    micFrame.Size = UDim2.fromOffset(36, 42)
     micFrame.BackgroundTransparency = 1
-    micFrame.ZIndex = 100; micFrame.Visible = false; micFrame.Parent = micGui
+    micFrame.BorderSizePixel = 0
+    micFrame.ZIndex = 100
+    micFrame.Visible = false
+    micFrame.ClipsDescendants = false
+    micFrame.Parent = micGui
 
-    local us = Instance.new("UIScale"); us.Name = "DistanceScale"; us.Parent = micFrame
+    -- DISTANCE SCALE
+    local us = Instance.new("UIScale")
+    us.Name = "DistanceScale"
+    us.Scale = 1
+    us.Parent = micFrame
 
+    -- BODY
     local body = Instance.new("Frame")
-    body.Name = "Body"; body.Size = UDim2.fromScale(1, 1)
-    body.BackgroundColor3 = Color3.new(1, 1, 1)
-    body.BorderSizePixel = 0; body.ZIndex = 2; body.Parent = micFrame
-    Instance.new("UICorner", body).CornerRadius = UDim.new(0, LS.MicCornerRadius)
+    body.Name = "Body"
+    body.Position = UDim2.fromOffset(0, 0)
+    body.Size = UDim2.fromOffset(36, 36)
+    body.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    body.BackgroundTransparency = 0
+    body.BorderSizePixel = 0
+    body.ZIndex = 2
+    body.Parent = micFrame
 
-    local tail = Instance.new("Frame")
-    tail.Name = "Tail"; tail.Size = UDim2.fromOffset(LS.MicTailSize, LS.MicTailSize)
-    tail.AnchorPoint = Vector2.new(0.5, 0.5)
-    tail.Position = UDim2.new(0.5, 0, 1, -2); tail.Rotation = 45  -- đuôi mic xuống nhẹ
-    tail.BackgroundColor3 = Color3.new(1, 1, 1)
-    tail.BorderSizePixel = 0; tail.ZIndex = 1; tail.Parent = micFrame
-    Instance.new("UICorner", tail).CornerRadius = UDim.new(0, 1)
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(0, 10)
+    corner.Parent = body
 
+    -- MICROPHONE ICON
     local img = Instance.new("ImageLabel")
-    img.Name = "MicIcon"; img.Size = UDim2.fromScale(0.65, 0.65)
-    img.Position = UDim2.fromScale(0.5, 0.5)
+    img.Name = "MicIcon"
+    img.BackgroundTransparency = 1
+    img.BorderSizePixel = 0
+    img.Image = LS.MicDecal
+    img.ScaleType = Enum.ScaleType.Fit
     img.AnchorPoint = Vector2.new(0.5, 0.5)
-    img.BackgroundTransparency = 1; img.Image = LS.MicDecal
-    img.ScaleType = Enum.ScaleType.Fit; img.ZIndex = 3; img.Parent = body
+    img.Position = UDim2.fromOffset(18, 18)
+    img.Size = UDim2.fromOffset(20, 20)
+    img.ZIndex = 3
+    img.Parent = body
 
-    RunService:BindToRenderStep("CNP_ChatMicPosition",
-        Enum.RenderPriority.Camera.Value + 6, function()
-        local camera = Workspace.CurrentCamera
-        if not camera or not micFrame then return end
-        local head = getHead(player)
-        if not head then micFrame.Visible = false; return end
-        local headPos = head.CFrame.Position
-        local distance = (camera.CFrame.Position - headPos).Magnitude
-        -- same height as chat bubble (shared Y)
-        local worldPos = head.CFrame:PointToWorldSpace(
-            Vector3.new(LS.MicOffset.X, head.Size.Y / 2 + LS.MicOffset.Y, LS.MicOffset.Z)
-        )
-        local sp = camera:WorldToViewportPoint(worldPos)
-        if sp.Z <= 0 or distance > LS.MaxDistance then micFrame.Visible = false; return end
-        local t = (distance - LS.ScaleStart) / (LS.MaxDistance - LS.ScaleStart)
-        local scale = math.clamp(1 - t * (1 - LS.MinScale), LS.MinScale, 1)
-        micFrame.Visible = true
-        local s = micFrame:FindFirstChild("DistanceScale")
-        if s then s.Scale = scale end
-        micFrame.Position = UDim2.fromOffset(
-            math.floor(sp.X + LS.MicX * scale + 0.5),
-            math.floor(sp.Y - LS.MicY * scale + 0.5)
-        )
-    end)
+    -- CLASSIC TAIL
+    local micTail = Instance.new("Frame")
+    micTail.Name = "MicTail"
+    micTail.Size = UDim2.fromOffset(10, 10)
+    micTail.AnchorPoint = Vector2.new(0.5, 0.5)
+    micTail.Position = UDim2.fromOffset(18, 34)
+    micTail.Rotation = 45
+    micTail.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    micTail.BackgroundTransparency = 0
+    micTail.BorderSizePixel = 0
+    micTail.ZIndex = 1
+    micTail.Parent = micFrame
+
+    -- POSITION UPDATE
+    RunService:BindToRenderStep(
+        "CNP_ChatMicPosition",
+        Enum.RenderPriority.Camera.Value + 6,
+        function()
+            local camera = Workspace.CurrentCamera
+
+            if not camera or not micFrame then
+                return
+            end
+
+            local head = getHead(player)
+
+            if not head then
+                micFrame.Visible = false
+                return
+            end
+
+            local headPos = head.Position
+            local distance = (camera.CFrame.Position - headPos).Magnitude
+
+            -- 3D OFFSET (X / Y / Z)
+            local worldPos = head.CFrame:PointToWorldSpace(
+                LS.MicOffset
+            )
+
+            local screenPos = camera:WorldToViewportPoint(worldPos)
+
+            if screenPos.Z <= 0 or distance > LS.MaxDistance then
+                micFrame.Visible = false
+                return
+            end
+
+            -- DISTANCE SCALE
+            local denom = math.max(
+                LS.MaxDistance - LS.ScaleStart,
+                0.001
+            )
+
+            local t = (distance - LS.ScaleStart) / denom
+
+            local scale = math.clamp(
+                1 - t * (1 - LS.MinScale),
+                LS.MinScale,
+                1
+            )
+
+            micFrame.Visible = true
+
+            local distanceScale = micFrame:FindFirstChild("DistanceScale")
+
+            if distanceScale then
+                distanceScale.Scale = scale
+            end
+
+            -- SCREEN POSITION X / Y
+            local offsetX = (LS.MicX or 0) * scale
+            local offsetY = (LS.MicY or 0) * scale
+
+            micFrame.Position = UDim2.fromOffset(
+                math.floor(screenPos.X + offsetX + 0.5),
+                math.floor(screenPos.Y - offsetY + 0.5)
+            )
+        end
+    )
 end
 
 -- =====================================================================
@@ -1414,39 +1729,39 @@ do
     fogFrame.Size = UDim2.new(0, fw, 0, fh)
     fogFrame.Position = UDim2.new(0.5, -fw/2, 0.5, -fh/2)
 end
-fogFrame.BackgroundColor3 = Color3.fromRGB(232, 244, 252)
+fogFrame.BackgroundColor3 = UI.bg
 fogFrame.BorderSizePixel = 0; fogFrame.Active = true
 Instance.new("UICorner", fogFrame).CornerRadius = UDim.new(0, 12)
 applyGlass(fogFrame, 0.12)
 
 local fogStroke = Instance.new("UIStroke", fogFrame)
-fogStroke.Color = Color3.fromRGB(200, 160, 70); fogStroke.Thickness = 2
+fogStroke.Color = UI.line; fogStroke.Thickness = 1
 
 local fogTop = Instance.new("Frame", fogFrame)
 fogTop.Size = UDim2.new(1, 0, 0, 45)
-fogTop.BackgroundColor3 = Color3.fromRGB(200, 225, 245)
+fogTop.BackgroundColor3 = UI.row
 fogTop.BorderSizePixel = 0
 Instance.new("UICorner", fogTop).CornerRadius = UDim.new(0, 12)
-fogTop.BackgroundTransparency = 0.3
+fogTop.BackgroundTransparency = 0
 makeDraggable(fogFrame, fogTop)
 
 local topFix = Instance.new("Frame", fogTop)
 topFix.Size = UDim2.new(1, 0, 0, 15)
 topFix.Position = UDim2.new(0, 0, 0.5, 0)
 topFix.BackgroundColor3 = fogTop.BackgroundColor3
-topFix.BackgroundTransparency = 0.3
+topFix.BackgroundTransparency = 0
 topFix.BorderSizePixel = 0; topFix.ZIndex = 2
 
 local fogTitle = Instance.new("TextLabel", fogTop)
 fogTitle.Size = UDim2.new(1, -70, 1, 0); fogTitle.Position = UDim2.new(0, 15, 0, 0)
 fogTitle.BackgroundTransparency = 1; fogTitle.Text = "FOG"
-fogTitle.TextColor3 = Color3.fromRGB(240, 200, 100); fogTitle.Font = Enum.Font.FredokaOne
+fogTitle.TextColor3 = UI.text; fogTitle.Font = UI.titleFont
 fogTitle.TextSize = 20; fogTitle.TextXAlignment = Enum.TextXAlignment.Left; fogTitle.ZIndex = 3
 
 local sig = Instance.new("TextLabel", fogFrame)
 sig.Size = UDim2.new(1, -20, 0, 20); sig.Position = UDim2.new(0, 10, 1, -25)
 sig.BackgroundTransparency = 1; sig.Text = "winter"
-sig.TextColor3 = Color3.fromRGB(200,140,165); sig.Font = Enum.Font.BuilderSans
+sig.TextColor3 = UI.dim; sig.Font = UI.font
 sig.TextSize = 10; sig.TextXAlignment = Enum.TextXAlignment.Right
 
 local fogScroll = Instance.new("ScrollingFrame", fogFrame)
@@ -1461,10 +1776,10 @@ fogLayout.Padding = UDim.new(0, 8); fogLayout.SortOrder = Enum.SortOrder.LayoutO
 local function fogButton(text)
     local b = Instance.new("TextButton", fogScroll)
     b.Size = UDim2.new(1, 0, 0, 35)
-    b.BackgroundColor3 = Color3.fromRGB(210, 230, 248)
-    b.BackgroundTransparency = 0.1
-    b.Text = text; b.TextColor3 = Color3.fromRGB(100,60,85)
-    b.Font = Enum.Font.FredokaOne; b.TextSize = 14; b.BorderSizePixel = 0
+    b.BackgroundColor3 = UI.row
+    b.BackgroundTransparency = 0
+    b.Text = text; b.TextColor3 = UI.text
+    b.Font = UI.font; b.TextSize = 14; b.BorderSizePixel = 0
     Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
     return b
 end
@@ -1479,12 +1794,12 @@ colorBtn.Activated:Connect(function()
 end)
 
 fogToggleBtn = fogButton("Fog: Disabled")
-fogToggleBtn.BackgroundColor3 = Color3.fromRGB(240,150,170)
+fogToggleBtn.BackgroundColor3 = UI.off
 fogToggleBtn.TextColor3 = Color3.new(1,1,1)
 fogToggleBtn.Activated:Connect(function()
     FOG.enabled = not FOG.enabled
     fogToggleBtn.Text = FOG.enabled and "Fog: Enabled" or "Fog: Disabled"
-    fogToggleBtn.BackgroundColor3 = FOG.enabled and Color3.fromRGB(130,220,160)
+    fogToggleBtn.BackgroundColor3 = FOG.enabled and UI.accent
         or Color3.fromRGB(240,150,170)
     applyFog()
 end)
@@ -1576,7 +1891,7 @@ fogIconGui.DisplayOrder = 2147483647; fogIconGui.Parent = pg; fogIconGui.Enabled
 local fogIcon = Instance.new("ImageButton", fogIconGui)
 fogIcon.Size = UDim2.fromOffset(50, 50)
 fogIcon.Position = UDim2.new(0.03, 0, 0.4, 0)
-fogIcon.BackgroundColor3 = Color3.fromRGB(200, 225, 245)
+fogIcon.BackgroundColor3 = UI.row
 fogIcon.Image = "rbxthumb://type=Asset&id=988116310&w=420&h=420"
 fogIcon.ScaleType = Enum.ScaleType.Fit; fogIcon.Active = true
 Instance.new("UICorner", fogIcon).CornerRadius = UDim.new(1, 0)
@@ -1685,24 +2000,7 @@ end
 -- =====================================================================
 -- UI HELPERS
 -- =====================================================================
-local UI = {
-    -- NO AI XMAS 2023 · handcrafted Christmas card palette
-    -- deep pine night · cream ink · christmas red · champagne gold
-    bg     = Color3.fromRGB(26, 34, 28),
-    row    = Color3.fromRGB(36, 46, 38),
-    hover  = Color3.fromRGB(46, 58, 48),
-    line   = Color3.fromRGB(120, 95, 60),
-    text   = Color3.fromRGB(245, 240, 228),
-    dim    = Color3.fromRGB(155, 145, 125),
-    accent = Color3.fromRGB(155, 42, 48),
-    off    = Color3.fromRGB(32, 40, 34),
-    gold   = Color3.fromRGB(200, 168, 95),
-    cream  = Color3.fromRGB(245, 240, 228),
-    pine   = Color3.fromRGB(45, 85, 55),
-    font   = Enum.Font.Gotham,          -- clear body
-    titleFont = Enum.Font.GothamBold,   -- clear title
-    corner = 6,
-}
+-- UI already defined early @sabrine
 
 local function softTween(obj, props, t)
     TweenService:Create(obj, TweenInfo.new(t or 0.18,
@@ -1802,11 +2100,11 @@ function UI.toggle(parent, order, text, initial, callback)
     local state = initial and true or false
     local onCol  = UI.accent
     local offCol = UI.off
-    local onHover  = Color3.fromRGB(180, 55, 58)
-    local offHover = UI.hover
+    local onHover  = Color3.fromRGB(70, 160, 105)
+    local offHover = Color3.fromRGB(185, 70, 70)
 
     local b = Instance.new("TextButton")
-    b.Size = UDim2.new(1, 0, 0, isMobile and 30 or 32)
+    b.Size = UDim2.new(1, 0, 0, isMobile and 34 or 36)
     b.LayoutOrder = order
     b.BackgroundTransparency = 0
     b.BorderSizePixel = 0
@@ -1814,11 +2112,7 @@ function UI.toggle(parent, order, text, initial, callback)
     b.Text = ""
     b.Active = true
     b.Selectable = false
-    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 6)
-    local stroke = Instance.new("UIStroke", b)
-    stroke.Color = UI.line
-    stroke.Thickness = 1
-    stroke.Transparency = 0.5
+    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
 
     local lbl = Instance.new("TextLabel", b)
     lbl.BackgroundTransparency = 1
@@ -1827,22 +2121,28 @@ function UI.toggle(parent, order, text, initial, callback)
     lbl.TextSize = 14
     lbl.TextXAlignment = Enum.TextXAlignment.Center
     lbl.TextYAlignment = Enum.TextYAlignment.Center
-    lbl.Text = text
     lbl.TextTruncate = Enum.TextTruncate.AtEnd
     lbl.Active = false
     lbl.ZIndex = 2
+    lbl.TextColor3 = Color3.new(1, 1, 1)
+
+    local function statusWord()
+        if state then
+            return T("ON", "Bật", "Ativado")
+        end
+        return T("OFF", "Tắt", "Desativado")
+    end
 
     local function paint()
         b.BackgroundColor3 = state and onCol or offCol
-        b.BackgroundTransparency = state and 0.05 or 0.15
-        lbl.TextColor3 = state and Color3.fromRGB(250, 246, 242) or UI.dim
-        stroke.Transparency = state and 0.35 or 0.55
+        b.BackgroundTransparency = 0
+        lbl.Text = text .. ": " .. statusWord()
+        lbl.TextColor3 = Color3.new(1, 1, 1)
     end
     paint()
 
     b.MouseEnter:Connect(function()
         b.BackgroundColor3 = state and onHover or offHover
-        b.BackgroundTransparency = 0.02
     end)
     b.MouseLeave:Connect(function()
         paint()
@@ -2064,9 +2364,9 @@ mainGui.Enabled = true
 local mainFrame = Instance.new("Frame", mainGui)
 do
     local vp = getViewport()
-    -- bigger panel
-    local mw = isMobile and math.clamp(math.floor(vp.X * 0.42), 280, 360) or 400
-    local mh = isMobile and math.max(360, math.floor(vp.Y - 30)) or 680
+    -- @sabrine | EN: long rectangle | VI: bảng chữ nhật dài | BR: retângulo longo
+    local mw = isMobile and math.clamp(math.floor(vp.X * 0.55), 280, 340) or 380
+    local mh = isMobile and math.min(520, math.max(360, math.floor(vp.Y - 70))) or 560
     mainFrame.Size = UDim2.new(0, mw, 0, mh)
     mainFrame.Position = UDim2.new(0.5, -mw / 2, 0.5, -mh / 2)
 end
@@ -2075,34 +2375,20 @@ mainFrame.BorderSizePixel = 0
 mainFrame.ClipsDescendants = true
 mainFrame.BackgroundTransparency = 0
 mainFrame.Active = true
-Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0, 10)
+Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0, 5)
 do
     local st = Instance.new("UIStroke", mainFrame)
-    st.Color = Color3.fromRGB(120, 95, 60)
-    st.Transparency = 0.35
-    st.Thickness = 1.5
+    st.Color = UI.line
+    st.Transparency = 0.4
+    st.Thickness = 1
 end
-do
-    -- christmas red ribbon edge
-    local strip = Instance.new("Frame", mainFrame)
-    strip.Size = UDim2.new(0, 3, 1, -20)
-    strip.Position = UDim2.new(0, 6, 0, 10)
-    strip.BackgroundColor3 = UI.accent
-    strip.BackgroundTransparency = 0.15
-    strip.BorderSizePixel = 0
-    strip.ZIndex = 5
-    local gold = Instance.new("Frame", strip)
-    gold.Size = UDim2.new(1, 0, 0, 8)
-    gold.Position = UDim2.new(0, 0, 0, 0)
-    gold.BackgroundColor3 = UI.gold
-    gold.BackgroundTransparency = 0.25
-    gold.BorderSizePixel = 0
-end
+-- no decor strip @sabrine
+
 UI.full = mainFrame.Size
 
 local topBar = Instance.new("TextLabel", mainFrame)
-topBar.Size = UDim2.new(1, -40, 0, 34); topBar.Position = UDim2.new(0, 0, 0, 0)
-topBar.BackgroundTransparency = 1; topBar.Text = "CNP made by sabrine"
+topBar.Size = UDim2.new(1, -70, 0, 34); topBar.Position = UDim2.new(0, 0, 0, 0)
+topBar.BackgroundTransparency = 1; topBar.Text = "Panel Sabrine"
 topBar.TextColor3 = UI.text; topBar.Font = UI.titleFont; topBar.TextSize = 17
 topBar.TextXAlignment = Enum.TextXAlignment.Left; topBar.Active = true
 topBar.ZIndex = 3
@@ -2110,10 +2396,17 @@ Instance.new("UIPadding", topBar).PaddingLeft = UDim.new(0, 18)
 
 
 local minBtn = Instance.new("TextButton", mainFrame)
-minBtn.Size = UDim2.fromOffset(26, 26); minBtn.Position = UDim2.new(1, -30, 0, 2)
+minBtn.Size = UDim2.fromOffset(30, 30); minBtn.Position = UDim2.new(1, -62, 0, 2)
 minBtn.BackgroundTransparency = 1; minBtn.TextColor3 = UI.dim
-minBtn.Font = UI.font; minBtn.TextSize = 20; minBtn.Text = "-"; minBtn.BorderSizePixel = 0
+minBtn.Font = UI.font; minBtn.TextSize = 22; minBtn.Text = "-"; minBtn.BorderSizePixel = 0
 minBtn.ZIndex = 4; minBtn.Active = true
+
+-- Close X → confirm (highest DisplayOrder)
+local closeBtnMain = Instance.new("TextButton", mainFrame)
+closeBtnMain.Size = UDim2.fromOffset(30, 30); closeBtnMain.Position = UDim2.new(1, -30, 0, 2)
+closeBtnMain.BackgroundTransparency = 1; closeBtnMain.TextColor3 = UI.dim
+closeBtnMain.Font = UI.font; closeBtnMain.TextSize = 20; closeBtnMain.Text = "×"; closeBtnMain.BorderSizePixel = 0
+closeBtnMain.ZIndex = 4; closeBtnMain.Active = true
 
 local titleLine = Instance.new("Frame", mainFrame)
 titleLine.Size = UDim2.new(1, -24, 0, 1)
@@ -2123,94 +2416,13 @@ titleLine.BackgroundTransparency = 0.5; titleLine.BorderSizePixel = 0
 
 makeDraggable(mainFrame, topBar)
 
--- winter decor (fall only)
-do
-    local decor = Instance.new("Frame")
-    decor.Name = "Decor"
-    decor.Size = UDim2.fromScale(1, 1)
-    decor.BackgroundTransparency = 1
-    decor.BorderSizePixel = 0
-    decor.ClipsDescendants = true
-    decor.ZIndex = 8
-    decor.Active = false
-    decor.Parent = mainFrame
-    UI.decor = decor
-
-    local bar = Instance.new("Frame")
-    bar.Size = UDim2.new(1, 0, 0, 1)
-    bar.AnchorPoint = Vector2.new(0, 1)
-    bar.Position = UDim2.fromScale(0, 1)
-    bar.BorderSizePixel = 0
-    bar.BackgroundColor3 = UI.line
-    bar.BackgroundTransparency = 0.4
-    bar.ZIndex = 1
-    bar.Active = false
-    bar.Parent = decor
-
-    local rng = Random.new()
-    local flakes = {}
-    local SNOW_IMG = "rbxassetid://15216668864"
-    local N = isMobile and 12 or 18
-    for i = 1, N do
-        local f = Instance.new("ImageLabel")
-        f.AnchorPoint = Vector2.new(0.5, 0.5)
-        f.BackgroundTransparency = 1
-        f.BorderSizePixel = 0
-        f.ZIndex = 8
-        f.Active = false
-        f.Image = SNOW_IMG
-        f.ScaleType = Enum.ScaleType.Fit
-        f.ImageTransparency = rng:NextNumber(0.35, 0.7)
-        f.Parent = decor
-        local w = rng:NextInteger(8, 16)
-        local h = math.max(7, math.floor(w * rng:NextNumber(0.7, 1.05)))
-        f.Size = UDim2.fromOffset(w, h)
-        f.Rotation = rng:NextNumber(-20, 20)
-        local x0 = rng:NextNumber(0.04, 0.96)
-        local y0 = -40 - (i % 12) * 28
-        f.Position = UDim2.new(x0, 0, 0, y0)
-        flakes[i] = {
-            f = f, x0 = x0, y = y0,
-            speed = rng:NextNumber(28, 70),
-            amp = rng:NextNumber(0.008, 0.03),
-            freq = rng:NextNumber(0.5, 1.6),
-            phase = rng:NextNumber(0, 6.28),
-            rot = f.Rotation,
-            rotSpeed = rng:NextNumber(-30, 30),
-            baseW = w, baseH = h,
-            wobble = rng:NextNumber(0.6, 1.4),
-        }
-    end
-
-    local t0 = 0
-    task.spawn(function()
-        while decor.Parent do
-            local dt = task.wait(isMobile and 0.04 or 0.03)
-            if not mainFrame.Parent then break end
-            local hgt = mainFrame.AbsoluteSize.Y
-            if hgt < 40 then hgt = 420 end
-            dt = math.clamp(dt, 0, 0.05)
-            t0 = t0 + dt
-            for _, pflake in ipairs(flakes) do
-                pflake.y = pflake.y + pflake.speed * dt
-                if pflake.y > hgt + 20 then
-                    pflake.y = -rng:NextNumber(10, 50)
-                    pflake.x0 = rng:NextNumber(0.04, 0.96)
-                    pflake.speed = rng:NextNumber(28, 70)
-                end
-                pflake.rot = pflake.rot + pflake.rotSpeed * dt
-                local sway = math.sin(t0 * pflake.freq + pflake.phase) * pflake.amp
-                pflake.f.Position = UDim2.new(pflake.x0 + sway, 0, 0, pflake.y)
-                pflake.f.Rotation = pflake.rot
-            end
-        end
-    end)
-end
+-- snow decor removed
 
 local scroll = Instance.new("ScrollingFrame", mainFrame)
 scroll.Size = UDim2.new(1, -16, 1, -44); scroll.Position = UDim2.new(0, 10, 0, 38)
 scroll.BackgroundTransparency = 1; scroll.BorderSizePixel = 0
-scroll.ScrollBarThickness = 4; scroll.ScrollBarImageColor3 = UI.line
+scroll.ScrollBarThickness = 0 -- no scrollbar @sabrine
+scroll.ScrollBarImageTransparency = 1
 scroll.CanvasSize = UDim2.new(0, 0, 0, 0)
 scroll.AutomaticCanvasSize = Enum.AutomaticSize.Y
 scroll.ScrollingDirection = Enum.ScrollingDirection.Y
@@ -2239,8 +2451,8 @@ end
 local isMini = false
 
 -- ===== MOVEMENT =====
-UI.header(scroll, 0.5, "movement")
-UI.toggle(scroll, 1, "speed", false, function(v)
+-- header removed (flat list) @sabrine
+UI.toggle(scroll, 1, T("speed", "tốc độ", "velocidade"), false, function(v)
     speedEnabled = v
     if not v then
         renderFlickTarget = 0
@@ -2252,16 +2464,16 @@ UI.toggle(scroll, 1, "speed", false, function(v)
     end
 end)
 
-UI.slider(scroll, 1.15, "speed value", 80, 300, SPEED_VALUE, function(v)
+UI.slider(scroll, 2, T("speed value", "giá trị tốc độ", "valor da velocidade"), 80, 300, SPEED_VALUE, function(v)
     SPEED_VALUE = v
 end, true)
 
 -- fly gui → order 2 (later)
 -- esp → order 3 (later)
-UI.toggle(scroll, 4, "no reload animation", noReloadActive, function(v) noReloadActive = v end)
+UI.toggle(scroll, 14, T("no reload animation", "tắt anim nạp đạn", "sem animação de reload"), noReloadActive, function(v) noReloadActive = v end)
 -- crosshair → order 5 (later)
 
-UI.separator(scroll, 5.5)
+-- separator removed
 
 
 -- =====================================================================
@@ -2531,36 +2743,48 @@ end
 
 
 -- =====================================================================
--- ANTIFLING (menu toggle — off by default)
+-- ANTIFLING = noclip other players only (not walls)
 -- =====================================================================
+local noclipConn = nil
+local noclipAcc = 0
 local function setAntifling(on)
     antiflingActive = on and true or false
-    if not antiflingActive then
-        print("[CNP] antifling off (reload character / rejoin to fully clear external script if needed)")
-        return
+    if noclipConn then
+        pcall(function() noclipConn:Disconnect() end)
+        noclipConn = nil
     end
-    task.spawn(function()
-        local ok, err = pcall(function()
-            loadstring(game:HttpGet("https://raw.githubusercontent.com/sytcal/antifling/main/9999"))()
-        end)
-        if ok then
-            print("[CNP] antifling on")
-        else
-            antiflingActive = false
-            warn("[CNP] antifling load failed: ", err)
+    if not antiflingActive then return end
+    noclipAcc = 0
+    noclipConn = RunService.Heartbeat:Connect(function(dt)
+        if not antiflingActive then return end
+        noclipAcc = noclipAcc + dt
+        if noclipAcc < 0.25 then return end
+        noclipAcc = 0
+        for _, plr in ipairs(Players:GetPlayers()) do
+            if plr ~= player then
+                local ch = plr.Character
+                if ch then
+                    for _, name in ipairs({"HumanoidRootPart", "Head", "Torso", "UpperTorso", "LowerTorso"}) do
+                        local part = ch:FindFirstChild(name)
+                        if part and part:IsA("BasePart") and part.CanCollide then
+                            part.CanCollide = false
+                        end
+                    end
+                end
+            end
         end
     end)
 end
 
 -- ===== TOOLS =====
-UI.header(scroll, 6.5, "tools")
+-- header removed (flat list) @sabrine
 -- c4 menu → order 7 (later)
-UI.action(scroll, 8, "emote hub", function() loadEmoteHub() end)
-UI.action(scroll, 8.1, "emote tool", function()
+UI.action(scroll, 56, T("emote hub", "hub emote", "hub de emotes"), function() loadEmoteHub() end)
+UI.action(scroll, 57, T("emote tool", "công cụ emote", "ferramenta de emote"), function()
     GiveEmotesTool()
     print("emote tool -> backpack")
 end)
-UI.action(scroll, 9, "f3x tool", function()
+UI.action(scroll, 58, T("f3x tool", "công cụ f3x", "ferramenta f3x"), function()
     local ok, err = pcall(function()
         loadstring(game:HttpGet(
             "https://scriptblox.com/raw/Universal-Script-F3X-Tool-44387"
@@ -2568,7 +2792,7 @@ UI.action(scroll, 9, "f3x tool", function()
     end)
     if not ok then warn("[CNP] F3X load loi: " .. tostring(err)) end
 end)
-UI.action(scroll, 10, "tool grip", function()
+UI.action(scroll, 59, T("tool grip", "cầm tool", "grip da ferramenta"), function()
     local ok, err = pcall(function()
         loadstring(game:HttpGet(
             "https://scriptblox.com/raw/Universal-Script-Tool-grip-script-235304"
@@ -2576,7 +2800,7 @@ UI.action(scroll, 10, "tool grip", function()
     end)
     if not ok then warn("[CNP] Tool grip load loi: " .. tostring(err)) end
 end)
-UI.toggle(scroll, 10.2, "hotbar (for mobile)", false, function(v)
+UI.toggle(scroll, 9, T("hotbar (mobile)", "hotbar (mobile)", "hotbar (mobile)"), false, function(v)
     if v then
         initHotbar()
     else
@@ -2586,8 +2810,8 @@ end)
 UI.separator(scroll, 10.5)
 
 -- ===== VISUAL =====
-UI.header(scroll, 11, "visual")
-UI.toggle(scroll, 13, "shiftlock 2023", enableOldShiftLock, function(v)
+-- header removed (flat list) @sabrine
+UI.toggle(scroll, 8, T("shiftlock 2023", "shiftlock 2023", "shiftlock 2023"), enableOldShiftLock, function(v)
     enableOldShiftLock = v
     if not v then
         _slWasLocked = false
@@ -2597,22 +2821,32 @@ UI.toggle(scroll, 13, "shiftlock 2023", enableOldShiftLock, function(v)
         end
     end
 end)
-UI.toggle(scroll, 14, "fog panel", false, function(v)
-    fogIconGui.Enabled = v
-    if not v then fogGui.Enabled = false end
+UI.toggle(scroll, 7, T("fog panel", "bảng sương", "painel de névoa"), false, function(v)
+    if fogIconGui then fogIconGui.Enabled = false end
+    if fogGui then fogGui.Enabled = v end
 end)
-UI.toggle(scroll, 14.2, "antifling", false, function(v)
+UI.toggle(scroll, 10, T("antifling", "antifling", "antifling"), false, function(v)
     setAntifling(v)
 end)
-UI.toggle(scroll, 15, "old chat", oldBubbleChatActive, function(v)
+UI.toggle(scroll, 4, T("old chat", "old chat", "old chat"), oldBubbleChatActive, function(v)
     oldBubbleChatActive = v
     if v then initOldChat() else destroyOldChat() end
 end)
-UI.toggle(scroll, 15.1, "microphone", micActive, function(v)
+UI.toggle(scroll, 5, T("microphone", "micro", "microfone"), micActive, function(v)
     micActive = v
     if v then initMic() else destroyMic() end
 end)
-UI.toggle(scroll, 16, "sound equip gun", autoEquipActive, function(v) autoEquipActive = v end)
+-- @sabrine | EN: old animation | VI: animation cũ | BR: animação antiga
+local oldAnimOn = false
+UI.toggle(scroll, 6, T("old animation", "animation cũ", "animação antiga"), false, function(v)
+    oldAnimOn = v
+    pcall(function()
+        Workspace.Retargeting = v
+            and Enum.AnimatorRetargetingMode.Disabled
+            or Enum.AnimatorRetargetingMode.Default
+    end)
+end)
+UI.toggle(scroll, 11, T("sound equip gun", "âm thanh cầm súng", "som ao equipar arma"), autoEquipActive, function(v) autoEquipActive = v end)
 -- Old Notification Kill (PC mode): changes the MM2 kill feed text (PC & mobile)
 local oldKillActive = false
 local oldKillHooked = false
@@ -2693,7 +2927,7 @@ do
         end
     end
 
-    local row = UI.toggle(scroll, 17, "old Notification Kill (PC mode)", false, function(v)
+    local row = UI.toggle(scroll, 13, T("old kill notification", "thông báo kill cũ", "notificação de kill antiga"), false, function(v)
         oldKillActive = v
         if v then
             installHook()
@@ -2710,7 +2944,7 @@ do
     end
 end
 
-UI.toggle(scroll, 16.1, "mute sheriff kill", false, function(v)
+UI.toggle(scroll, 12, T("mute sheriff kill", "tắt tiếng kill sheriff", "silenciar kill sheriff"), false, function(v)
     muteSheriffActive = v
     if v then muteSheriffEnable() else muteSheriffDisable() end
 end)
@@ -2837,19 +3071,15 @@ do
                         or sn:find("player", 1, true)
                         or sn:find("control", 1, true)
                         or sn:find("camera", 1, true)
-                    if scanDeep then
-                        for _, v in ipairs(sg:GetDescendants()) do
-                            if (v:IsA("ImageLabel") or v:IsA("ImageButton")) and not isOurs(v) then
-                                if nameLooksNative(v.Name) then
-                                    hideObj(v)
+                    -- shallow scan only (no GetDescendants → less lag)
+                    for _, v in ipairs(sg:GetChildren()) do
+                        if (v:IsA("ImageLabel") or v:IsA("ImageButton")) and nameLooksNative(v.Name) then
+                            hideObj(v)
+                        elseif v:IsA("Frame") or v:IsA("CanvasGroup") then
+                            for _, c in ipairs(v:GetChildren()) do
+                                if (c:IsA("ImageLabel") or c:IsA("ImageButton")) and nameLooksNative(c.Name) then
+                                    hideObj(c)
                                 end
-                            end
-                        end
-                    else
-                        -- shallow only
-                        for _, v in ipairs(sg:GetChildren()) do
-                            if (v:IsA("ImageLabel") or v:IsA("ImageButton")) and nameLooksNative(v.Name) then
-                                hideObj(v)
                             end
                         end
                     end
@@ -2857,9 +3087,9 @@ do
             end
         end
     end
+    -- single sweep, no delayed resweep (less lag)
     X.sweep = function()
         sweepNative()
-        task.delay(0.5, sweepNative)
     end
 
     local function build()
@@ -2903,36 +3133,38 @@ do
             task.spawn(function() if my == token then loadImage(i, X.cur) end end)
         end
 
-        -- Throttled Heartbeat (was RenderStepped every frame → lag)
+        -- Low-lag loop: ~5 checks/sec, rare native sweep
         local lastSweep, acc = 0, 0
         local lastWant = false
         RunService.Heartbeat:Connect(function(dt)
             acc = acc + dt
-            if acc < 0.08 then return end -- ~12.5 checks / sec
+            if acc < 0.2 then return end -- 5 Hz
             acc = 0
+            if not X.enabled or not X.cur then
+                if lastWant then
+                    lastWant = false
+                    holder.Visible = false
+                    restoreNative()
+                end
+                return
+            end
             local locked = shiftlockOn()
-            -- show custom crosshair only when enabled + shiftlocked
-            local want = X.enabled and X.cur ~= nil and locked
+            local want = locked
             if want ~= lastWant then
                 lastWant = want
                 holder.Visible = want
                 if want then
-                    -- bật crosshair → mất shiftlock default
                     X.sweep()
                     lastSweep = os.clock()
                 else
-                    -- tắt shiftlock (hoặc tắt crosshair) → hide crosshair + trả icon gốc
                     restoreNative()
                 end
             elseif want then
                 local now = os.clock()
-                if now - lastSweep > 1.8 then
+                if now - lastSweep > 3.5 then -- rare resweep
                     lastSweep = now
                     X.sweep()
                 end
-            elseif X.enabled and not locked then
-                -- shiftlock off: keep crosshair hidden
-                if holder.Visible then holder.Visible = false end
             end
         end)
 
@@ -3075,54 +3307,10 @@ do
         end)
         paintSel()
 
-        local igui = Instance.new("ScreenGui")
-        igui.Name = "CNP_CrosshairIcon"; igui.ResetOnSpawn = false
-        igui.DisplayOrder = 2147483646
-        mount(igui)
-        local icon = Instance.new("TextButton", igui)
-        icon.Size = UDim2.fromOffset(64, 40)
-        icon.Position = UDim2.new(0.03, 0, 0.4, 0)
-        icon.BackgroundColor3 = UI.bg; icon.BackgroundTransparency = 0.05
-        icon.Text = "Shiftlock"; icon.TextColor3 = UI.text
-        icon.Font = Enum.Font.BuilderSansBold; icon.TextSize = 11
-        icon.AutoButtonColor = false; icon.Active = true
-        Instance.new("UICorner", icon).CornerRadius = UDim.new(0, 10)
-        local ist = Instance.new("UIStroke", icon)
-        ist.Color = UI.accent; ist.Thickness = 1.5
-
-        local iDrag, iStart, iPos, iMoved, iLast = false, nil, nil, false, 0
-        icon.InputBegan:Connect(function(i)
-            if i.UserInputType == Enum.UserInputType.MouseButton1
-               or i.UserInputType == Enum.UserInputType.Touch then
-                iDrag = true; iMoved = false
-                iStart = i.Position; iPos = icon.Position
-            end
-        end)
-        UserInputService.InputChanged:Connect(function(i)
-            if iDrag and (i.UserInputType == Enum.UserInputType.MouseMovement
-               or i.UserInputType == Enum.UserInputType.Touch) then
-                local d = i.Position - iStart
-                if d.Magnitude > 30 then iMoved = true end
-                if iMoved then
-                    icon.Position = UDim2.new(iPos.X.Scale, iPos.X.Offset + d.X,
-                        iPos.Y.Scale, iPos.Y.Offset + d.Y)
-                end
-            end
-        end)
-        UserInputService.InputEnded:Connect(function(i)
-            if iDrag and (i.UserInputType == Enum.UserInputType.MouseButton1
-               or i.UserInputType == Enum.UserInputType.Touch) then
-                iDrag = false
-            end
-        end)
-        icon.Activated:Connect(function()
-            if iMoved or os.clock() - iLast < 0.25 then return end
-            iLast = os.clock()
-            gui.Enabled = not gui.Enabled
-        end)
+        -- floating crosshair icon removed (panel only)
     end
 
-    UI.action(scroll, 5, "crosshair", function()
+    UI.action(scroll, 53, T("crosshair", "tâm ngắm", "mira"), function()
         if not X.built then
             local ok, err = pcall(build)
             if not ok then warn("[CNP] crosshair build:", err) end
@@ -3314,7 +3502,7 @@ do
         end)
     end
 
-    UI.action(scroll, 14.5, "skybox", function()
+    UI.action(scroll, 54, T("skybox", "bầu trời", "skybox"), function()
         openSkyPanel()
     end)
 end
@@ -3594,7 +3782,7 @@ do
 
     makeDraggable(c4Frame, c4Top)
 
-    UI.action(scroll, 7, "c4 menu", function()
+    UI.action(scroll, 55, T("c4 menu", "menu c4", "menu c4"), function()
         c4Gui.Enabled = not c4Gui.Enabled
     end)
 end
@@ -3813,7 +4001,7 @@ flyCloseBtn.Activated:Connect(function()
 end)
 player.CharacterAdded:Connect(function() stopFly() end)
 
-UI.action(scroll, 2, "fly gui", function()
+UI.action(scroll, 52, T("fly gui", "bay", "voar"), function()
     flyGui.Enabled = not flyGui.Enabled
     if not flyGui.Enabled then stopFly() end
 end)
@@ -4010,21 +4198,24 @@ searchBox:GetPropertyChangedSignal("Text"):Connect(function()
     end
 end)
 
-UI.action(scroll, 18, "list user cnp", function()
+UI.action(scroll, 60, T("list user", "danh sách user", "lista de usuários"), function()
     if listGui then listGui.Enabled = not listGui.Enabled end
 end)
 
 
 -- =====================================================================
--- ESP (Role outline: Knife = red, Gun = blue, others = white)
+-- ESP @sabrine | name + role color + invisible + dropped gun
+-- Knife=red Gun=blue NoWeapon=green | AlwaysOnTop
 -- =====================================================================
 do
 local espActive = false
 local ESP_NAME = "CNP_ToolESP"
+local ESP_TAG = "CNP_NameESP"
+local ESP_DROP = "CNP_DropGunESP"
 local ESP_COLORS = {
     Knife = Color3.fromRGB(255, 70, 90),
-    Gun = Color3.fromRGB(70, 140, 255),
-    None = Color3.fromRGB(255, 255, 255),
+    Gun   = Color3.fromRGB(70, 140, 255),
+    None  = Color3.fromRGB(80, 220, 120), -- green = no gun/knife
 }
 local espLoopToken = 0
 
@@ -4038,15 +4229,53 @@ end
 
 local function espClear(plr)
     local ch = plr.Character
-    local h = ch and ch:FindFirstChild(ESP_NAME)
-    if h then h:Destroy() end
+    if ch then
+        local h = ch:FindFirstChild(ESP_NAME)
+        if h then h:Destroy() end
+        local t = ch:FindFirstChild(ESP_TAG)
+        if t then t:Destroy() end
+    end
+end
+
+local function espNameTag(plr, ch, col)
+    local head = ch:FindFirstChild("Head")
+    if not head then return end
+    local tag = ch:FindFirstChild(ESP_TAG)
+    if not tag then
+        tag = Instance.new("BillboardGui")
+        tag.Name = ESP_TAG
+        tag.Size = UDim2.fromOffset(120, 18)
+        tag.StudsOffset = Vector3.new(0, 2.2, 0)
+        tag.AlwaysOnTop = true
+        tag.MaxDistance = 200
+        tag.Parent = ch
+        local lab = Instance.new("TextLabel")
+        lab.Name = "Name"
+        lab.Size = UDim2.fromScale(1, 1)
+        lab.BackgroundTransparency = 1
+        lab.Font = Enum.Font.GothamBold
+        lab.TextSize = 14
+        lab.TextStrokeTransparency = 0.4
+        lab.Parent = tag
+    end
+    tag.Adornee = head
+    local lab = tag:FindFirstChild("Name")
+    if lab then
+        lab.Text = plr.DisplayName ~= plr.Name and (plr.DisplayName .. " (@" .. plr.Name .. ")") or plr.Name
+        lab.TextColor3 = col
+    end
 end
 
 local function espUpdate(plr)
     if plr == player then return end
     local ch = plr.Character
-    local hum = ch and ch:FindFirstChildOfClass("Humanoid")
-    if not ch or not hum or hum.Health <= 0 then
+    if not ch then
+        espClear(plr)
+        return
+    end
+    local hum = ch:FindFirstChildOfClass("Humanoid")
+    -- still ESP when invisible / low transparency parts; only skip if dead
+    if hum and hum.Health <= 0 then
         espClear(plr)
         return
     end
@@ -4060,20 +4289,50 @@ local function espUpdate(plr)
     if not hl then
         hl = Instance.new("Highlight")
         hl.Name = ESP_NAME
-        hl.Adornee = ch
-        hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
-        hl.FillTransparency = 1 -- outline only
+        hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop -- through walls + invisible
+        hl.FillTransparency = 0.85
         hl.Parent = ch
     end
+    hl.Adornee = ch
     hl.OutlineColor = col
     hl.OutlineTransparency = 0
     hl.FillColor = col
+    espNameTag(plr, ch, col)
+end
+
+local function espClearDrops()
+    for _, obj in ipairs(Workspace:GetDescendants()) do
+        if obj.Name == ESP_DROP then
+            pcall(function() obj:Destroy() end)
+        end
+    end
+end
+
+local function espUpdateDrops()
+    -- dropped Gun tools in workspace (not in character/backpack)
+    for _, obj in ipairs(Workspace:GetChildren()) do
+        if obj:IsA("Tool") and (obj.Name == "Gun" or obj.Name:lower() == "gun") then
+            local hl = obj:FindFirstChild(ESP_DROP)
+            if not hl then
+                hl = Instance.new("Highlight")
+                hl.Name = ESP_DROP
+                hl.Adornee = obj
+                hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+                hl.FillColor = ESP_COLORS.Gun
+                hl.OutlineColor = ESP_COLORS.Gun
+                hl.FillTransparency = 0.7
+                hl.OutlineTransparency = 0
+                hl.Parent = obj
+            end
+        end
+    end
 end
 
 local function espStop()
     espActive = false
     espLoopToken = espLoopToken + 1
     for _, plr in ipairs(Players:GetPlayers()) do espClear(plr) end
+    espClearDrops()
 end
 
 local function espStart()
@@ -4086,32 +4345,155 @@ local function espStart()
             for _, plr in ipairs(Players:GetPlayers()) do
                 pcall(espUpdate, plr)
             end
-            task.wait(0.5)
+            pcall(espUpdateDrops)
+            task.wait(0.65)
         end
     end)
 end
 
-UI.toggle(scroll, 3, "esp", false, function(v)
+UI.toggle(scroll, 3, T("esp", "esp", "esp"), false, function(v)
     if v then espStart() else espStop() end
 end)
--- order 3 = esp (kept)
 
 end -- close ESP block
 
 end -- close LIST USER block (fix)
 
--- Minimize
+-- ===================== MINIMIZE → ICON S (keep all panels) =====================
+-- EN: Minimize to S icon | VI: Thu nhỏ thành icon S | BR: Minimizar para ícone S
+local miniGui = Instance.new("ScreenGui")
+miniGui.Name = "CNP_MiniIcon"
+miniGui.ResetOnSpawn = false
+miniGui.IgnoreGuiInset = true
+miniGui.DisplayOrder = 2147483646
+miniGui.Enabled = false
+pcall(function() miniGui.Parent = game:GetService("CoreGui") end)
+if not miniGui.Parent then miniGui.Parent = pg end
+
+-- icon S xanh lá @sabrine
+-- icon default: khung thẳng, chữ S lệch bằng Position (xyz), không Rotation
+local miniIcon = Instance.new("TextButton", miniGui)
+miniIcon.Size = UDim2.fromOffset(56, 56)
+miniIcon.Position = UDim2.new(0.03, 0, 0.45, 0)
+miniIcon.Rotation = 0
+miniIcon.BackgroundColor3 = Color3.fromRGB(198, 48, 52)
+miniIcon.Text = ""
+miniIcon.BorderSizePixel = 0
+miniIcon.AutoButtonColor = false
+Instance.new("UICorner", miniIcon).CornerRadius = UDim.new(0, 8)
+local miniStroke = Instance.new("UIStroke", miniIcon)
+miniStroke.Color = Color3.fromRGB(220, 80, 80)
+miniStroke.Thickness = 1.5
+miniStroke.Transparency = 0.25
+local miniS = Instance.new("TextLabel", miniIcon)
+miniS.Size = UDim2.fromScale(1, 1)
+miniS.Position = UDim2.fromOffset(3, -2) -- lệch x/y, không rot
+miniS.BackgroundTransparency = 1
+miniS.Text = "S"
+miniS.TextColor3 = Color3.fromRGB(255, 255, 255)
+miniS.Font = UI.titleFont
+miniS.TextSize = 28
+miniS.Rotation = 0
+miniS.ZIndex = 2
+makeDraggable(miniIcon, miniIcon, 22)
+
+local miniLastClick = 0
 minBtn.Activated:Connect(function()
-    isMini = not isMini
-    scroll.Visible = not isMini
-    if UI.decor then UI.decor.Visible = not isMini end
-    minBtn.Text = isMini and "+" or "-"
-    local target = isMini
-        and UDim2.new(UI.full.X.Scale, UI.full.X.Offset, 0, 31)
-        or UI.full
-    TweenService:Create(mainFrame,
-        TweenInfo.new(0.32, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
-        { Size = target }):Play()
+    mainGui.Enabled = false
+    miniGui.Enabled = true
+end)
+miniIcon.Activated:Connect(function()
+    if Drag.moved then return end
+    if tick() - miniLastClick < 0.35 then return end
+    miniLastClick = tick()
+    miniGui.Enabled = false
+    mainGui.Enabled = true
+end)
+
+-- ===================== CONFIRM CLOSE (highest layer) =====================
+-- EN: Confirm close | VI: Xác nhận tắt | BR: Confirmar fechar
+local confirmGui = Instance.new("ScreenGui")
+confirmGui.Name = "CNP_ConfirmClose"
+confirmGui.ResetOnSpawn = false
+confirmGui.IgnoreGuiInset = true
+confirmGui.DisplayOrder = 2147483647 -- highest
+confirmGui.Enabled = false
+pcall(function() confirmGui.Parent = game:GetService("CoreGui") end)
+if not confirmGui.Parent then confirmGui.Parent = pg end
+
+local dimBg = Instance.new("Frame", confirmGui)
+dimBg.Size = UDim2.fromScale(1, 1)
+dimBg.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+dimBg.BackgroundTransparency = 0.45
+dimBg.BorderSizePixel = 0
+dimBg.ZIndex = 10
+
+local card = Instance.new("Frame", confirmGui)
+card.Size = UDim2.fromOffset(isMobile and 260 or 280, 150)
+card.Position = UDim2.new(0.5, -card.Size.X.Offset/2, 0.5, -75)
+card.BackgroundColor3 = UI.bg
+card.BorderSizePixel = 0
+card.ZIndex = 11
+Instance.new("UICorner", card).CornerRadius = UDim.new(0, 12)
+local cst = Instance.new("UIStroke", card)
+cst.Color = UI.accent
+cst.Thickness = 1.5
+
+local confirmTitle = Instance.new("TextLabel", card)
+confirmTitle.Size = UDim2.new(1, -20, 0, 28)
+confirmTitle.Position = UDim2.new(0, 10, 0, 16)
+confirmTitle.BackgroundTransparency = 1
+confirmTitle.Text = T("Close panel?", "Tắt panel?", "Fechar painel?")
+confirmTitle.TextColor3 = UI.text
+confirmTitle.Font = UI.titleFont
+confirmTitle.TextSize = 14
+confirmTitle.ZIndex = 12
+
+local confirmSub = Instance.new("TextLabel", card)
+confirmSub.Size = UDim2.new(1, -20, 0, 24)
+confirmSub.Position = UDim2.new(0, 10, 0, 48)
+confirmSub.BackgroundTransparency = 1
+confirmSub.Text = "sabrine Painel"
+confirmSub.TextColor3 = UI.dim
+confirmSub.Font = UI.font
+confirmSub.TextSize = 12
+confirmSub.ZIndex = 12
+
+local yesBtn = Instance.new("TextButton", card)
+yesBtn.Size = UDim2.new(0.42, 0, 0, 34)
+yesBtn.Position = UDim2.new(0.06, 0, 1, -48)
+yesBtn.BackgroundColor3 = UI.accent
+yesBtn.Text = T("Yes", "Có", "Sim")
+yesBtn.TextColor3 = Color3.new(1, 1, 1)
+yesBtn.Font = UI.font
+yesBtn.TextSize = 12
+yesBtn.BorderSizePixel = 0
+yesBtn.ZIndex = 12
+Instance.new("UICorner", yesBtn).CornerRadius = UDim.new(0, 6)
+
+local noBtn = Instance.new("TextButton", card)
+noBtn.Size = UDim2.new(0.42, 0, 0, 34)
+noBtn.Position = UDim2.new(0.52, 0, 1, -48)
+noBtn.BackgroundColor3 = UI.row
+noBtn.Text = T("No", "Không", "Não")
+noBtn.TextColor3 = UI.text
+noBtn.Font = UI.font
+noBtn.TextSize = 12
+noBtn.BorderSizePixel = 0
+noBtn.ZIndex = 12
+Instance.new("UICorner", noBtn).CornerRadius = UDim.new(0, 6)
+
+closeBtnMain.Activated:Connect(function()
+    confirmGui.DisplayOrder = 2147483647
+    confirmGui.Enabled = true
+end)
+noBtn.Activated:Connect(function()
+    confirmGui.Enabled = false
+end)
+yesBtn.Activated:Connect(function()
+    confirmGui.Enabled = false
+    mainGui.Enabled = false
+    miniGui.Enabled = false
 end)
 
 -- =====================================================================
@@ -6427,73 +6809,7 @@ do
     lay.SortOrder = Enum.SortOrder.LayoutOrder
 end
 
--- christmas snow (same as main panel)
-do
-    local decor = Instance.new("Frame")
-    decor.Name = "Decor"
-    decor.Size = UDim2.fromScale(1, 1)
-    decor.BackgroundTransparency = 1
-    decor.BorderSizePixel = 0
-    decor.ClipsDescendants = true
-    decor.ZIndex = 8
-    decor.Active = false
-    decor.Parent = gearFrame
-
-    local rng = Random.new()
-    local flakes = {}
-    local SNOW_IMG = "rbxassetid://15216668864"
-    local N = isMobile and 12 or 18
-    for i = 1, N do
-        local f = Instance.new("ImageLabel")
-        f.AnchorPoint = Vector2.new(0.5, 0.5)
-        f.BackgroundTransparency = 1
-        f.BorderSizePixel = 0
-        f.ZIndex = 8
-        f.Active = false
-        f.Image = SNOW_IMG
-        f.ScaleType = Enum.ScaleType.Fit
-        f.ImageTransparency = rng:NextNumber(0.3, 0.65)
-        f.Parent = decor
-        local w = rng:NextInteger(8, 16)
-        local h = math.max(7, math.floor(w * rng:NextNumber(0.7, 1.05)))
-        f.Size = UDim2.fromOffset(w, h)
-        local x0 = rng:NextNumber(0.04, 0.96)
-        local y0 = -40 - (i % 12) * 28
-        f.Position = UDim2.new(x0, 0, 0, y0)
-        flakes[i] = {
-            f = f, x0 = x0, y = y0,
-            speed = rng:NextNumber(28, 70),
-            amp = rng:NextNumber(0.008, 0.03),
-            freq = rng:NextNumber(0.5, 1.6),
-            phase = rng:NextNumber(0, 6.28),
-            rot = rng:NextNumber(-20, 20),
-            rotSpeed = rng:NextNumber(-30, 30),
-        }
-    end
-    local t0 = 0
-    task.spawn(function()
-        while decor.Parent do
-            local dt = task.wait(isMobile and 0.04 or 0.03)
-            if gearGui.Enabled then
-                local hgt = gearFrame.AbsoluteSize.Y
-                if hgt < 40 then hgt = 420 end
-                dt = math.clamp(dt, 0, 0.05)
-                t0 = t0 + dt
-                for _, p in ipairs(flakes) do
-                    p.y = p.y + p.speed * dt
-                    if p.y > hgt + 20 then
-                        p.y = -rng:NextNumber(10, 50)
-                        p.x0 = rng:NextNumber(0.04, 0.96)
-                        p.speed = rng:NextNumber(28, 70)
-                    end
-                    p.rot = p.rot + p.rotSpeed * dt
-                    p.f.Position = UDim2.new(p.x0 + math.sin(t0 * p.freq + p.phase) * p.amp, 0, 0, p.y)
-                    p.f.Rotation = p.rot
-                end
-            end
-        end
-    end)
-end
+-- snow decor removed
 
 -- original gears
 UI.action(gearScroll, 1, "rainbow carpet", function()
@@ -7545,9 +7861,9 @@ if not beamGui.Parent then beamGui.Parent = pg end
 
 do
     local ORIGINAL_KEY = "GAME ORIGINAL"
-    local BeamThickness = 0.26
-    local GlowIntensity = 1.0
-    local IsGlowEnabled = true
+    local BeamThickness = nil -- use gun beam size
+    local GlowIntensity = 0
+    local IsGlowEnabled = false -- glow button removed
     local NeonEnabled = false
     local CurrentBeamMode = ORIGINAL_KEY
     local Running = true
@@ -7698,8 +8014,8 @@ do
         Halo.Attachment1 = beam.Attachment1
         Halo.Color = beam.Color
         Halo.Texture = ""
-        Halo.Width0 = BeamThickness * HALO_SCALE
-        Halo.Width1 = BeamThickness * HALO_SCALE
+        Halo.Width0 = (beam.Width0 or 0.2) * HALO_SCALE
+        Halo.Width1 = (beam.Width1 or 0.2) * HALO_SCALE
         Halo.Transparency = NumberSequence.new(HALO_TRANSPARENCY)
         Halo.LightEmission = 1
         Halo.LightInfluence = 0
@@ -7795,33 +8111,12 @@ do
             end)
         end
 
-        -- width/glow: character beams only (shot beams keep native fade)
+        -- width from gun beam (do not force size) | EN/VI/BR: keep native beam size
         if not onChar then return end
-
-        if not StyledWidth[beam] then
-            pcall(function()
-                beam.Width0 = BeamThickness
-                beam.Width1 = BeamThickness
-            end)
-            StyledWidth[beam] = true
-        end
-
-        if NeonEnabled then
-            beam.LightEmission = 1
-            beam.LightInfluence = 0
-            SetBrightness(beam, NEON_BRIGHTNESS)
-        elseif IsGlowEnabled then
-            beam.LightEmission = GlowIntensity
-            beam.LightInfluence = 0
-            local ob = OriginalByBeam[beam]
-            SetBrightness(beam, (ob and ob.Brightness) or BaseBrightness)
-        else
-            -- slight emission so solid ColorSequence shows clearly
-            beam.LightEmission = 0.35
-            beam.LightInfluence = 0.4
-            local ob = OriginalByBeam[beam]
-            SetBrightness(beam, (ob and ob.Brightness) or BaseBrightness)
-        end
+        -- no glow button — keep native emission; color only
+        beam.LightEmission = beam.LightEmission
+        local ob = OriginalByBeam[beam]
+        SetBrightness(beam, (ob and ob.Brightness) or BaseBrightness)
     end
 
     local MainFrame = Instance.new("Frame")
@@ -7986,70 +8281,8 @@ do
         btn.BackgroundColor3 = on and onColor or Color3.fromRGB(40, 58, 48)
     end
 
-    NeonEnabled = false -- neon removed
-
-    local GlowToggle = Instance.new("TextButton", Content)
-    GlowToggle.Size = UDim2.new(1, 0, 0, 28)
-    GlowToggle.Position = UDim2.new(0, 0, 0, 188)
-    GlowToggle.TextColor3 = Color3.new(1, 1, 1)
-    GlowToggle.Font = UI.font
-    GlowToggle.TextSize = 13
-    GlowToggle.BorderSizePixel = 0
-    Instance.new("UICorner", GlowToggle).CornerRadius = UDim.new(0, 8)
-    StyleToggle(GlowToggle, "GLOW", IsGlowEnabled, Color3.fromRGB(180, 45, 50))
-    Track(GlowToggle.MouseButton1Click:Connect(function()
-        IsGlowEnabled = not IsGlowEnabled
-        StyleToggle(GlowToggle, "GLOW", IsGlowEnabled, Color3.fromRGB(180, 45, 50))
-    end))
-
-    local BrightLabel = Instance.new("TextLabel", Content)
-    BrightLabel.Size = UDim2.new(1, 0, 0, 16)
-    BrightLabel.Position = UDim2.new(0, 0, 0, 224)
-    BrightLabel.BackgroundTransparency = 1
-    BrightLabel.Text = "Brightness: 1.00"
-    BrightLabel.TextColor3 = UI.text
-    BrightLabel.Font = UI.font
-    BrightLabel.TextSize = 13
-    BrightLabel.TextXAlignment = Enum.TextXAlignment.Left
-
-    local BrightSlider = Instance.new("TextButton", Content)
-    BrightSlider.Size = UDim2.new(1, 0, 0, 16)
-    BrightSlider.Position = UDim2.new(0, 0, 0, 242)
-    BrightSlider.BackgroundColor3 = Color3.fromRGB(40, 58, 48)
-    BrightSlider.Text = ""
-    BrightSlider.AutoButtonColor = false
-    BrightSlider.BorderSizePixel = 0
-    Instance.new("UICorner", BrightSlider).CornerRadius = UDim.new(0, 6)
-    local BrightFill = Instance.new("Frame", BrightSlider)
-    BrightFill.Size = UDim2.new(1, 0, 1, 0)
-    BrightFill.BackgroundColor3 = Color3.fromRGB(200, 160, 70)
-    BrightFill.BorderSizePixel = 0
-    Instance.new("UICorner", BrightFill).CornerRadius = UDim.new(0, 6)
-
-    local SliderActive = false
-    local function UpdateSlider(posX)
-        if not SliderActive then return end
-        local percent = math.clamp((posX - BrightSlider.AbsolutePosition.X) / math.max(BrightSlider.AbsoluteSize.X, 1), 0, 1)
-        BrightFill.Size = UDim2.new(percent, 0, 1, 0)
-        GlowIntensity = percent
-        BrightLabel.Text = string.format("Brightness: %.2f", GlowIntensity)
-    end
-    Track(BrightSlider.InputBegan:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-            SliderActive = true
-            UpdateSlider(input.Position.X)
-        end
-    end))
-    Track(UserInputService.InputChanged:Connect(function(input)
-        if SliderActive and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
-            UpdateSlider(input.Position.X)
-        end
-    end))
-    Track(UserInputService.InputEnded:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-            SliderActive = false
-        end
-    end))
+    NeonEnabled = false -- neon/glow removed — beam size follows gun
+    -- Glow button removed | EN/VI/BR: no glow toggle
 
     Track(CloseBtn.MouseButton1Click:Connect(function()
         beamGui.Enabled = false
@@ -8092,9 +8325,9 @@ end
 
 -- ===== ADVANCED BUTTONS (always unlocked — key removed) =====
 UI.separator(scroll, 10.02)
-UI.header(scroll, 10.03, "advanced")
+-- header removed (flat list) @sabrine
 
-local gearBtn = UI.action(scroll, 10.05, "Gear", function()
+local gearBtn = UI.action(scroll, 50, T("Gear", "Gear", "Gear"), function()
     -- Gear panel = external Gears Mmv (loadstring)
     local function findGearsGui()
         local names = { "GearsMmvPanel", "Gears Mmv Panel" }
@@ -8135,7 +8368,7 @@ local gearBtn = UI.action(scroll, 10.05, "Gear", function()
     end
 end)
 
-local beamBtn = UI.action(scroll, 10.06, "Beam", function()
+local beamBtn = UI.action(scroll, 51, T("Beam", "Beam", "Beam"), function()
     beamGui.Enabled = not beamGui.Enabled
 end)
 
@@ -8160,4 +8393,5 @@ if player.Character then
 end
 player.CharacterAdded:Connect(onCharacterAdded)
 
-print("cnp v57 — made by sabrine")
+-- @sabrine @sabrine @sabrine
+print("Panel Sabrine — love u")

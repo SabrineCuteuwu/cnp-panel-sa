@@ -1,7 +1,6 @@
 -- =====================================================================
 -- sabrine Painel | @sabrine
--- Tiktok (alt account ): @Rebelliousdollx | off
--- TikTok: @sbrine._glossygal sabrine
+-- TikTok: @sbrine._glossygal | @sabrine
 -- =====================================================================
 
 local Players = game:GetService("Players")
@@ -20,8 +19,6 @@ local player = Players.LocalPlayer
 local pg = player:WaitForChild("PlayerGui")
 local bp = player:WaitForChild("Backpack")
 local mouse = player:GetMouse()
-
--- @sabrine | EN: language on run | VI: chọn ngôn ngữ | BR: escolher idioma
 local LANG = "EN"
 do
     local done = false
@@ -40,7 +37,7 @@ do
     local box = Instance.new("Frame", pick)
     box.Size = UDim2.fromOffset(260, 180)
     box.Position = UDim2.new(0.5, -130, 0.5, -90)
-    box.BackgroundColor3 = Color3.fromRGB(255, 252, 250)
+    box.BackgroundColor3 = Color3.fromRGB(245, 245, 255)
     box.BorderSizePixel = 0
     Instance.new("UICorner", box).CornerRadius = UDim.new(0, 8)
     local tl = Instance.new("TextLabel", box)
@@ -49,13 +46,13 @@ do
     tl.BackgroundTransparency = 1
     tl.Font = Enum.Font.GothamBold
     tl.TextSize = 15
-    tl.TextColor3 = Color3.fromRGB(210, 40, 45)
+    tl.TextColor3 = Color3.fromRGB(255, 105, 150)
     tl.Text = "Language / Ngôn ngữ / Idioma"
     local function mk(label, code, y)
         local b = Instance.new("TextButton", box)
         b.Size = UDim2.new(1, -24, 0, 32)
         b.Position = UDim2.fromOffset(12, y)
-        b.BackgroundColor3 = Color3.fromRGB(210, 40, 45)
+        b.BackgroundColor3 = Color3.fromRGB(255, 105, 150)
         b.Text = label
         b.TextColor3 = Color3.new(1, 1, 1)
         b.Font = Enum.Font.Gotham
@@ -171,21 +168,21 @@ end
 
 -- UI theme early (fog + panel share) @sabrine
 local UI = {
-    -- dark gray + black panel | ON green-gray | OFF red-gray
-    bg     = Color3.fromRGB(18, 18, 20),
-    row    = Color3.fromRGB(28, 28, 32),
-    hover  = Color3.fromRGB(40, 40, 44),
-    line   = Color3.fromRGB(50, 50, 55),
-    text   = Color3.fromRGB(245, 245, 248),
-    dim    = Color3.fromRGB(160, 160, 168),
-    accent = Color3.fromRGB(55, 145, 95),   -- green + gray
-    off    = Color3.fromRGB(165, 55, 55),   -- red + gray
-    gold   = Color3.fromRGB(55, 145, 95),
-    cream  = Color3.fromRGB(18, 18, 20),
-    pine   = Color3.fromRGB(55, 145, 95),
+    -- sakura / pink panel (like CNP pink)
+    bg     = Color3.fromRGB(255, 228, 236),
+    row    = Color3.fromRGB(255, 245, 248),
+    hover  = Color3.fromRGB(255, 210, 225),
+    line   = Color3.fromRGB(255, 180, 200),
+    text   = Color3.fromRGB(90, 50, 70),
+    dim    = Color3.fromRGB(160, 110, 130),
+    accent = Color3.fromRGB(255, 105, 150),
+    off    = Color3.fromRGB(230, 200, 210),
+    gold   = Color3.fromRGB(255, 130, 170),
+    cream  = Color3.fromRGB(255, 245, 248),
+    pine   = Color3.fromRGB(255, 105, 150),
     font   = Enum.Font.Gotham,
     titleFont = Enum.Font.GothamSemibold,
-    corner = 7,
+    corner = 10,
 }
 
 
@@ -201,12 +198,12 @@ local isMobile = UserInputService.TouchEnabled and (
     or getViewport().X < 900
 )
 
-local function fitW(w) return isMobile and math.min(w, math.max(180, getViewport().X - 24)) or w end
-local function fitH(h) return isMobile and math.min(h, math.max(180, getViewport().Y - 70)) or h end
+local function fitW(w) return w end
+local function fitH(h) return h end
 
 -- ===== DESTROY OLD GUIS =====
 for _, n in ipairs({
-    "CNP_Panel", "C4_Modern_Menu", "Fog_Panel", "Fog_Icon", "ListUserPanel",
+    "CNP_Panel", "C4_Modern_Menu", "Fog_Panel", "Fog_Icon", "ListUserPanel", "ListUserBarbie",
     "Old2023ChatGui", "CNP_MicGui", "CNP_SpeedHUD", "SLPanel", "SLIcon",
     "SLCross", "CNP_Crosshair", "CNP_CrosshairPanel", "CNP_CrosshairIcon",
     "CNP_Fly", "CNP_KeyGate", "CNP_GearPanel", "CNP_BeamPanel", "CNP_GearFloat",
@@ -221,9 +218,7 @@ pcall(function() RunService:UnbindFromRenderStep("CNP_ChatMicPosition") end)
 pcall(function() RunService:UnbindFromRenderStep("CNP_CamOffset") end)
 pcall(function() RunService:UnbindFromRenderStep("CNP_Shiftlock2023") end)
 
--- =====================================================================
 -- UNIFIED DRAG SYSTEM
--- =====================================================================
 local Drag = { obj = nil, startPos = nil, startObjPos = nil, moved = false, threshold = 18 }
 
 UserInputService.InputChanged:Connect(function(input)
@@ -250,7 +245,7 @@ local function beginDrag(obj, input, threshold)
     Drag.startPos = input.Position
     Drag.startObjPos = obj.Position
     Drag.moved = false
-    Drag.threshold = threshold or 18
+    Drag.threshold = threshold or 10
 end
 
 local function makeDraggable(frame, handle, threshold)
@@ -264,9 +259,7 @@ local function makeDraggable(frame, handle, threshold)
     end)
 end
 
--- =====================================================================
 -- CONFIG
--- =====================================================================
 local SOUND_ID = "rbxassetid://6968135315" -- gun equip sound
 
 local TARGET_TOOL_NAME = "Gun"
@@ -277,8 +270,8 @@ local SPEED_SAFE_TOOLS = {
 local COOLDOWN_DURATION = 2
 local BASE_SPEED = 16
 -- SPEED (after unlock):  no flick = 45  |  flick = slider value  |  shake hard = even higher
-local SPEED_VALUE = 80        -- slightly slower default @sabrine
-local FLICK_SENS = 1.8
+local SPEED_VALUE = 80
+local FLICK_SENS = 0.85
 local STRAFE_MULT = 1.12      -- A/D while flicking feeds a little more into the shake
 local FORWARD_MULT = 1.05
 local SPEEDCFG = {
@@ -287,7 +280,7 @@ local SPEEDCFG = {
     flickFullAt = 5.5,
     overAt = 26,
     overshoot = 0.10,
-    hardCap = 170,
+    hardCap = 1000,
     upTime = 0.18,
     downTime = 0.36,
     hold = 0.12,
@@ -389,7 +382,7 @@ local SPEED_ANIMATION_IDS = {
 }
 
 -- speedMode: "speed" = flat speed no flick needed | "flick" = old unlock+flick logic
-local speedMode = "speed"
+local speedMode = "noflick" -- "flick" | "noflick"
 
 -- Climb launch (only when speed on) — rebalanced
 local LAUNCH_SPEED = 145
@@ -402,9 +395,7 @@ actionSound.SoundId = SOUND_ID
 actionSound.Volume = 0.3
 actionSound.Parent = SoundService
 
--- =====================================================================
 -- STATE
--- =====================================================================
 local noReloadActive = false
 local autoEquipActive = false
 local enableOldShiftLock = false
@@ -415,7 +406,8 @@ local coilSpeedBoost = false
 local coilActiveSpeed = 16
 local muteSheriffActive = false
 local oldBubbleChatActive = false
-local micActive = false
+local micActive2023 = false
+local micActiveOld = false
 local antiflingActive = false
 
 local speedHumanoid
@@ -433,9 +425,7 @@ local Config = {
 local CurrentDroppedBomb = nil
 local ActiveTools = {}
 
--- =====================================================================
 -- 2. CAMERA / SHIFT LOCK
--- =====================================================================
 local cameraOffsetY = 0.5
 local shiftLockBaseY = 1.5
 local shiftLockX = 2
@@ -531,13 +521,11 @@ RunService:BindToRenderStep(SHIFTLOCK_BIND, Enum.RenderPriority.Camera.Value + 1
     end
 end)
 
--- =====================================================================
 -- 3. SPEED (Mobile Flick & Strafe Boost)
--- =====================================================================
-local FLICK_DEAD_PC     = 130
-local FLICK_REF_PC      = 520
-local FLICK_DEAD_MOBILE = 30
-local FLICK_REF_MOBILE  = 150
+local FLICK_DEAD_PC     = 280
+local FLICK_REF_PC      = 900
+local FLICK_DEAD_MOBILE = 80
+local FLICK_REF_MOBILE  = 300
 local FLICK_A, FLICK_B, FLICK_C = 28, 12, 4
 
 local function flickCurve(x)
@@ -744,23 +732,19 @@ local function speedSetupCharacter(char)
         local root = char:FindFirstChild("HumanoidRootPart")
         local now = os.clock()
 
-        -- only scan anims until unlocked (less lag)
+        -- unlock: emote (list) + any tool
         if speedEnabled and not isUnlocked then
             isEmoting = checkIsEmoting(speedHumanoid)
             if isEmoting then emotePlayedFirst = true end
-        end
-
-        if speedEnabled and not isUnlocked then
             if currentTool and (emotePlayedFirst or isEmoting) then
                 isUnlocked = true
-                unlockMode = "hold"
-                toolHoldStart = os.clock()
                 memorizedTool = currentTool
                 memorizedToolName = currentTool.Name
             end
         end
 
-        local speedOk = speedEnabled and isUnlocked
+        -- must still hold a tool after unlock
+        local speedOk = speedEnabled and isUnlocked and currentTool ~= nil
             and not SPEEDCFG.gearActive(char, currentTool)
 
         if speedOk then
@@ -768,10 +752,32 @@ local function speedSetupCharacter(char)
                 landSlideUntil = 0
                 local flickAmt = renderFlickTarget or 0
                 local desired
-                if flickAmt > 6 then
-                    desired = math.clamp(SPEED_VALUE, BASE_SPEED, SPEED_VALUE)
+                -- both modes speed-glitch; flick: 35 idle / value on flick | noflick: value
+                if speedMode == "flick" then
+                    -- AD / trái-phải rõ + flick mạnh → full speed | không thì 25
+                    local side = false
+                    if UserInputService:IsKeyDown(Enum.KeyCode.A)
+                        or UserInputService:IsKeyDown(Enum.KeyCode.D) then
+                        side = true
+                    else
+                        local cam = Workspace.CurrentCamera
+                        local md = speedHumanoid.MoveDirection
+                        if cam and md.Magnitude > 0.35 then
+                            local right = cam.CFrame.RightVector
+                            local lat = md:Dot(Vector3.new(right.X, 0, right.Z).Unit)
+                            -- phải lệch trái/phải rõ, không tính tiến/lùi
+                            if math.abs(lat) > 0.55 then
+                                side = true
+                            end
+                        end
+                    end
+                    if side and flickAmt > 18 then
+                        desired = math.clamp(SPEED_VALUE, 16, 1000)
+                    else
+                        desired = 25
+                    end
                 else
-                    desired = 26 + (os.clock() % 1) * 4 -- ~26-30, not random() spam
+                    desired = math.clamp(SPEED_VALUE, 16, 1000)
                 end
                 local tConst = (desired > smoothWalkSpeed) and SPEEDCFG.upTime or SPEEDCFG.downTime
                 smoothWalkSpeed, SPD.vel = SPEEDCFG.damp(smoothWalkSpeed, desired, SPD.vel, tConst, dt)
@@ -865,39 +871,37 @@ local function speedSetupCharacter(char)
     table.insert(speedConnections, char.ChildAdded:Connect(function(child)
         if not child:IsA("Tool") then return end
         if not speedEnabled then return end
-        -- speed2: equip bất kỳ tool lại → mất speed
-        if unlockMode == "unequip" and isUnlocked then
-            isUnlocked = false
-            unlockMode = nil
-            emotePlayedFirst = false
-            toolHoldStart = 0
-            return
-        end
-        -- emote + tool → speed1 (cầm lâu vẫn speed1)
         if emotePlayedFirst or isEmoting then
             memorizedTool = child
             memorizedToolName = child.Name
             isUnlocked = true
-            unlockMode = "hold"
-            toolHoldStart = os.clock()
-        elseif isUnlocked and unlockMode == "hold" then
-            memorizedTool = child
-            toolHoldStart = os.clock()
         end
     end))
     table.insert(speedConnections, char.ChildRemoved:Connect(function(child)
         if not child:IsA("Tool") then return end
-        if not speedEnabled then return end
-        local held = toolHoldStart > 0 and (os.clock() - toolHoldStart) or 999
-        -- dưới 2s: emote + cầm + unequip → speed2
-        if (emotePlayedFirst or unlockMode == "hold") and held < SHORT_UNEQUIP then
-            isUnlocked = true
-            unlockMode = "unequip"
-            toolHoldStart = 0
-        elseif unlockMode == "hold" then
-            -- cầm lâu rồi bỏ: vẫn speed1 (hold), không đổi sang speed2
-            toolHoldStart = 0
-        end
+        -- chỉ mất speed khi unequip hết (không còn tool nào trên tay)
+        -- switch tool: ChildRemoved rồi ChildAdded → vẫn cầm tool → giữ speed
+        task.defer(function()
+            if not isUnlocked then return end
+            local ch = player.Character
+            if not ch then return end
+            local stillTool = ch:FindFirstChildOfClass("Tool")
+            if stillTool then
+                memorizedTool = stillTool
+                memorizedToolName = stillTool.Name
+                return
+            end
+            -- unequip thật sự
+            isUnlocked = false
+            emotePlayedFirst = false
+            memorizedTool = nil
+            memorizedToolName = nil
+            renderFlickTarget = 0
+            if speedHumanoid and speedHumanoid.Parent then
+                speedHumanoid.WalkSpeed = BASE_SPEED
+            end
+            smoothWalkSpeed = BASE_SPEED
+        end)
     end))
 
     table.insert(speedConnections, speedHumanoid.Died:Connect(function()
@@ -922,13 +926,12 @@ local function doClimbLaunch()
 
     climbLaunched = true
 
-    -- only launch when speed is on; max ~230
-    if not speedEnabled then
+    -- chỉ khi đã unlock speed (điều kiện emote+tool)
+    if not speedEnabled or not isUnlocked then
         climbLaunched = false
         return
     end
-    local power = LAUNCH_SPEED + math.random(0, 25)
-    power = math.clamp(power, 120, LAUNCH_MAX)
+    local power = math.random(60, 85)
 
     local bv = Instance.new("BodyVelocity")
     bv.Name = "CNP_ClimbLaunch"
@@ -970,9 +973,7 @@ task.spawn(function()
     end
 end)
 
--- =====================================================================
 -- 4. GUN SYSTEM
--- =====================================================================
 local function setupGunSystem(character)
     if not character then return end
     local humanoid = character:WaitForChild("Humanoid", 10); if not humanoid then return end
@@ -1001,9 +1002,7 @@ local function setupGunSystem(character)
     end)
 end
 
--- =====================================================================
 -- 5. CHAT BUBBLES
--- =====================================================================
 local LS = {
     Font = Enum.Font.BuilderSansMedium,
     TextColor = Color3.fromRGB(25, 25, 25),
@@ -1022,7 +1021,6 @@ local LS = {
     -- Stack like reference pic: mic on top, chat under it (above head)
     ChatOffset = Vector3.new(0, 0.45, 0),
     MicOffset  = Vector3.new(0, 2.5, 0), -- studs above head center @sabrine
-    -- @sabrine mic: bubble 36x36, icon 20x20, pad 8, corner 11
     MicCornerRadius = 11, MicHeight = 1.5, MicTailSize = 8,
     MicDecal = "rbxasset://textures/ui/VoiceChat/Muted.png",
     MicX = 0, MicY = 0, MicSize = 36, MicIconSize = 20,
@@ -1033,8 +1031,8 @@ LS.Padding_Y = 4
 local chatGui = nil
 local chatConnections = {}
 local playerBubbles = {}
-local micGui = nil
-local micFrame = nil
+local micBillboard = nil
+local micCharConn = nil
 
 local function getHead(plr)
     local c = plr.Character
@@ -1158,8 +1156,6 @@ local function rebuildBubbles(plr)
         wrapper.LayoutOrder = index; wrapper.BackgroundTransparency = 1
         wrapper.BorderSizePixel = 0; wrapper.ClipsDescendants = false
         wrapper.Parent = stack
-
-        -- @sabrine | tin1 = 0 | tin2 = +0.25 | tin3 = +0.50
         local ageAlpha = (age == 0 and 0) or (age == 1 and 0.08) or 0.18 -- soft fade bubble chat @sabrine
         local frame = Instance.new("Frame")
         frame.Name = "Bubble"
@@ -1429,214 +1425,212 @@ local function initOldChat()
     end)
 end
 
--- =====================================================================
--- MICROPHONE @sabrine
--- EN: Classic voice chat bubble
--- VI: Bong bóng mic voice chat cổ điển
--- BR: Balão clássico de microfone
--- =====================================================================
+-- OLD MIC (billboard) — 2 styles
+local function clearMicBillboard()
+    if micBillboard then pcall(function() micBillboard:Destroy() end); micBillboard = nil end
+    local ch = player.Character
+    if ch then
+        local h = ch:FindFirstChild("Head")
+        if h then
+            local o = h:FindFirstChild("RealRobloxMicBubble")
+            if o then pcall(function() o:Destroy() end) end
+        end
+    end
+end
 
 local function destroyMic()
-    pcall(function()
-        RunService:UnbindFromRenderStep("CNP_ChatMicPosition")
-    end)
+    if micCharConn then pcall(function() micCharConn:Disconnect() end); micCharConn = nil end
+    clearMicBillboard()
+end
 
-    if micGui then
-        micGui:Destroy()
-        micGui = nil
+-- style: "2023" | "old"
+local function createMicBubble(character, style)
+    local head = character:WaitForChild("Head", 10)
+    if not head then return end
+    clearMicBillboard()
+
+    local MIC_IMAGE, MIC_SIZE, ARROW_SIZE, MIC_Y, ARROW_Y, BB_SIZE
+    if style == "2023" then
+        MIC_IMAGE = "rbxassetid://92074253705073"
+        MIC_SIZE, ARROW_SIZE = 88, 58
+        MIC_Y, ARROW_Y = 32, 18
+        BB_SIZE = 150
+    else
+        MIC_IMAGE = "rbxassetid://125645701084976"
+        MIC_SIZE, ARROW_SIZE = 33, 58
+        MIC_Y, ARROW_Y = 52, 18
+        BB_SIZE = 110
     end
 
-    micFrame = nil
+    local billboard = Instance.new("BillboardGui")
+    billboard.Name = "RealRobloxMicBubble"
+    billboard.Adornee = head
+    billboard.Size = UDim2.fromOffset(BB_SIZE, BB_SIZE)
+    billboard.StudsOffset = Vector3.new(0, 2.3, 0)
+    billboard.AlwaysOnTop = true
+    billboard.LightInfluence = 0
+    billboard.MaxDistance = 150
+    billboard.Parent = head
+    micBillboard = billboard
+
+    local container = Instance.new("Frame")
+    container.Size = UDim2.fromScale(1, 1)
+    container.BackgroundTransparency = 1
+    container.Parent = billboard
+
+    local arrow = Instance.new("TextLabel")
+    arrow.Name = "Arrow"
+    arrow.AnchorPoint = Vector2.new(0.5, 0.5)
+    arrow.Size = UDim2.fromOffset(ARROW_SIZE, ARROW_SIZE)
+    arrow.Position = UDim2.new(0.5, 0, 0.5, ARROW_Y - 19)
+    arrow.BackgroundTransparency = 1
+    arrow.Text = "▼"
+    arrow.TextColor3 = Color3.fromRGB(244, 244, 244)
+    arrow.TextScaled = true
+    arrow.Font = Enum.Font.GothamBold
+    arrow.ZIndex = 1
+    arrow.Parent = container
+
+    local mic = Instance.new("ImageLabel")
+    mic.Name = "Mic"
+    mic.AnchorPoint = Vector2.new(0.5, 0.5)
+    mic.Size = UDim2.fromOffset(MIC_SIZE, MIC_SIZE)
+    mic.Position = UDim2.new(0.5, 0, 0.5, MIC_Y - 61)
+    mic.BackgroundTransparency = 1
+    mic.Image = MIC_IMAGE
+    mic.ScaleType = Enum.ScaleType.Fit
+    mic.ZIndex = 2
+    mic.Parent = container
 end
 
-local function initMic()
-    if micGui then return end
-
-    micGui = Instance.new("ScreenGui")
-    micGui.Name = "CNP_MicGui"
-    micGui.ResetOnSpawn = false
-    micGui.IgnoreGuiInset = true
-    micGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-    micGui.DisplayOrder = 1001
-    micGui.Parent = pg
-
-    -- MIC FRAME
-    -- Body: 36x36
-    -- Tail: 10x6
-    micFrame = Instance.new("Frame")
-    micFrame.Name = "MicBubble"
-    micFrame.AnchorPoint = Vector2.new(0.5, 1)
-    micFrame.Size = UDim2.fromOffset(36, 42)
-    micFrame.BackgroundTransparency = 1
-    micFrame.BorderSizePixel = 0
-    micFrame.ZIndex = 100
-    micFrame.Visible = false
-    micFrame.ClipsDescendants = false
-    micFrame.Parent = micGui
-
-    -- DISTANCE SCALE
-    local us = Instance.new("UIScale")
-    us.Name = "DistanceScale"
-    us.Scale = 1
-    us.Parent = micFrame
-
-    -- BODY
-    local body = Instance.new("Frame")
-    body.Name = "Body"
-    body.Position = UDim2.fromOffset(0, 0)
-    body.Size = UDim2.fromOffset(36, 36)
-    body.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-    body.BackgroundTransparency = 0
-    body.BorderSizePixel = 0
-    body.ZIndex = 2
-    body.Parent = micFrame
-
-    local corner = Instance.new("UICorner")
-    corner.CornerRadius = UDim.new(0, 10)
-    corner.Parent = body
-
-    -- MICROPHONE ICON
-    local img = Instance.new("ImageLabel")
-    img.Name = "MicIcon"
-    img.BackgroundTransparency = 1
-    img.BorderSizePixel = 0
-    img.Image = LS.MicDecal
-    img.ScaleType = Enum.ScaleType.Fit
-    img.AnchorPoint = Vector2.new(0.5, 0.5)
-    img.Position = UDim2.fromOffset(18, 18)
-    img.Size = UDim2.fromOffset(20, 20)
-    img.ZIndex = 3
-    img.Parent = body
-
-    -- CLASSIC TAIL
-    local micTail = Instance.new("Frame")
-    micTail.Name = "MicTail"
-    micTail.Size = UDim2.fromOffset(10, 10)
-    micTail.AnchorPoint = Vector2.new(0.5, 0.5)
-    micTail.Position = UDim2.fromOffset(18, 34)
-    micTail.Rotation = 45
-    micTail.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-    micTail.BackgroundTransparency = 0
-    micTail.BorderSizePixel = 0
-    micTail.ZIndex = 1
-    micTail.Parent = micFrame
-
-    -- POSITION UPDATE
-    RunService:BindToRenderStep(
-        "CNP_ChatMicPosition",
-        Enum.RenderPriority.Camera.Value + 6,
-        function()
-            local camera = Workspace.CurrentCamera
-
-            if not camera or not micFrame then
-                return
-            end
-
-            local head = getHead(player)
-
-            if not head then
-                micFrame.Visible = false
-                return
-            end
-
-            local headPos = head.Position
-            local distance = (camera.CFrame.Position - headPos).Magnitude
-
-            -- 3D OFFSET (X / Y / Z)
-            local worldPos = head.CFrame:PointToWorldSpace(
-                LS.MicOffset
-            )
-
-            local screenPos = camera:WorldToViewportPoint(worldPos)
-
-            if screenPos.Z <= 0 or distance > LS.MaxDistance then
-                micFrame.Visible = false
-                return
-            end
-
-            -- DISTANCE SCALE
-            local denom = math.max(
-                LS.MaxDistance - LS.ScaleStart,
-                0.001
-            )
-
-            local t = (distance - LS.ScaleStart) / denom
-
-            local scale = math.clamp(
-                1 - t * (1 - LS.MinScale),
-                LS.MinScale,
-                1
-            )
-
-            micFrame.Visible = true
-
-            local distanceScale = micFrame:FindFirstChild("DistanceScale")
-
-            if distanceScale then
-                distanceScale.Scale = scale
-            end
-
-            -- SCREEN POSITION X / Y
-            local offsetX = (LS.MicX or 0) * scale
-            local offsetY = (LS.MicY or 0) * scale
-
-            micFrame.Position = UDim2.fromOffset(
-                math.floor(screenPos.X + offsetX + 0.5),
-                math.floor(screenPos.Y - offsetY + 0.5)
-            )
-        end
-    )
+local function setMicStyle(style, on)
+    destroyMic()
+    if not on then return end
+    local function hook(char)
+        createMicBubble(char, style)
+    end
+    if player.Character then task.spawn(hook, player.Character) end
+    micCharConn = player.CharacterAdded:Connect(hook)
 end
 
--- =====================================================================
 -- EMOTES TOOL (manual only - does not auto appear / reappear)
--- =====================================================================
 local emoteTool = nil
 local emoteHubLoaded = false
+local emoteToolOn = false
+local emoteSlotConn = nil
 
 local function loadEmoteHub()
-    -- Cho phép mở lại hub mỗi lần bấm (không kẹt sau lần load đầu)
     local ok, err = pcall(function()
-        if type(loadstring) ~= "function" then error("executor has no loadstring") end
+        if type(loadstring) ~= "function" then error("no loadstring") end
         loadstring(game:HttpGet(
             "https://raw.githubusercontent.com/7yd7/Hub/refs/heads/Branch/GUIS/Emotes.lua"
         ))()
     end)
-    if ok then
-        emoteHubLoaded = true
-    else
-        emoteHubLoaded = false
-        warn("[CNP] Emote hub load failed: ", err)
+    if ok then emoteHubLoaded = true
+    else emoteHubLoaded = false; warn("[panel] emote hub:", err) end
+end
+
+local function removeEmotesTool()
+    local function wipe(parent)
+        if not parent then return end
+        local t = parent:FindFirstChild("Emotes")
+        if t then pcall(function() t:Destroy() end) end
+    end
+    wipe(player:FindFirstChildOfClass("Backpack"))
+    wipe(player.Character)
+    if emoteTool then pcall(function() emoteTool:Destroy() end) end
+    emoteTool = nil
+end
+
+local function forceEmotesSlot2()
+    -- Emotes = slot 2: reorder Parent once, no Heartbeat spam
+    local bp = player:FindFirstChildOfClass("Backpack")
+    if not bp then return end
+    local em = bp:FindFirstChild("Emotes")
+    if not em or not em:IsA("Tool") then return end
+    local tools = {}
+    for _, c in ipairs(bp:GetChildren()) do
+        if c:IsA("Tool") and c ~= em then
+            table.insert(tools, c)
+        end
+    end
+    -- rebuild order: tool1, Emotes, rest
+    for _, t in ipairs(tools) do t.Parent = bp end -- ensure listed
+    em.Parent = bp
+    if #tools == 0 then return end
+    -- put first tool before emotes by parenting sequence
+    local first = tools[1]
+    first.Parent = nil
+    em.Parent = nil
+    first.Parent = bp
+    em.Parent = bp
+    for i = 2, #tools do
+        tools[i].Parent = bp
     end
 end
 
 local function GiveEmotesTool()
-    -- Only create if not already present in current backpack/character
     local backpack = player:FindFirstChildOfClass("Backpack")
-    local char = player.Character
-    if backpack and backpack:FindFirstChild("Emotes") then return end
-    if char and char:FindFirstChild("Emotes") then return end
-
-    if emoteTool and emoteTool.Parent then
-        pcall(function() emoteTool:Destroy() end)
-        emoteTool = nil
+    if not backpack then
+        backpack = player:WaitForChild("Backpack", 8)
     end
-
-    backpack = backpack or player:WaitForChild("Backpack", 5)
     if not backpack then return end
-
+    local char = player.Character
+    local existing = backpack:FindFirstChild("Emotes")
+        or (char and char:FindFirstChild("Emotes"))
+    if existing and existing:IsA("Tool") then
+        emoteTool = existing
+        -- try keep as slot 2 only if in backpack
+        if existing.Parent == backpack then
+            forceEmotesSlot2()
+        end
+        return
+    end
     emoteTool = Instance.new("Tool")
     emoteTool.Name = "Emotes"
-    emoteTool.ToolTip = "Emotes"
+    emoteTool.ToolTip = "Emotes (no function)"
     emoteTool.RequiresHandle = false
     emoteTool.CanBeDropped = false
-    -- Emote tool has no function (only an item to hold). Use the "emote hub" button for the hub.
     emoteTool.Parent = backpack
+    forceEmotesSlot2()
 end
 
--- =====================================================================
+local emoteCharConn = nil
+local emoteBagConn = nil
+local emoteAcc = 0
+
+local function setEmoteToolOn(on)
+    emoteToolOn = on and true or false
+    if emoteSlotConn then pcall(function() emoteSlotConn:Disconnect() end); emoteSlotConn = nil end
+    if emoteCharConn then pcall(function() emoteCharConn:Disconnect() end); emoteCharConn = nil end
+    if emoteBagConn then pcall(function() emoteBagConn:Disconnect() end); emoteBagConn = nil end
+    if not emoteToolOn then
+        removeEmotesTool()
+        return
+    end
+    GiveEmotesTool()
+    emoteCharConn = player.CharacterAdded:Connect(function()
+        if not emoteToolOn then return end
+        task.wait(0.5)
+        GiveEmotesTool()
+    end)
+    -- only recreate Emotes if deleted; never touch other tools
+    local bp = player:FindFirstChildOfClass("Backpack")
+    if bp then
+        emoteBagConn = bp.ChildRemoved:Connect(function(ch)
+            if not emoteToolOn then return end
+            if ch.Name == "Emotes" then
+                task.delay(0.15, function()
+                    if emoteToolOn then GiveEmotesTool() end
+                end)
+            end
+        end)
+    end
+end
+
+
+
 -- FOG (simplified - no themes)
--- =====================================================================
 local applyGlass, fogGui, fogIconGui
 do
 local fogToggleBtn
@@ -1945,9 +1939,7 @@ do
     end)
 end
 
--- =====================================================================
 -- MUTE SHERIFF KILL SOUND
--- =====================================================================
 end -- close FOG block
 
 local TargetSoundName = "Kill"
@@ -1997,9 +1989,7 @@ local function muteSheriffDisable()
     muteSheriffDisconnect()
 end
 
--- =====================================================================
 -- UI HELPERS
--- =====================================================================
 -- UI already defined early @sabrine
 
 local function softTween(obj, props, t)
@@ -2100,8 +2090,8 @@ function UI.toggle(parent, order, text, initial, callback)
     local state = initial and true or false
     local onCol  = UI.accent
     local offCol = UI.off
-    local onHover  = Color3.fromRGB(70, 160, 105)
-    local offHover = Color3.fromRGB(185, 70, 70)
+    local onHover  = Color3.fromRGB(255, 130, 170)
+    local offHover = Color3.fromRGB(240, 210, 220)
 
     local b = Instance.new("TextButton")
     b.Size = UDim2.new(1, 0, 0, isMobile and 34 or 36)
@@ -2137,7 +2127,7 @@ function UI.toggle(parent, order, text, initial, callback)
         b.BackgroundColor3 = state and onCol or offCol
         b.BackgroundTransparency = 0
         lbl.Text = text .. ": " .. statusWord()
-        lbl.TextColor3 = Color3.new(1, 1, 1)
+        lbl.TextColor3 = state and Color3.new(1, 1, 1) or Color3.fromRGB(90, 50, 70)
     end
     paint()
 
@@ -2299,31 +2289,42 @@ function UI.slider(parent, order, label, minV, maxV, curV, callback, tall)
     local barH = tall and 10 or 6
     local barY = tall and 40 or 30
     local knS = tall and 18 or 14
+    -- full width track, gray (not red), knob stays inside ends
     local bar = Instance.new("Frame", wrap)
-    bar.Size = UDim2.new(1, -24, 0, barH); bar.Position = UDim2.new(0, 12, 0, barY)
-    bar.BackgroundColor3 = UI.off; bar.BorderSizePixel = 0
+    bar.Size = UDim2.new(1, -20, 0, barH)
+    bar.Position = UDim2.new(0, 10, 0, barY)
+    bar.BackgroundColor3 = Color3.fromRGB(55, 55, 62)
+    bar.BorderSizePixel = 0
     Instance.new("UICorner", bar).CornerRadius = UDim.new(1, 0)
-    local r = (curV - minV) / math.max(maxV - minV, 1)
+    local r = math.clamp((curV - minV) / math.max(maxV - minV, 1), 0, 1)
     local fill = Instance.new("Frame", bar)
     fill.Size = UDim2.new(r, 0, 1, 0)
-    fill.BackgroundColor3 = UI.accent; fill.BorderSizePixel = 0
+    fill.BackgroundColor3 = UI.accent
+    fill.BorderSizePixel = 0
     Instance.new("UICorner", fill).CornerRadius = UDim.new(1, 0)
     local kn = Instance.new("Frame", bar)
     kn.Size = UDim2.fromOffset(knS, knS)
-    kn.Position = UDim2.new(r, -knS / 2, 0.5, -knS / 2)
-    kn.BackgroundColor3 = Color3.fromRGB(236, 232, 226); kn.BorderSizePixel = 0
+    kn.AnchorPoint = Vector2.new(0.5, 0.5)
+    kn.Position = UDim2.new(r, 0, 0.5, 0)
+    kn.BackgroundColor3 = Color3.fromRGB(245, 245, 248)
+    kn.BorderSizePixel = 0
+    kn.ZIndex = 2
     Instance.new("UICorner", kn).CornerRadius = UDim.new(1, 0)
 
     local hit = Instance.new("TextButton", bar)
-    hit.Size = UDim2.new(1, 0, 3, 12); hit.Position = UDim2.new(0, 0, 0, -8)
-    hit.BackgroundTransparency = 1; hit.Text = ""; hit.Active = true
+    hit.Size = UDim2.new(1, 0, 0, 28)
+    hit.Position = UDim2.new(0, 0, 0.5, -14)
+    hit.BackgroundTransparency = 1
+    hit.Text = ""
+    hit.Active = true
+    hit.ZIndex = 3
     local dragging = false
     local function update(x)
         local w = math.max(bar.AbsoluteSize.X, 1)
         local pos = math.clamp((x - bar.AbsolutePosition.X) / w, 0, 1)
         local v = math.floor(minV + (maxV - minV) * pos + 0.5)
         fill.Size = UDim2.new(pos, 0, 1, 0)
-        kn.Position = UDim2.new(pos, -knS / 2, 0.5, -knS / 2)
+        kn.Position = UDim2.new(pos, 0, 0.5, 0)
         lbl.Text = label .. ": " .. tostring(v)
         callback(v)
     end
@@ -2348,9 +2349,7 @@ function UI.slider(parent, order, label, minV, maxV, curV, callback, tall)
     return wrap
 end
 
--- =====================================================================
 -- MAIN PANEL
--- =====================================================================
 local mainGui = Instance.new("ScreenGui")
 mainGui.Name = "CNP_Panel"; mainGui.ResetOnSpawn = false
 mainGui.DisplayOrder = 2147483647
@@ -2361,65 +2360,141 @@ pcall(function() mainGui.Parent = game:GetService("CoreGui") end)
 if not mainGui.Parent then mainGui.Parent = pg end
 mainGui.Enabled = true
 
+-- shell + CanvasGroup = bo góc clip đúng (không tràn / không lỗi góc)
 local mainFrame = Instance.new("Frame", mainGui)
 do
-    local vp = getViewport()
-    -- @sabrine | EN: long rectangle | VI: bảng chữ nhật dài | BR: retângulo longo
-    local mw = isMobile and math.clamp(math.floor(vp.X * 0.55), 280, 340) or 380
-    local mh = isMobile and math.min(520, math.max(360, math.floor(vp.Y - 70))) or 560
+    local mw = isMobile and 260 or 340
+    local mh = isMobile and 440 or 500
     mainFrame.Size = UDim2.new(0, mw, 0, mh)
     mainFrame.Position = UDim2.new(0.5, -mw / 2, 0.5, -mh / 2)
 end
-mainFrame.BackgroundColor3 = UI.bg
+mainFrame.BackgroundTransparency = 1
 mainFrame.BorderSizePixel = 0
-mainFrame.ClipsDescendants = true
-mainFrame.BackgroundTransparency = 0
 mainFrame.Active = true
-Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0, 5)
+
+local panelClip = Instance.new("CanvasGroup", mainFrame)
+panelClip.Name = "PanelClip"
+panelClip.Size = UDim2.fromScale(1, 1)
+panelClip.BackgroundColor3 = UI.bg
+panelClip.BorderSizePixel = 0
+panelClip.GroupTransparency = 0
+Instance.new("UICorner", panelClip).CornerRadius = UDim.new(0, 14)
 do
-    local st = Instance.new("UIStroke", mainFrame)
+    local st = Instance.new("UIStroke", panelClip)
     st.Color = UI.line
-    st.Transparency = 0.4
-    st.Thickness = 1
+    st.Transparency = 0.25
+    st.Thickness = 1.5
 end
--- no decor strip @sabrine
 
 UI.full = mainFrame.Size
 
-local topBar = Instance.new("TextLabel", mainFrame)
-topBar.Size = UDim2.new(1, -70, 0, 34); topBar.Position = UDim2.new(0, 0, 0, 0)
-topBar.BackgroundTransparency = 1; topBar.Text = "Panel Sabrine"
-topBar.TextColor3 = UI.text; topBar.Font = UI.titleFont; topBar.TextSize = 17
-topBar.TextXAlignment = Enum.TextXAlignment.Left; topBar.Active = true
-topBar.ZIndex = 3
+-- parent UI children into panelClip (bo góc)
+local function panelParent()
+    return panelClip
+end
+
+-- header solid
+local dragBar = Instance.new("Frame", panelClip)
+dragBar.Name = "DragBar"
+dragBar.Size = UDim2.new(1, 0, 0, 40)
+dragBar.BackgroundColor3 = UI.bg
+dragBar.BackgroundTransparency = 0
+dragBar.BorderSizePixel = 0
+dragBar.Active = true
+dragBar.ZIndex = 60
+-- no corner on header (tránh tràn bo góc panel)
+
+local topBar = Instance.new("TextLabel", dragBar)
+topBar.Size = UDim2.new(1, -70, 1, 0)
+topBar.BackgroundTransparency = 1
+topBar.Text = "Sabrine Panel"
+topBar.TextColor3 = Color3.fromRGB(255, 105, 150)
+topBar.Font = UI.titleFont
+topBar.TextSize = 17
+topBar.TextXAlignment = Enum.TextXAlignment.Left
+topBar.Active = false
+topBar.ZIndex = 61
 Instance.new("UIPadding", topBar).PaddingLeft = UDim.new(0, 18)
 
+local minBtn = Instance.new("TextButton", panelClip)
+minBtn.Size = UDim2.fromOffset(30, 30)
+minBtn.Position = UDim2.new(1, -62, 0, 4)
+minBtn.BackgroundTransparency = 1
+minBtn.TextColor3 = UI.dim
+minBtn.Font = UI.font
+minBtn.TextSize = 22
+minBtn.Text = "-"
+minBtn.BorderSizePixel = 0
+minBtn.ZIndex = 62
+minBtn.Active = true
 
-local minBtn = Instance.new("TextButton", mainFrame)
-minBtn.Size = UDim2.fromOffset(30, 30); minBtn.Position = UDim2.new(1, -62, 0, 2)
-minBtn.BackgroundTransparency = 1; minBtn.TextColor3 = UI.dim
-minBtn.Font = UI.font; minBtn.TextSize = 22; minBtn.Text = "-"; minBtn.BorderSizePixel = 0
-minBtn.ZIndex = 4; minBtn.Active = true
+local closeBtnMain = Instance.new("TextButton", panelClip)
+closeBtnMain.Size = UDim2.fromOffset(30, 30)
+closeBtnMain.Position = UDim2.new(1, -30, 0, 4)
+closeBtnMain.BackgroundTransparency = 1
+closeBtnMain.TextColor3 = UI.dim
+closeBtnMain.Font = UI.font
+closeBtnMain.TextSize = 20
+closeBtnMain.Text = "×"
+closeBtnMain.BorderSizePixel = 0
+closeBtnMain.ZIndex = 62
+closeBtnMain.Active = true
 
--- Close X → confirm (highest DisplayOrder)
-local closeBtnMain = Instance.new("TextButton", mainFrame)
-closeBtnMain.Size = UDim2.fromOffset(30, 30); closeBtnMain.Position = UDim2.new(1, -30, 0, 2)
-closeBtnMain.BackgroundTransparency = 1; closeBtnMain.TextColor3 = UI.dim
-closeBtnMain.Font = UI.font; closeBtnMain.TextSize = 20; closeBtnMain.Text = "×"; closeBtnMain.BorderSizePixel = 0
-closeBtnMain.ZIndex = 4; closeBtnMain.Active = true
-
-local titleLine = Instance.new("Frame", mainFrame)
-titleLine.Size = UDim2.new(1, -24, 0, 1)
-titleLine.Position = UDim2.new(0, 12, 0, 38)
+local titleLine = Instance.new("Frame", panelClip)
+titleLine.Size = UDim2.new(1, 0, 0, 1)
+titleLine.Position = UDim2.new(0, 0, 0, 40)
 titleLine.BackgroundColor3 = UI.line
-titleLine.BackgroundTransparency = 0.5; titleLine.BorderSizePixel = 0
+titleLine.BackgroundTransparency = 0.35
+titleLine.BorderSizePixel = 0
+titleLine.ZIndex = 60
 
-makeDraggable(mainFrame, topBar)
+makeDraggable(mainFrame, dragBar, 6)
 
--- snow decor removed
+-- hoa rơi (sakura)
+do
+    local petalId = "rbxassetid://118618266770674"
+    local layer = Instance.new("Frame", panelClip)
+    layer.Name = "PetalLayer"
+    layer.Size = UDim2.fromScale(1, 1)
+    layer.Position = UDim2.new(0, 0, 0, 0)
+    layer.BackgroundTransparency = 1
+    layer.ClipsDescendants = true
+    layer.ZIndex = 50
+    layer.Active = false
 
-local scroll = Instance.new("ScrollingFrame", mainFrame)
-scroll.Size = UDim2.new(1, -16, 1, -44); scroll.Position = UDim2.new(0, 10, 0, 38)
+    task.spawn(function()
+        while mainFrame and mainFrame.Parent do
+            if mainGui.Enabled and mainFrame.Visible then
+                local img = Instance.new("ImageLabel")
+                img.BackgroundTransparency = 1
+                img.Image = petalId
+                img.Size = UDim2.fromOffset(math.random(14, 26), math.random(14, 26))
+                img.Position = UDim2.new(math.random(), 0, -0.02, 0)
+                img.Rotation = math.random(0, 360)
+                img.ImageTransparency = 0.12
+                img.ZIndex = 50
+                img.Active = false
+                img.ZIndex = 1
+                img.Parent = layer
+                local dur = 3.2 + math.random() * 2.5
+                local drift = (math.random() - 0.5) * 0.35
+                TweenService:Create(img, TweenInfo.new(dur, Enum.EasingStyle.Linear), {
+                    Position = UDim2.new(img.Position.X.Scale + drift, 0, 1.08, 0),
+                    Rotation = img.Rotation + math.random(-120, 120),
+                    ImageTransparency = 0.75,
+                }):Play()
+                task.delay(dur + 0.1, function()
+                    if img then img:Destroy() end
+                end)
+            end
+            task.wait(0.18 + math.random() * 0.22)
+        end
+    end)
+end
+
+
+local scroll = Instance.new("ScrollingFrame", panelClip)
+scroll.Size = UDim2.new(1, -18, 1, -50); scroll.Position = UDim2.new(0, 9, 0, 44)
 scroll.BackgroundTransparency = 1; scroll.BorderSizePixel = 0
 scroll.ScrollBarThickness = 0 -- no scrollbar @sabrine
 scroll.ScrollBarImageTransparency = 1
@@ -2431,7 +2506,7 @@ scroll.Active = true
 scroll.Selectable = false
 scroll.ElasticBehavior = Enum.ElasticBehavior.Always
 scroll.ClipsDescendants = true
-scroll.ZIndex = 2
+scroll.ZIndex = 4
 do
     local lay = Instance.new("UIListLayout", scroll)
     lay.Padding = UDim.new(0, 5); lay.SortOrder = Enum.SortOrder.LayoutOrder
@@ -2451,7 +2526,6 @@ end
 local isMini = false
 
 -- ===== MOVEMENT =====
--- header removed (flat list) @sabrine
 UI.toggle(scroll, 1, T("speed", "tốc độ", "velocidade"), false, function(v)
     speedEnabled = v
     if not v then
@@ -2464,21 +2538,22 @@ UI.toggle(scroll, 1, T("speed", "tốc độ", "velocidade"), false, function(v)
     end
 end)
 
-UI.slider(scroll, 2, T("speed value", "giá trị tốc độ", "valor da velocidade"), 80, 300, SPEED_VALUE, function(v)
+UI.slider(scroll, 2, T("speed value", "giá trị tốc độ", "valor da velocidade"), 16, 1000, SPEED_VALUE, function(v)
     SPEED_VALUE = v
 end, true)
-
--- fly gui → order 2 (later)
--- esp → order 3 (later)
+-- mode under speed: only one active (no paint fight)
+UI.toggle(scroll, 2.1, T("speed no flick", "speed không flick", "speed no flick"), true, function(v)
+    if v then speedMode = "noflick" end
+end)
+UI.toggle(scroll, 2.2, T("speed flick", "speed flick", "speed flick"), false, function(v)
+    if v then speedMode = "flick" else speedMode = "noflick" end
+end)
 UI.toggle(scroll, 14, T("no reload animation", "tắt anim nạp đạn", "sem animação de reload"), noReloadActive, function(v) noReloadActive = v end)
--- crosshair → order 5 (later)
 
 -- separator removed
 
 
--- =====================================================================
 -- HOTBAR (for mobile) — quick equip bar
--- =====================================================================
 local hotbarActive = false
 local hotbarGui = nil
 local hotbarConns = {}
@@ -2742,9 +2817,7 @@ local function initHotbar()
 end
 
 
--- =====================================================================
 -- ANTIFLING = noclip other players only (not walls)
--- =====================================================================
 local noclipConn = nil
 local noclipAcc = 0
 local function setAntifling(on)
@@ -2777,12 +2850,28 @@ local function setAntifling(on)
 end
 
 -- ===== TOOLS =====
--- header removed (flat list) @sabrine
--- c4 menu → order 7 (later)
 UI.action(scroll, 56, T("emote hub", "hub emote", "hub de emotes"), function() loadEmoteHub() end)
-UI.action(scroll, 57, T("emote tool", "công cụ emote", "ferramenta de emote"), function()
-    GiveEmotesTool()
-    print("emote tool -> backpack")
+UI.toggle(scroll, 15, T("emote tool", "emote tool", "emote tool"), false, function(v)
+    setEmoteToolOn(v)
+end)
+-- cursor + skybox by @3l3vxs_
+UI.action(scroll, 56.1, T("cursor changer · @3l3vxs_", "cursor changer · @3l3vxs_", "cursor changer · @3l3vxs_"), function()
+    local ok, err = pcall(function()
+        loadstring(game:HttpGet("https://luauforge-antiraw.netlify.app/raw/cursor-changer-vDwQBkMcuzzZ0inr0xFEppe"))()
+    end)
+    if not ok then warn("[panel] cursor changer:", err) end
+end)
+UI.action(scroll, 56.2, T("skybox changer · @3l3vxs_", "skybox changer · @3l3vxs_", "skybox changer · @3l3vxs_"), function()
+    local ok, err = pcall(function()
+        loadstring(game:HttpGet("https://luauforge-antiraw.netlify.app/raw/skybox-changer-KzGBF0jjBzMAUgAGWeaFs4Q"))()
+    end)
+    if not ok then warn("[panel] skybox changer:", err) end
+end)
+UI.action(scroll, 57.5, T("old sound shoot · @nightshift485", "old sound shoot · @nightshift485", "old sound shoot · @nightshift485"), function()
+    local ok, err = pcall(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/Nightshift485TheSuperhero/OldGunshotMm2HarvesterGingerScopeLuger/refs/heads/main/script.lua"))()
+    end)
+    if not ok then warn("[panel] old sound shoot:", err) end
 end)
 UI.action(scroll, 58, T("f3x tool", "công cụ f3x", "ferramenta f3x"), function()
     local ok, err = pcall(function()
@@ -2810,7 +2899,6 @@ end)
 UI.separator(scroll, 10.5)
 
 -- ===== VISUAL =====
--- header removed (flat list) @sabrine
 UI.toggle(scroll, 8, T("shiftlock 2023", "shiftlock 2023", "shiftlock 2023"), enableOldShiftLock, function(v)
     enableOldShiftLock = v
     if not v then
@@ -2832,11 +2920,24 @@ UI.toggle(scroll, 4, T("old chat", "old chat", "old chat"), oldBubbleChatActive,
     oldBubbleChatActive = v
     if v then initOldChat() else destroyOldChat() end
 end)
-UI.toggle(scroll, 5, T("microphone", "micro", "microfone"), micActive, function(v)
-    micActive = v
-    if v then initMic() else destroyMic() end
+UI.toggle(scroll, 5, T("old mic + cam 2023", "old mic + cam 2023", "old mic + cam 2023"), false, function(v)
+    micActive2023 = v
+    if v then
+        micActiveOld = false
+        setMicStyle("2023", true)
+    else
+        setMicStyle("2023", false)
+    end
 end)
--- @sabrine | EN: old animation | VI: animation cũ | BR: animação antiga
+UI.toggle(scroll, 5.1, T("old mic", "old mic", "old mic"), false, function(v)
+    micActiveOld = v
+    if v then
+        micActive2023 = false
+        setMicStyle("old", true)
+    else
+        setMicStyle("old", false)
+    end
+end)
 local oldAnimOn = false
 UI.toggle(scroll, 6, T("old animation", "animation cũ", "animação antiga"), false, function(v)
     oldAnimOn = v
@@ -2949,567 +3050,7 @@ UI.toggle(scroll, 12, T("mute sheriff kill", "tắt tiếng kill sheriff", "sile
     if v then muteSheriffEnable() else muteSheriffDisable() end
 end)
 
--- =====================================================================
--- CROSSHAIR
--- =====================================================================
-do
-    local IDS = {
-        -- new crosshairs
-        135664831329896,
-        84061079851935,
-        117904815213842,
-        -- MouseLockedCursor (Image ids)
-        106992068239006, -- green
-        111484643328877, -- red
-        106528735245531, -- white
-        108310581939634, -- magenta
-        107297431814947, -- pink
-        130093398539862, -- purple
-        73309572327512,  -- blue
-        111655608294842, -- red 2
-        72430341332878,  -- teal
-        114300729287839, -- dark
-    }
-    local X = { built = false, size = 40, enabled = false, cur = IDS[1] }
-    local gui, holder, panel, thumbs, setOn, render, cache = nil, nil, nil, {}, nil, nil, {}
-
-    local function mount(g)
-        local ok = pcall(function() g.Parent = (gethui and gethui()) or pg end)
-        if not ok or not g.Parent then g.Parent = pg end
-    end
-
-    local function loadImage(label, id)
-        if cache[id] then label.Image = cache[id]; return end
-        local cands = {
-            "rbxassetid://" .. id,
-            "http://www.roblox.com/asset/?id=" .. id,
-            "rbxthumb://type=Asset&id=" .. id .. "&w=420&h=420",
-        }
-        if type(game.GetObjects) == "function" then
-            pcall(function()
-                local o = game:GetObjects("rbxassetid://" .. id)[1]
-                if o and (o:IsA("Decal") or o:IsA("Texture")) and o.Texture ~= "" then
-                    table.insert(cands, 1, o.Texture)
-                end
-            end)
-        end
-        local CP = game:GetService("ContentProvider")
-        for _, c in ipairs(cands) do
-            label.Image = c
-            local ok = false
-            pcall(function()
-                CP:PreloadAsync({ label }, function(_, st)
-                    if st == Enum.AssetFetchStatus.Success then ok = true end
-                end)
-            end)
-            if ok or label.IsLoaded then cache[id] = c; return end
-        end
-        label.Image = cands[1]
-    end
-
-    local function shiftlockOn()
-        -- only true mouse-lock / shiftlock (not camera offset alone)
-        return UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter
-    end
-
-    local function isOurs(v)
-        local sg = v:FindFirstAncestorOfClass("ScreenGui")
-        if not sg then return false end
-        local n = sg.Name
-        return n:sub(1, 4) == "CNP_" or n == "Fog_Panel" or n == "Fog_Icon"
-            or n == "C4_Modern_Menu" or n == "ListUserPanel"
-            or n == "Old2023ChatGui" or n == "SLPanel" or n == "SLIcon"
-    end
-
-    local hidden = {}
-    local function hideObj(v)
-        if hidden[v] then return end
-        local rec = {}
-        pcall(function()
-            if v:IsA("ImageLabel") or v:IsA("ImageButton") then
-                rec.ImageTransparency = v.ImageTransparency
-                v.ImageTransparency = 1
-            end
-            if v:IsA("GuiObject") then
-                rec.Visible = v.Visible
-                v.Visible = false
-            end
-        end)
-        hidden[v] = rec
-    end
-    local function restoreNative()
-        for v, rec in pairs(hidden) do
-            pcall(function()
-                if rec.ImageTransparency ~= nil then v.ImageTransparency = rec.ImageTransparency end
-                if rec.Visible ~= nil then v.Visible = rec.Visible end
-            end)
-        end
-        hidden = {}
-    end
-
-    local SHIFT_NAME_HINTS = {
-        mouselock=true, shiftlock=true, mouse_lock=true, shift_lock=true,
-        crosshair=true, reticle=true, retical=true, mouseicon=true,
-    }
-    local function nameLooksNative(n)
-        n = string.lower(n or "")
-        for k in pairs(SHIFT_NAME_HINTS) do
-            if n:find(k, 1, true) then return true end
-        end
-        return false
-    end
-
-    -- Lightweight: only scan likely containers, not every descendant every frame
-    local function sweepNative()
-        local roots = { pg }
-        pcall(function() table.insert(roots, game:GetService("CoreGui")) end)
-        for _, root in ipairs(roots) do
-            for _, sg in ipairs(root:GetChildren()) do
-                if sg:IsA("ScreenGui") and not isOurs(sg) then
-                    local sn = string.lower(sg.Name)
-                    local scanDeep = nameLooksNative(sn)
-                        or sn:find("player", 1, true)
-                        or sn:find("control", 1, true)
-                        or sn:find("camera", 1, true)
-                    -- shallow scan only (no GetDescendants → less lag)
-                    for _, v in ipairs(sg:GetChildren()) do
-                        if (v:IsA("ImageLabel") or v:IsA("ImageButton")) and nameLooksNative(v.Name) then
-                            hideObj(v)
-                        elseif v:IsA("Frame") or v:IsA("CanvasGroup") then
-                            for _, c in ipairs(v:GetChildren()) do
-                                if (c:IsA("ImageLabel") or c:IsA("ImageButton")) and nameLooksNative(c.Name) then
-                                    hideObj(c)
-                                end
-                            end
-                        end
-                    end
-                end
-            end
-        end
-    end
-    -- single sweep, no delayed resweep (less lag)
-    X.sweep = function()
-        sweepNative()
-    end
-
-    local function build()
-        local xgui = Instance.new("ScreenGui")
-        xgui.Name = "CNP_Crosshair"; xgui.ResetOnSpawn = false
-        xgui.IgnoreGuiInset = true; xgui.DisplayOrder = 998
-        mount(xgui)
-        holder = Instance.new("Frame", xgui)
-        holder.BackgroundTransparency = 1
-        holder.AnchorPoint = Vector2.new(.5, .5)
-        holder.Position = UDim2.fromScale(.5, .5)
-        holder.Size = UDim2.fromOffset(50, 50)
-        holder.Active = false; holder.Visible = false
-        pcall(function() holder.Interactable = false end)
-        local hscale = Instance.new("UIScale", holder)
-        local token = 0
-
-        render = function()
-            token = token + 1
-            local my = token
-            for _, c in ipairs(holder:GetChildren()) do
-                if c:IsA("ImageLabel") then c:Destroy() end
-            end
-            -- off / no id → hide crosshair, restore default icons
-            if not (X.enabled and X.cur) then
-                holder.Visible = false
-                restoreNative()
-                return
-            end
-            -- crosshair only while shiftlock is ON
-            local locked = shiftlockOn()
-            holder.Visible = locked
-            if locked then
-                X.sweep() -- hide default shiftlock / reticle
-            else
-                restoreNative()
-            end
-            hscale.Scale = X.size / 50
-            local i = Instance.new("ImageLabel", holder)
-            i.Size = UDim2.fromScale(1, 1); i.BackgroundTransparency = 1; i.Active = false
-            task.spawn(function() if my == token then loadImage(i, X.cur) end end)
-        end
-
-        -- Low-lag loop: ~5 checks/sec, rare native sweep
-        local lastSweep, acc = 0, 0
-        local lastWant = false
-        RunService.Heartbeat:Connect(function(dt)
-            acc = acc + dt
-            if acc < 0.2 then return end -- 5 Hz
-            acc = 0
-            if not X.enabled or not X.cur then
-                if lastWant then
-                    lastWant = false
-                    holder.Visible = false
-                    restoreNative()
-                end
-                return
-            end
-            local locked = shiftlockOn()
-            local want = locked
-            if want ~= lastWant then
-                lastWant = want
-                holder.Visible = want
-                if want then
-                    X.sweep()
-                    lastSweep = os.clock()
-                else
-                    restoreNative()
-                end
-            elseif want then
-                local now = os.clock()
-                if now - lastSweep > 3.5 then -- rare resweep
-                    lastSweep = now
-                    X.sweep()
-                end
-            end
-        end)
-
-        gui = Instance.new("ScreenGui")
-        gui.Name = "CNP_CrosshairPanel"; gui.ResetOnSpawn = false
-        gui.IgnoreGuiInset = true
-        gui.DisplayOrder = 2147483646
-        gui.Enabled = true
-        pcall(function() gui.Parent = game:GetService("CoreGui") end)
-        if not gui.Parent then gui.Parent = pg end
-        X.built = true
-        panel = Instance.new("Frame", gui)
-        panel.Size = UDim2.new(0, isMobile and 214 or 232,
-            0, fitH(isMobile and 400 or 480))
-        panel.Position = UDim2.new(0.5, -panel.Size.X.Offset / 2,
-            0.5, -panel.Size.Y.Offset / 2)
-        panel.BackgroundColor3 = UI.bg; panel.BackgroundTransparency = 0.05
-        panel.BorderSizePixel = 0; panel.ClipsDescendants = true
-        Instance.new("UICorner", panel).CornerRadius = UDim.new(0, 12)
-        local pst = Instance.new("UIStroke", panel)
-        pst.Color = Color3.fromRGB(80, 80, 95)
-        pst.Transparency = 0.2; pst.Thickness = 1
-
-        local top = Instance.new("TextLabel", panel)
-        top.Size = UDim2.new(1, -36, 0, 32); top.BackgroundTransparency = 1
-        top.Text = "crosshair"; top.TextColor3 = UI.text
-        top.Font = UI.titleFont; top.TextSize = 15
-        top.TextXAlignment = Enum.TextXAlignment.Left; top.Active = true
-        Instance.new("UIPadding", top).PaddingLeft = UDim.new(0, 12)
-
-        local closeB = Instance.new("TextButton", panel)
-        closeB.Size = UDim2.fromOffset(26, 26)
-        closeB.Position = UDim2.new(1, -30, 0, 3)
-        closeB.BackgroundTransparency = 1
-        closeB.TextColor3 = UI.dim; closeB.Font = UI.font; closeB.TextSize = 16
-        closeB.Text = "x"; closeB.BorderSizePixel = 0
-        closeB.Activated:Connect(function() gui.Enabled = false end)
-
-        local tl = Instance.new("Frame", panel)
-        tl.Size = UDim2.new(1, -24, 0, 1)
-        tl.Position = UDim2.new(0, 12, 0, 32)
-        tl.BackgroundColor3 = UI.line
-        tl.BackgroundTransparency = 0.5; tl.BorderSizePixel = 0
-
-        makeDraggable(panel, top)
-
-        local ps = Instance.new("ScrollingFrame", panel)
-        ps.Size = UDim2.new(1, -12, 1, -42); ps.Position = UDim2.new(0, 6, 0, 37)
-        ps.BackgroundTransparency = 1; ps.BorderSizePixel = 0
-        ps.ScrollBarThickness = 2; ps.ScrollBarImageColor3 = UI.line
-        ps.AutomaticCanvasSize = Enum.AutomaticSize.Y
-        ps.CanvasSize = UDim2.new()
-        ps.ScrollingDirection = Enum.ScrollingDirection.Y
-        local lay = Instance.new("UIListLayout", ps)
-        lay.Padding = UDim.new(0, 5); lay.SortOrder = Enum.SortOrder.LayoutOrder
-
-        local function paintSel()
-            for id, t in pairs(thumbs) do
-                local on = X.enabled and id == X.cur
-                t.Color = on and UI.accent or UI.line
-                t.Thickness = on and 2 or 1
-            end
-        end
-
-        local gridBox = Instance.new("Frame", ps)
-        gridBox.Size = UDim2.new(1, 0, 0, 0)
-        gridBox.AutomaticSize = Enum.AutomaticSize.Y
-        gridBox.LayoutOrder = 1; gridBox.BackgroundTransparency = 1
-        local gl = Instance.new("UIGridLayout", gridBox)
-        local cell = isMobile and 62 or 68
-        gl.CellSize = UDim2.fromOffset(cell, cell)
-        gl.CellPadding = UDim2.fromOffset(5, 5)
-        gl.SortOrder = Enum.SortOrder.LayoutOrder
-
-        for n, id in ipairs(IDS) do
-            local b = Instance.new("ImageButton", gridBox)
-            b.LayoutOrder = n; b.BackgroundColor3 = UI.row
-            b.BackgroundTransparency = 0.1; b.BorderSizePixel = 0
-            b.AutoButtonColor = false; b.ScaleType = Enum.ScaleType.Fit
-            Instance.new("UICorner", b).CornerRadius = UDim.new(0, 6)
-            local st = Instance.new("UIStroke", b)
-            st.Thickness = 1; st.Color = UI.line
-            thumbs[id] = st
-            b.Activated:Connect(function()
-                X.cur = id; X.enabled = true
-                setOn(true); paintSel(); render()
-            end)
-            task.spawn(function() loadImage(b, id) end)
-        end
-
-        do
-            local b, lbl = UI.rowBase(ps, 2, "show crosshair")
-            local track = Instance.new("Frame", b)
-            track.Size = UDim2.fromOffset(36, 18)
-            track.AnchorPoint = Vector2.new(1, 0.5)
-            track.Position = UDim2.new(1, -12, 0.5, 0)
-            track.BorderSizePixel = 0
-            Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)
-            local knob = Instance.new("Frame", track)
-            knob.Size = UDim2.fromOffset(14, 14)
-            knob.AnchorPoint = Vector2.new(0, 0.5)
-            knob.BorderSizePixel = 0
-            knob.BackgroundColor3 = Color3.fromRGB(255, 250, 255)
-            Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)
-            setOn = function(v)
-                X.enabled = v and true or false
-                track.BackgroundColor3 = X.enabled and UI.accent or UI.off
-                knob.Position = X.enabled
-                    and UDim2.new(1, -16, 0.5, 0)
-                    or UDim2.new(0, 2, 0.5, 0)
-                lbl.TextColor3 = X.enabled and UI.text or Color3.fromRGB(150, 130, 145)
-            end
-            setOn(X.enabled)
-            b.Activated:Connect(function()
-                setOn(not X.enabled); paintSel(); render()
-            end)
-        end
-
-        UI.slider(ps, 3, "size", 8, 150, X.size, function(v)
-            X.size = v; render()
-        end)
-
-        local box = Instance.new("TextBox", ps)
-        box.Size = UDim2.new(1, 0, 0, 30); box.LayoutOrder = 5
-        box.BackgroundColor3 = UI.row; box.BackgroundTransparency = 0.05
-        box.PlaceholderText = "enter image id..."
-        box.PlaceholderColor3 = UI.dim
-        box.Text = ""; box.ClearTextOnFocus = false
-        box.TextColor3 = UI.text; box.Font = UI.font; box.TextSize = 12
-        box.TextXAlignment = Enum.TextXAlignment.Left; box.BorderSizePixel = 0
-        Instance.new("UICorner", box).CornerRadius = UDim.new(0, UI.corner)
-        Instance.new("UIPadding", box).PaddingLeft = UDim.new(0, 10)
-
-        UI.action(ps, 6, "use this id", function()
-            local id = tonumber((string.gsub(box.Text, "%D", "")))
-            if id then
-                X.cur = id; X.enabled = true
-                setOn(true); paintSel(); render()
-            end
-        end)
-        paintSel()
-
-        -- floating crosshair icon removed (panel only)
-    end
-
-    UI.action(scroll, 53, T("crosshair", "tâm ngắm", "mira"), function()
-        if not X.built then
-            local ok, err = pcall(build)
-            if not ok then warn("[CNP] crosshair build:", err) end
-        end
-        if gui then
-            gui.Enabled = not gui.Enabled
-            if gui.Enabled then
-                gui.DisplayOrder = 2147483646
-            end
-        end
-    end)
-end
-
-
-
--- =====================================================================
--- SKYBOX (My Melody / Kuromi / Cinna) — sky only, no fog/brightness
--- =====================================================================
-do
-    local Lighting = game:GetService("Lighting")
-    local SKY = {
-        MyMelody = {
-            Label = "My Melody",
-            Bk = 112580788417374, Dn = 76445244290218, Ft = 99465758248467,
-            Lf = 81358503463424, Rt = 124512710594732, Up = 99554554083078,
-            Sun = 6196665106, Moon = 6444320592,
-        },
-        Kuromi = {
-            Label = "Kuromi",
-            Bk = 128347863539302, Dn = 78026197335557, Ft = 92502384929990,
-            Lf = 76855314947494, Rt = 76773972098704, Up = 97649794413711,
-            Sun = 6196665106, Moon = 6444320592,
-        },
-        Cinna = {
-            Label = "Cinna",
-            Bk = 95800443485595, Dn = 82068944590628, Ft = 116297505482359,
-            Lf = 93826495998051, Rt = 93237266373246, Up = 90601359299354,
-            Sun = 6196665106, Moon = 6444320592,
-        },
-    }
-    local activePreset = nil
-    local skyGui, skyFrame = nil, nil
-
-    local function setProp(obj, prop, val)
-        pcall(function() obj[prop] = val end)
-    end
-
-    local function getSky()
-        for _, c in ipairs(Lighting:GetChildren()) do
-            if c:IsA("Sky") and c.Name ~= "CNP_Sky" then
-                pcall(function() c:Destroy() end)
-            end
-        end
-        local sky = Lighting:FindFirstChild("CNP_Sky")
-        if not sky then
-            sky = Instance.new("Sky")
-            sky.Name = "CNP_Sky"
-            sky.Parent = Lighting
-        end
-        return sky
-    end
-
-    local function applySky(preset)
-        if not preset then return end
-        local sky = getSky()
-        -- ONLY Sky instance textures — never Atmosphere / Fog / Ambient
-        setProp(sky, "CelestialBodiesShown", true)
-        setProp(sky, "SunAngularSize", 11)
-        setProp(sky, "MoonAngularSize", 11)
-        setProp(sky, "StarCount", 3000)
-        local faces = {
-            SkyboxBk = preset.Bk, SkyboxDn = preset.Dn, SkyboxFt = preset.Ft,
-            SkyboxLf = preset.Lf, SkyboxRt = preset.Rt, SkyboxUp = preset.Up,
-            SunTextureId = preset.Sun, MoonTextureId = preset.Moon,
-        }
-        for prop, id in pairs(faces) do
-            if id and id ~= 0 then
-                setProp(sky, prop, "rbxassetid://" .. tostring(id))
-            end
-        end
-        -- explicitly do not modify Lighting.Fog* or Atmosphere
-    end
-
-    local function openSkyPanel()
-        if skyGui and skyGui.Parent then
-            skyGui.Enabled = not skyGui.Enabled
-            return
-        end
-        skyGui = Instance.new("ScreenGui")
-        skyGui.Name = "CNP_SkyPanel"
-        skyGui.ResetOnSpawn = false
-        skyGui.DisplayOrder = 2147483645
-        skyGui.Parent = pg
-
-        skyFrame = Instance.new("Frame")
-        skyFrame.Size = UDim2.fromOffset(isMobile and 260 or 300, 260)
-        skyFrame.Position = UDim2.new(0.5, -115, 0.25, 0)
-        skyFrame.BackgroundColor3 = UI.bg
-        skyFrame.BorderSizePixel = 0
-        skyFrame.Active = true
-        skyFrame.Parent = skyGui
-        Instance.new("UICorner", skyFrame).CornerRadius = UDim.new(0, UI.corner)
-        do
-            local st = Instance.new("UIStroke", skyFrame)
-            st.Color = UI.line
-            st.Transparency = 0.3
-            st.Thickness = 1.2
-        end
-        do
-            local g = Instance.new("UIGradient", skyFrame)
-            g.Rotation = 160
-            g.Color = ColorSequence.new({
-                ColorSequenceKeypoint.new(0, Color3.fromRGB(250, 253, 255)),
-                ColorSequenceKeypoint.new(0.5, Color3.fromRGB(232, 244, 252)),
-                ColorSequenceKeypoint.new(1, Color3.fromRGB(200, 226, 244)),
-            })
-        end
-
-        local top = Instance.new("TextLabel", skyFrame)
-        top.Size = UDim2.new(1, -36, 0, 30)
-        top.Position = UDim2.fromOffset(10, 4)
-        top.BackgroundTransparency = 1
-        top.Font = UI.titleFont
-        top.TextSize = 14
-        top.TextColor3 = UI.text
-        top.TextXAlignment = Enum.TextXAlignment.Left
-        top.Text = "skybox"
-        top.Active = true
-
-        local close = Instance.new("TextButton", skyFrame)
-        close.Size = UDim2.fromOffset(24, 24)
-        close.Position = UDim2.new(1, -28, 0, 6)
-        close.BackgroundTransparency = 1
-        close.Text = "x"
-        close.TextColor3 = UI.dim
-        close.Font = UI.font
-        close.TextSize = 16
-        close.Activated:Connect(function()
-            skyGui.Enabled = false
-        end)
-
-        local status = Instance.new("TextLabel", skyFrame)
-        status.Size = UDim2.new(1, -20, 0, 16)
-        status.Position = UDim2.fromOffset(10, 32)
-        status.BackgroundTransparency = 1
-        status.Font = UI.font
-        status.TextSize = 11
-        status.TextColor3 = UI.dim
-        status.TextXAlignment = Enum.TextXAlignment.Left
-        status.Text = "pick a sky"
-
-        local function mkBtn(text, y, key, col)
-            local b = Instance.new("TextButton", skyFrame)
-            b.Size = UDim2.new(1, -20, 0, 34)
-            b.Position = UDim2.fromOffset(10, y)
-            b.BackgroundColor3 = col
-            b.BackgroundTransparency = 0.15
-            b.BorderSizePixel = 0
-            b.AutoButtonColor = false
-            b.Text = text
-            b.TextColor3 = Color3.fromRGB(255, 255, 255)
-            b.Font = UI.font
-            b.TextSize = 13
-            Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
-            local st = Instance.new("UIStroke", b)
-            st.Color = UI.line
-            st.Transparency = 0.35
-            st.Thickness = 1
-            b.Activated:Connect(function()
-                activePreset = SKY[key]
-                applySky(activePreset)
-                status.Text = "on · " .. SKY[key].Label
-            end)
-        end
-        mkBtn("My Melody", 54, "MyMelody", Color3.fromRGB(90, 160, 210))
-        mkBtn("Kuromi", 94, "Kuromi", Color3.fromRGB(70, 120, 180))
-        mkBtn("Cinna", 134, "Cinna", Color3.fromRGB(100, 175, 220))
-
-        makeDraggable(skyFrame, top)
-
-        -- reapply lightly so map scripts don't wipe sky
-        task.spawn(function()
-            while skyGui and skyGui.Parent do
-                task.wait(2.5)
-                if activePreset then
-                    applySky(activePreset)
-                end
-            end
-        end)
-    end
-
-    UI.action(scroll, 54, T("skybox", "bầu trời", "skybox"), function()
-        openSkyPanel()
-    end)
-end
-
--- =====================================================================
 -- C4 MENU
--- =====================================================================
 do
     local function BuildC4()
         local Main = Instance.new("Part")
@@ -3787,9 +3328,7 @@ do
     end)
 end
 
--- =====================================================================
 -- FLY
--- =====================================================================
 do
 local flying, flySpeed = false, 80
 local flyBV, flyBG, flyAtt, flyConn = nil, nil, nil, nil
@@ -4006,9 +3545,7 @@ UI.action(scroll, 52, T("fly gui", "bay", "voar"), function()
     if not flyGui.Enabled then stopFly() end
 end)
 
--- =====================================================================
 -- LIST USER
--- =====================================================================
 end -- close FLY block
 
 do
@@ -4041,16 +3578,16 @@ local mainList = Instance.new("Frame")
 mainList.Size = UDim2.fromOffset(fitW(360), fitH(480))
 mainList.Position = UDim2.new(0.5, 0, 0.5, 0)
 mainList.AnchorPoint = Vector2.new(0.5, 0.5)
-mainList.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+mainList.BackgroundColor3 = Color3.fromRGB(12, 18, 28)
 mainList.BorderSizePixel = 0; mainList.Active = true
-applyGlass(mainList, 0.2); mainList.Parent = listGui
+applyGlass(mainList, 0.15); mainList.Parent = listGui
 Instance.new("UICorner", mainList).CornerRadius = UDim.new(0, 8)
 local ms = Instance.new("UIStroke", mainList)
-ms.Color = Color3.fromRGB(0, 0, 0); ms.Thickness = 2
+ms.Color = Color3.fromRGB(0, 255, 200); ms.Thickness = 1.5
 
 local titleBar = Instance.new("Frame")
 titleBar.Size = UDim2.new(1, 0, 0, 35)
-titleBar.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+titleBar.BackgroundColor3 = Color3.fromRGB(10, 25, 40)
 titleBar.BorderSizePixel = 0; titleBar.Parent = mainList
 Instance.new("UICorner", titleBar).CornerRadius = UDim.new(0, 8)
 makeDraggable(mainList, titleBar)
@@ -4058,9 +3595,9 @@ makeDraggable(mainList, titleBar)
 local title = Instance.new("TextLabel")
 title.BackgroundTransparency = 1
 title.Size = UDim2.new(1, -46, 1, 0); title.Position = UDim2.new(0, 12, 0, 0)
-title.Font = Enum.Font.BuilderSansBold
-title.Text = "LIST USER CNP • " .. TOTAL
-title.TextColor3 = Color3.fromRGB(255, 255, 255); title.TextSize = 12
+title.Font = Enum.Font.GothamBold
+title.Text = "LIST USER CNP/SLENDER • " .. TOTAL
+title.TextColor3 = Color3.fromRGB(0, 255, 210); title.TextSize = 12
 title.TextXAlignment = Enum.TextXAlignment.Left; title.Parent = titleBar
 
 local closeBtn = Instance.new("TextButton")
@@ -4175,7 +3712,7 @@ task.spawn(function()
             data.frame:Destroy()
             table.remove(rows, i)
             TOTAL_OK = TOTAL_OK - 1
-            title.Text = ("LIST USER CNP • %d/%d"):format(TOTAL_OK, TOTAL)
+            title.Text = ("LIST USER CNP/SLENDER • %d/%d"):format(TOTAL_OK, TOTAL)
         else
             local ok2, img = pcall(function()
                 return Players:GetUserThumbnailAsync(userId,
@@ -4198,9 +3735,229 @@ searchBox:GetPropertyChangedSignal("Text"):Connect(function()
     end
 end)
 
-UI.action(scroll, 60, T("list user", "danh sách user", "lista de usuários"), function()
+UI.action(scroll, 60, T("list user CNP/Slender", "list user CNP/Slender", "list user CNP/Slender"), function()
     if listGui then listGui.Enabled = not listGui.Enabled end
 end)
+
+-- ===== LIST USER BARBIE =====
+do
+local barbieGui = Instance.new("ScreenGui")
+barbieGui.Name = "ListUserBarbie"
+barbieGui.ResetOnSpawn = false
+barbieGui.DisplayOrder = 2147483646
+barbieGui.Parent = pg
+barbieGui.Enabled = false
+
+-- usernames only (@handle)
+local BARBIE_NAMES = {
+    "GatinhoFofis999", "strictluxuries", "sopita122515", "slendrina1086",
+    "Gamito_pro87", "Zucaritas1919088", "fvxrlm", "CampanitasDeCristal",
+    "BerniCurs", "leoxrox1", "RomanPalacci", "LacedDiaries",
+    "Kaleytgachatubereal", "hobby0104", "Derekrobloxcreazy", "orlxrgz73",
+    "orlxrgz", "Cute_Candy1524", "heavxnyz", "yosghar_friky20", "Aldred368",
+    "offdutydoll", "New3ji0a", "blobfish_cut", "Nie_rip0", "AnnaNi0oleSmith",
+    "Carloblox911", "Chino12992", "JV_gametik", "blinkastalamjerte",
+    "1qxMoguri", "peque_jmg", "lapatadelevi5",
+}
+local TOTAL_B = #BARBIE_NAMES
+local TOTAL_BOK = TOTAL_B
+
+local function copyClip(text)
+    local fn = (type(setclipboard) == "function" and setclipboard)
+        or (type(toclipboard) == "function" and toclipboard)
+        or (type(writeclipboard) == "function" and writeclipboard)
+    if not fn then return false end
+    return (pcall(fn, text))
+end
+
+local mainB = Instance.new("Frame")
+mainB.Size = UDim2.fromOffset(fitW(360), fitH(480))
+mainB.Position = UDim2.new(0.5, 0, 0.5, 0)
+mainB.AnchorPoint = Vector2.new(0.5, 0.5)
+mainB.BackgroundColor3 = Color3.fromRGB(35, 35, 40)
+mainB.BorderSizePixel = 0
+mainB.Active = true
+pcall(function() applyGlass(mainB, 0.2) end)
+mainB.Parent = barbieGui
+Instance.new("UICorner", mainB).CornerRadius = UDim.new(0, 8)
+local bs = Instance.new("UIStroke", mainB)
+bs.Color = Color3.fromRGB(255, 120, 180)
+bs.Thickness = 1.5
+
+local titleBarB = Instance.new("Frame")
+titleBarB.Size = UDim2.new(1, 0, 0, 35)
+titleBarB.BackgroundColor3 = Color3.fromRGB(45, 25, 40)
+titleBarB.BorderSizePixel = 0
+titleBarB.Parent = mainB
+Instance.new("UICorner", titleBarB).CornerRadius = UDim.new(0, 8)
+makeDraggable(mainB, titleBarB)
+
+local titleB = Instance.new("TextLabel")
+titleB.BackgroundTransparency = 1
+titleB.Size = UDim2.new(1, -46, 1, 0)
+titleB.Position = UDim2.new(0, 12, 0, 0)
+titleB.Font = Enum.Font.GothamSemibold
+titleB.Text = "LIST USER BARBIE • " .. TOTAL_B
+titleB.TextColor3 = Color3.fromRGB(255, 180, 210)
+titleB.TextSize = 13
+titleB.TextXAlignment = Enum.TextXAlignment.Left
+titleB.Parent = titleBarB
+
+local closeB = Instance.new("TextButton")
+closeB.Size = UDim2.fromOffset(28, 28)
+closeB.Position = UDim2.new(1, -32, 0, 3)
+closeB.BackgroundColor3 = Color3.fromRGB(60, 30, 45)
+closeB.Text = "X"
+closeB.Font = Enum.Font.GothamBold
+closeB.TextSize = 12
+closeB.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeB.Parent = titleBarB
+Instance.new("UICorner", closeB).CornerRadius = UDim.new(1, 0)
+closeB.Activated:Connect(function() barbieGui.Enabled = false end)
+
+local searchB = Instance.new("TextBox")
+searchB.Size = UDim2.new(1, -20, 0, 25)
+searchB.Position = UDim2.new(0, 10, 0, 42)
+searchB.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+searchB.PlaceholderText = "Search username..."
+searchB.PlaceholderColor3 = Color3.fromRGB(150, 150, 150)
+searchB.Text = ""
+searchB.TextColor3 = Color3.fromRGB(255, 255, 255)
+searchB.Font = Enum.Font.Gotham
+searchB.TextSize = 11
+searchB.ClearTextOnFocus = false
+searchB.Parent = mainB
+Instance.new("UICorner", searchB).CornerRadius = UDim.new(0, 6)
+
+local SCROLL_TOP = 75
+local scrollB = Instance.new("ScrollingFrame")
+scrollB.Size = UDim2.new(1, -10, 1, -(SCROLL_TOP + 8))
+scrollB.Position = UDim2.new(0, 5, 0, SCROLL_TOP)
+scrollB.BackgroundTransparency = 1
+scrollB.BorderSizePixel = 0
+scrollB.ScrollBarThickness = 3
+scrollB.ScrollBarImageColor3 = Color3.fromRGB(255, 150, 180)
+scrollB.CanvasSize = UDim2.new(0, 0, 0, 0)
+scrollB.Parent = mainB
+
+local layoutB = Instance.new("UIListLayout", scrollB)
+layoutB.Padding = UDim.new(0, 4)
+layoutB.SortOrder = Enum.SortOrder.LayoutOrder
+
+local rowsB = {}
+local function createBarbieRow(name, order)
+    local row = Instance.new("Frame")
+    row.Size = UDim2.new(1, -6, 0, 44)
+    row.BackgroundColor3 = Color3.fromRGB(30, 30, 35)
+    row.BorderSizePixel = 0
+    row.LayoutOrder = order
+    row.Parent = scrollB
+    Instance.new("UICorner", row).CornerRadius = UDim.new(0, 6)
+
+    local avatar = Instance.new("ImageLabel")
+    avatar.Size = UDim2.fromOffset(36, 36)
+    avatar.Position = UDim2.new(0, 4, 0.5, -18)
+    avatar.BackgroundColor3 = Color3.fromRGB(50, 40, 50)
+    avatar.BorderSizePixel = 0
+    avatar.Image = ""
+    avatar.Parent = row
+    Instance.new("UICorner", avatar).CornerRadius = UDim.new(1, 0)
+
+    local lbl = Instance.new("TextLabel")
+    lbl.BackgroundTransparency = 1
+    lbl.Size = UDim2.new(1, -120, 1, 0)
+    lbl.Position = UDim2.new(0, 48, 0, 0)
+    lbl.Font = Enum.Font.Gotham
+    lbl.Text = "@" .. name
+    lbl.TextColor3 = Color3.fromRGB(255, 220, 235)
+    lbl.TextSize = 12
+    lbl.TextXAlignment = Enum.TextXAlignment.Left
+    lbl.TextTruncate = Enum.TextTruncate.AtEnd
+    lbl.Parent = row
+
+    local hint = Instance.new("TextLabel")
+    hint.BackgroundTransparency = 1
+    hint.Size = UDim2.fromOffset(50, 20)
+    hint.Position = UDim2.new(1, -58, 0.5, -10)
+    hint.Font = Enum.Font.GothamBold
+    hint.Text = "COPY"
+    hint.TextColor3 = Color3.fromRGB(255, 100, 150)
+    hint.TextSize = 11
+    hint.Parent = row
+
+    local btn = Instance.new("TextButton")
+    btn.Size = UDim2.fromScale(1, 1)
+    btn.BackgroundTransparency = 1
+    btn.Text = ""
+    btn.Parent = row
+    btn.MouseEnter:Connect(function()
+        TweenService:Create(row, TweenInfo.new(0.12), { BackgroundColor3 = Color3.fromRGB(45, 35, 50) }):Play()
+    end)
+    btn.MouseLeave:Connect(function()
+        TweenService:Create(row, TweenInfo.new(0.12), { BackgroundColor3 = Color3.fromRGB(30, 30, 35) }):Play()
+    end)
+    btn.Activated:Connect(function()
+        local ok = copyClip(name)
+        if ok then
+            hint.Text = "COPIED"
+            hint.TextColor3 = Color3.fromRGB(130, 220, 160)
+        else
+            hint.Text = "FAIL"
+            hint.TextColor3 = Color3.fromRGB(220, 50, 50)
+        end
+        task.delay(1.2, function()
+            hint.Text = "COPY"
+            hint.TextColor3 = Color3.fromRGB(255, 100, 150)
+        end)
+    end)
+    table.insert(rowsB, { name = name, avatar = avatar, frame = row })
+end
+
+for i, n in ipairs(BARBIE_NAMES) do
+    createBarbieRow(n, i)
+end
+scrollB.CanvasSize = UDim2.new(0, 0, 0, layoutB.AbsoluteContentSize.Y + 15)
+layoutB:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    scrollB.CanvasSize = UDim2.new(0, 0, 0, layoutB.AbsoluteContentSize.Y + 15)
+end)
+
+task.spawn(function()
+    for i = #rowsB, 1, -1 do
+        local data = rowsB[i]
+        local ok, userId = pcall(function()
+            return Players:GetUserIdFromNameAsync(data.name)
+        end)
+        if not ok or not userId or userId <= 0 then
+            data.frame:Destroy()
+            table.remove(rowsB, i)
+            TOTAL_BOK = TOTAL_BOK - 1
+            titleB.Text = ("LIST USER BARBIE • %d/%d"):format(TOTAL_BOK, TOTAL_B)
+        else
+            local ok2, img = pcall(function()
+                return Players:GetUserThumbnailAsync(userId,
+                    Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100)
+            end)
+            if ok2 and img then data.avatar.Image = img end
+        end
+        task.wait(0.08)
+    end
+end)
+
+searchB:GetPropertyChangedSignal("Text"):Connect(function()
+    local q = searchB.Text:lower()
+    for _, data in ipairs(rowsB) do
+        if q == "" then
+            data.frame.Visible = true
+        else
+            data.frame.Visible = data.name:lower():find(q, 1, true) ~= nil
+        end
+    end
+end)
+
+UI.action(scroll, 61, T("list user barbie", "list user barbie", "list user barbie"), function()
+    barbieGui.Enabled = not barbieGui.Enabled
+end)
+end
 
 
 -- =====================================================================
@@ -4360,7 +4117,6 @@ end -- close ESP block
 end -- close LIST USER block (fix)
 
 -- ===================== MINIMIZE → ICON S (keep all panels) =====================
--- EN: Minimize to S icon | VI: Thu nhỏ thành icon S | BR: Minimizar para ícone S
 local miniGui = Instance.new("ScreenGui")
 miniGui.Name = "CNP_MiniIcon"
 miniGui.ResetOnSpawn = false
@@ -4371,30 +4127,18 @@ pcall(function() miniGui.Parent = game:GetService("CoreGui") end)
 if not miniGui.Parent then miniGui.Parent = pg end
 
 -- icon S xanh lá @sabrine
--- icon default: khung thẳng, chữ S lệch bằng Position (xyz), không Rotation
-local miniIcon = Instance.new("TextButton", miniGui)
+-- minimize icon (image, no S letter)
+local miniIcon = Instance.new("ImageButton", miniGui)
 miniIcon.Size = UDim2.fromOffset(56, 56)
 miniIcon.Position = UDim2.new(0.03, 0, 0.45, 0)
 miniIcon.Rotation = 0
 miniIcon.BackgroundColor3 = Color3.fromRGB(198, 48, 52)
-miniIcon.Text = ""
+miniIcon.BackgroundTransparency = 0
+miniIcon.Image = "rbxassetid://91511433401871"
+miniIcon.ScaleType = Enum.ScaleType.Fit
 miniIcon.BorderSizePixel = 0
 miniIcon.AutoButtonColor = false
 Instance.new("UICorner", miniIcon).CornerRadius = UDim.new(0, 8)
-local miniStroke = Instance.new("UIStroke", miniIcon)
-miniStroke.Color = Color3.fromRGB(220, 80, 80)
-miniStroke.Thickness = 1.5
-miniStroke.Transparency = 0.25
-local miniS = Instance.new("TextLabel", miniIcon)
-miniS.Size = UDim2.fromScale(1, 1)
-miniS.Position = UDim2.fromOffset(3, -2) -- lệch x/y, không rot
-miniS.BackgroundTransparency = 1
-miniS.Text = "S"
-miniS.TextColor3 = Color3.fromRGB(255, 255, 255)
-miniS.Font = UI.titleFont
-miniS.TextSize = 28
-miniS.Rotation = 0
-miniS.ZIndex = 2
 makeDraggable(miniIcon, miniIcon, 22)
 
 local miniLastClick = 0
@@ -4411,7 +4155,6 @@ miniIcon.Activated:Connect(function()
 end)
 
 -- ===================== CONFIRM CLOSE (highest layer) =====================
--- EN: Confirm close | VI: Xác nhận tắt | BR: Confirmar fechar
 local confirmGui = Instance.new("ScreenGui")
 confirmGui.Name = "CNP_ConfirmClose"
 confirmGui.ResetOnSpawn = false
@@ -4496,9 +4239,7 @@ yesBtn.Activated:Connect(function()
     miniGui.Enabled = false
 end)
 
--- =====================================================================
 -- ADVANCED: KEY GATE + GEAR + BEAM
--- =====================================================================
 local TOOLS_KEY = "" -- key system removed
 local toolsUnlocked = true
 
@@ -6809,8 +6550,6 @@ do
     lay.SortOrder = Enum.SortOrder.LayoutOrder
 end
 
--- snow decor removed
-
 -- original gears
 UI.action(gearScroll, 1, "rainbow carpet", function()
     handleGetTool("Rainbow Carpet", createRainbowCarpet)
@@ -8325,7 +8064,6 @@ end
 
 -- ===== ADVANCED BUTTONS (always unlocked — key removed) =====
 UI.separator(scroll, 10.02)
--- header removed (flat list) @sabrine
 
 local gearBtn = UI.action(scroll, 50, T("Gear", "Gear", "Gear"), function()
     -- Gear panel = external Gears Mmv (loadstring)
@@ -8375,9 +8113,7 @@ end)
 end
 CNP_GearSection()
 
--- =====================================================================
 -- CHARACTER HOOK
--- =====================================================================
 local function onCharacterAdded(char)
     climbLaunched = false
     speedSetupCharacter(char)
@@ -8392,6 +8128,4 @@ if player.Character then
     onCharacterAdded(player.Character)
 end
 player.CharacterAdded:Connect(onCharacterAdded)
-
--- @sabrine @sabrine @sabrine
 print("Panel Sabrine — love u")

@@ -1,5 +1,5 @@
 -- =====================================================================
--- sabrine Painel | @sabrine
+-- sabrine Painel
 -- TikTok: @sbrine._glossygal | @sabrine
 -- =====================================================================
 
@@ -98,55 +98,55 @@ do
     local box = Instance.new("Frame", gate)
     box.Size = UDim2.fromOffset(280, 160)
     box.Position = UDim2.new(0.5, -140, 0.5, -80)
-    box.BackgroundColor3 = Color3.fromRGB(18, 18, 20)
+    box.BackgroundColor3 = Color3.fromRGB(255, 228, 236)
     box.BorderSizePixel = 0
-    Instance.new("UICorner", box).CornerRadius = UDim.new(0, 10)
+    Instance.new("UICorner", box).CornerRadius = UDim.new(0, 12)
     local st = Instance.new("UIStroke", box)
-    st.Color = Color3.fromRGB(50, 50, 55)
-    st.Thickness = 1
+    st.Color = Color3.fromRGB(255, 105, 150)
+    st.Thickness = 1.5
 
     local tl = Instance.new("TextLabel", box)
     tl.Size = UDim2.new(1, -20, 0, 28)
     tl.Position = UDim2.fromOffset(10, 12)
     tl.BackgroundTransparency = 1
-    tl.Font = Enum.Font.SourceSansBold
-    tl.TextSize = 16
-    tl.TextColor3 = Color3.fromRGB(245, 245, 248)
-    tl.Text = T("Enter key", "Nhập key", "Digite a key")
+    tl.Font = Enum.Font.GothamBold
+    tl.TextSize = 15
+    tl.TextColor3 = Color3.fromRGB(255, 105, 150)
+    tl.Text = "SECURITY PASSWORD"
 
     local boxIn = Instance.new("TextBox", box)
     boxIn.Size = UDim2.new(1, -24, 0, 34)
     boxIn.Position = UDim2.fromOffset(12, 48)
-    boxIn.BackgroundColor3 = Color3.fromRGB(28, 28, 32)
-    boxIn.TextColor3 = Color3.fromRGB(245, 245, 248)
+    boxIn.BackgroundColor3 = Color3.fromRGB(255, 245, 248)
+    boxIn.TextColor3 = Color3.fromRGB(90, 50, 70)
     boxIn.PlaceholderText = "Enter the key"
-    boxIn.PlaceholderColor3 = Color3.fromRGB(120, 120, 128)
-    boxIn.Font = Enum.Font.SourceSans
+    boxIn.PlaceholderColor3 = Color3.fromRGB(180, 140, 160)
+    boxIn.Font = Enum.Font.Gotham
     boxIn.TextSize = 15
     boxIn.ClearTextOnFocus = false
     boxIn.Text = ""
     boxIn.BorderSizePixel = 0
-    Instance.new("UICorner", boxIn).CornerRadius = UDim.new(0, 6)
+    Instance.new("UICorner", boxIn).CornerRadius = UDim.new(0, 8)
 
     local err = Instance.new("TextLabel", box)
     err.Size = UDim2.new(1, -20, 0, 18)
     err.Position = UDim2.fromOffset(10, 86)
     err.BackgroundTransparency = 1
-    err.Font = Enum.Font.SourceSans
+    err.Font = Enum.Font.Gotham
     err.TextSize = 12
-    err.TextColor3 = Color3.fromRGB(165, 55, 55)
+    err.TextColor3 = Color3.fromRGB(220, 60, 100)
     err.Text = ""
 
     local go = Instance.new("TextButton", box)
     go.Size = UDim2.new(1, -24, 0, 34)
     go.Position = UDim2.fromOffset(12, 110)
-    go.BackgroundColor3 = Color3.fromRGB(55, 145, 95)
+    go.BackgroundColor3 = Color3.fromRGB(255, 105, 150)
     go.TextColor3 = Color3.new(1, 1, 1)
-    go.Font = Enum.Font.SourceSansBold
+    go.Font = Enum.Font.GothamBold
     go.TextSize = 15
     go.Text = T("Unlock", "Mở khóa", "Desbloquear")
     go.BorderSizePixel = 0
-    Instance.new("UICorner", go).CornerRadius = UDim.new(0, 6)
+    Instance.new("UICorner", go).CornerRadius = UDim.new(0, 8)
 
     local function tryUnlock()
         local typed = string.upper(string.gsub(boxIn.Text or "", "%s+", ""))
@@ -271,7 +271,7 @@ local COOLDOWN_DURATION = 2
 local BASE_SPEED = 16
 -- SPEED (after unlock):  no flick = 45  |  flick = slider value  |  shake hard = even higher
 local SPEED_VALUE = 80
-local FLICK_SENS = 0.85
+local FLICK_SENS = 1.35
 local STRAFE_MULT = 1.12      -- A/D while flicking feeds a little more into the shake
 local FORWARD_MULT = 1.05
 local SPEEDCFG = {
@@ -522,10 +522,10 @@ RunService:BindToRenderStep(SHIFTLOCK_BIND, Enum.RenderPriority.Camera.Value + 1
 end)
 
 -- 3. SPEED (Mobile Flick & Strafe Boost)
-local FLICK_DEAD_PC     = 280
-local FLICK_REF_PC      = 900
-local FLICK_DEAD_MOBILE = 80
-local FLICK_REF_MOBILE  = 300
+local FLICK_DEAD_PC     = 150
+local FLICK_REF_PC      = 550
+local FLICK_DEAD_MOBILE = 40
+local FLICK_REF_MOBILE  = 180
 local FLICK_A, FLICK_B, FLICK_C = 28, 12, 4
 
 local function flickCurve(x)
@@ -771,7 +771,7 @@ local function speedSetupCharacter(char)
                             end
                         end
                     end
-                    if side and flickAmt > 18 then
+                    if side and flickAmt > 8 then
                         desired = math.clamp(SPEED_VALUE, 16, 1000)
                     else
                         desired = 25

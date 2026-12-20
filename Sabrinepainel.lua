@@ -18,7 +18,7 @@ local pg = player:WaitForChild("PlayerGui")
 local bp = player:WaitForChild("Backpack")
 local mouse = player:GetMouse()
 
--- Panel-only Starborn font (XenoVerse-style load — panel GUIs only, not whole game)
+-- Panel-only Starborn font (XenoVerse-style load - panel GUIs only, not whole game)
 local PANEL_FONT = nil
 local BAD_ICON_FONT = nil
 pcall(function()
@@ -27,7 +27,7 @@ end)
 pcall(function()
     local HttpService = game:GetService("HttpService")
     if type(writefile) ~= "function" or type(getcustomasset) ~= "function" then
-        warn("[CNP] executor missing writefile/getcustomasset — Starborn font skipped")
+        warn("[CNP] executor missing writefile/getcustomasset - Starborn font skipped")
         return
     end
     -- always refresh ttf if missing; rewrite json every run (same as XenoVerse loader)
@@ -65,7 +65,7 @@ local function applyPanelFont(inst)
     pcall(function()
         inst.FontFace = PANEL_FONT
     end)
-    -- Enum.Font writes can wipe FontFace — re-apply when Font changes
+    -- Enum.Font writes can wipe FontFace - re-apply when Font changes
     if not fontHooked[inst] then
         fontHooked[inst] = true
         pcall(function()
@@ -88,6 +88,7 @@ local function applyPanelFont(inst)
 end
 
 local function bindPanelFonts(root)
+    if LANG == "VI" then return end -- tiếng Việt: font default
     if not PANEL_FONT or not root then return end
     for _, d in ipairs(root:GetDescendants()) do
         applyPanelFont(d)
@@ -204,19 +205,38 @@ do
         "Tiktok : @s4brnixe ( Sabrine )"
     )
 
-    task.wait(3)
-    local twInfo = TweenInfo.new(1.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+    task.wait(2.2)
+    -- hiện PASS nổi bật
+    local passLbl = Instance.new("TextLabel", creditGui)
+    passLbl.Size = UDim2.new(1, -40, 0, 56)
+    passLbl.Position = UDim2.new(0, 20, 0.55, 0)
+    passLbl.BackgroundTransparency = 1
+    passLbl.Font = Enum.Font.GothamBold
+    passLbl.TextSize = 34
+    passLbl.TextColor3 = Color3.fromRGB(255, 80, 140)
+    passLbl.TextStrokeColor3 = Color3.fromRGB(255, 255, 255)
+    passLbl.TextStrokeTransparency = 0.25
+    passLbl.TextTransparency = 1
+    passLbl.Text = "PASS: DollHouse"
+    local ts = game:GetService("TweenService")
     pcall(function()
-        local ts = game:GetService("TweenService")
+        ts:Create(passLbl, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            TextTransparency = 0, TextStrokeTransparency = 0.25
+        }):Play()
+    end)
+    task.wait(2.4)
+    local twInfo = TweenInfo.new(1.0, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+    pcall(function()
         ts:Create(line1, twInfo, { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
         ts:Create(line2, twInfo, { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
+        ts:Create(passLbl, twInfo, { TextTransparency = 1, TextStrokeTransparency = 1 }):Play()
     end)
-    task.wait(1.15)
+    task.wait(1.05)
     creditGui:Destroy()
 end
 
 do
-    local PANEL_KEY = "SABRINE-P8LUV-MELUV"
+    local PANEL_KEY = "DollHouse"
     local okKey = false
     local gate = Instance.new("ScreenGui")
     gate.Name = "CNP_KeyGate"
@@ -467,7 +487,7 @@ end)
 
 UserInputService.InputEnded:Connect(function(input)
     if not Drag.obj then return end
-    -- PC: beginDrag stores MouseMovement, but release is MouseButton1 — always clear on button up
+    -- PC: beginDrag stores MouseMovement, but release is MouseButton1 - always clear on button up
     if input.UserInputType == Enum.UserInputType.MouseButton1
        or input.UserInputType == Enum.UserInputType.Touch
        or input.UserInputType == Enum.UserInputType.MouseButton2
@@ -520,9 +540,9 @@ local SPEED_SAFE_TOOLS = {
 local COOLDOWN_DURATION = 2
 local BASE_SPEED = 16
 -- SPEED after unlock
-local SPEED_VALUE = 80
-local FLICK_SENS = 1.35
-local STRAFE_MULT = 1.12      -- A/D while flicking feeds a little more into the shake
+local SPEED_VALUE = 120
+local FLICK_SENS = 0.72
+local STRAFE_MULT = 1.05      -- A/D while flicking (giảm nhạy)
 local FORWARD_MULT = 1.05
 local SPEEDCFG = {
     -- balanced speed glitch (no flick)
@@ -775,11 +795,11 @@ RunService:BindToRenderStep(SHIFTLOCK_BIND, Enum.RenderPriority.Camera.Value + 1
 end)
 
 -- 3. SPEED (Mobile Flick & Strafe Boost)
-local FLICK_DEAD_PC     = 150
-local FLICK_REF_PC      = 550
-local FLICK_DEAD_MOBILE = 40
-local FLICK_REF_MOBILE  = 180
-local FLICK_A, FLICK_B, FLICK_C = 28, 12, 4
+local FLICK_DEAD_PC     = 280
+local FLICK_REF_PC      = 950
+local FLICK_DEAD_MOBILE = 85
+local FLICK_REF_MOBILE  = 340
+local FLICK_A, FLICK_B, FLICK_C = 18, 8, 2.5
 
 local function flickCurve(x)
     if x <= 0 then return 0 end
@@ -992,15 +1012,23 @@ local function speedSetupCharacter(char)
         end
 
         local currentTool = char:FindFirstChildOfClass("Tool")
-        local inAir = state == Enum.HumanoidStateType.Jumping
-            or state == Enum.HumanoidStateType.Freefall
-            or state == Enum.HumanoidStateType.FallingDown
-
         local root = char:FindFirstChild("HumanoidRootPart")
         local now = os.clock()
 
-        -- unlock: emote (list) + any tool
-        if speedEnabled and not isUnlocked then
+        -- detect air ổn định hơn (state + floor)
+        local inAir = state == Enum.HumanoidStateType.Jumping
+            or state == Enum.HumanoidStateType.Freefall
+            or state == Enum.HumanoidStateType.FallingDown
+            or state == Enum.HumanoidStateType.Flying
+        if not inAir and speedHumanoid then
+            local okFloor, floor = pcall(function() return speedHumanoid.FloorMaterial end)
+            if okFloor and floor == Enum.Material.Air then
+                inAir = true
+            end
+        end
+
+        -- unlock: emote + tool (chỉ mode flick)
+        if speedMode == "flick" and speedEnabled and not isUnlocked then
             isEmoting = checkIsEmoting(speedHumanoid)
             if isEmoting then emotePlayedFirst = true end
             if currentTool and (emotePlayedFirst or isEmoting) then
@@ -1009,8 +1037,15 @@ local function speedSetupCharacter(char)
                 memorizedToolName = currentTool.Name
             end
         end
-        local speedOk = speedEnabled and isUnlocked and currentTool ~= nil
-            and not SPEEDCFG.gearActive(char, currentTool)
+        -- noflick: bật là speed trên không, không cần emote/tool
+        local speedOk
+        if speedMode == "noflick" then
+            isUnlocked = speedEnabled and true or isUnlocked
+            speedOk = speedEnabled and not SPEEDCFG.gearActive(char, currentTool)
+        else
+            speedOk = speedEnabled and isUnlocked and currentTool ~= nil
+                and not SPEEDCFG.gearActive(char, currentTool)
+        end
 
         if speedOk then
             if inAir then
@@ -1043,18 +1078,25 @@ local function speedSetupCharacter(char)
                             end
                         end
                     end
-                    if side and flickAmt > 8 then
-                        desired = math.clamp(SPEED_VALUE, 16, 1000)
+                    if side and flickAmt > 20 then
+                        desired = math.clamp(SPEED_VALUE, 120, 1000)
                     else
                         desired = 25
                     end
                 else
-                    desired = math.clamp(SPEED_VALUE, 16, 1000)
+                    -- noflick: full SPEED_VALUE ngay trên không
+                    desired = math.clamp(SPEED_VALUE, 120, 1000)
                 end
-                local tConst = (desired > SPD.smoothWalkSpeed) and SPEEDCFG.upTime or SPEEDCFG.downTime
-                SPD.smoothWalkSpeed, SPD.vel = SPEEDCFG.damp(SPD.smoothWalkSpeed, desired, SPD.vel, tConst, dt)
-                if math.abs(speedHumanoid.WalkSpeed - SPD.smoothWalkSpeed) > 0.08 then
-                    speedHumanoid.WalkSpeed = SPD.smoothWalkSpeed
+                if speedMode == "noflick" then
+                    SPD.smoothWalkSpeed = desired
+                    SPD.vel = 0
+                    speedHumanoid.WalkSpeed = desired
+                else
+                    local tConst = (desired > SPD.smoothWalkSpeed) and SPEEDCFG.upTime or SPEEDCFG.downTime
+                    SPD.smoothWalkSpeed, SPD.vel = SPEEDCFG.damp(SPD.smoothWalkSpeed, desired, SPD.vel, tConst, dt)
+                    if math.abs(speedHumanoid.WalkSpeed - SPD.smoothWalkSpeed) > 0.08 then
+                        speedHumanoid.WalkSpeed = SPD.smoothWalkSpeed
+                    end
                 end
 
                                                 if root and SPD.smoothWalkSpeed > BASE_SPEED + 8 then
@@ -1067,7 +1109,8 @@ local function speedSetupCharacter(char)
                             local cur = Vector3.new(v.X, 0, v.Z)
                             local along = cur:Dot(dir)
                             if along < SPD.smoothWalkSpeed * 0.88 then
-                                local add = dir * ((SPD.smoothWalkSpeed - math.max(along, 0)) * math.clamp(dt * 2.4, 0, 0.14))
+                                -- push nhẹ hơn (ít giật)
+                                local add = dir * ((SPD.smoothWalkSpeed - math.max(along, 0)) * math.clamp(dt * 1.6, 0, 0.10))
                                 local nv = cur + add
                                                                 local hmag = math.sqrt(nv.X * nv.X + nv.Z * nv.Z)
                                 local cap = SPD.smoothWalkSpeed * 1.02
@@ -1091,10 +1134,17 @@ local function speedSetupCharacter(char)
                 SPD.jumpStack = 0
 
                 local coilSp = SPEEDCFG.speedCoilWalk(currentTool)
+                -- noflick: speed chỉ trên không; dưới đất về BASE (hoặc coil) nhanh
                 local groundTarget = coilSp or BASE_SPEED
-                SPD.smoothWalkSpeed, SPD.vel = SPEEDCFG.damp(SPD.smoothWalkSpeed, groundTarget, SPD.vel, 0.20, dt)
-                if math.abs(speedHumanoid.WalkSpeed - SPD.smoothWalkSpeed) > 0.05 then
-                    speedHumanoid.WalkSpeed = math.max(groundTarget, SPD.smoothWalkSpeed)
+                if speedMode == "noflick" then
+                    SPD.smoothWalkSpeed = groundTarget
+                    SPD.vel = 0
+                    speedHumanoid.WalkSpeed = groundTarget
+                else
+                    SPD.smoothWalkSpeed, SPD.vel = SPEEDCFG.damp(SPD.smoothWalkSpeed, groundTarget, SPD.vel, 0.20, dt)
+                    if math.abs(speedHumanoid.WalkSpeed - SPD.smoothWalkSpeed) > 0.05 then
+                        speedHumanoid.WalkSpeed = math.max(groundTarget, SPD.smoothWalkSpeed)
+                    end
                 end
 
                                 if root and not speedEnabled then
@@ -1490,7 +1540,7 @@ local function rebuildBubbles(plr)
         pad.PaddingLeft = UDim.new(0, LS.Padding_X)
         pad.PaddingRight = UDim.new(0, LS.Padding_X)
 
-        -- classic tail under bubble (diamond) — only newest
+        -- classic tail under bubble (diamond) - only newest
         if age == 0 then
             b.tailHolder, b.tailDiamond = createTail(wrapper, b.height, 1)
         end
@@ -1593,7 +1643,7 @@ end
 
 local function initOldChat()
     if classicBubbleLoaded or chatGui then return end
-    -- old chat (classic bubble) @sabrine — no year label
+    -- old chat (classic bubble) @sabrine - no year label
     -- keep full modern chat window, hide 2026 bubble, load classic bubbles
     pcall(function()
         TextChatService.ChatWindowConfiguration.Enabled = true
@@ -1724,7 +1774,7 @@ local function initOldChat()
     end)
 end
 
--- OLD MIC (billboard) — 2 styles
+-- OLD MIC (billboard) - 2 styles
 local function clearMicBillboard()
     if micBillboard then pcall(function() micBillboard:Destroy() end); micBillboard = nil end
     local ch = player.Character
@@ -1977,7 +2027,7 @@ local function applyFog()
     Lighting.Ambient = FOG.color:Lerp(Color3.fromRGB(210, 220, 230), 0.2)
     Lighting.OutdoorAmbient = FOG.color:Lerp(Color3.fromRGB(220, 230, 240), 0.35)
 
-    -- atmosphere only if useAtm (default off — keep original atm)
+    -- atmosphere only if useAtm (default off - keep original atm)
     if FOG.useAtm and atm then
         atm.Density = math.clamp(FOG.density, 0, 1)
         atm.Offset = math.clamp(FOG.offset, 0, 1)
@@ -2318,12 +2368,12 @@ function UI.header(parent, order, text)
     l.TextXAlignment = Enum.TextXAlignment.Left
     l.TextYAlignment = Enum.TextYAlignment.Bottom
     l.Text = string.upper(text)
-    local tick = Instance.new("Frame", wrap)
-    tick.Size = UDim2.new(0, 2, 0, 10)
-    tick.Position = UDim2.new(0, 0, 1, -12)
-    tick.BackgroundColor3 = UI.accent
-    tick.BackgroundTransparency = 0.25
-    tick.BorderSizePixel = 0
+    local tickMark = Instance.new("Frame", wrap)
+    tickMark.Size = UDim2.new(0, 2, 0, 10)
+    tickMark.Position = UDim2.new(0, 0, 1, -12)
+    tickMark.BackgroundColor3 = UI.accent
+    tickMark.BackgroundTransparency = 0.25
+    tickMark.BorderSizePixel = 0
     return wrap
 end
 
@@ -2605,7 +2655,7 @@ function UI.separator(parent, order)
     return f
 end
 
-function UI.slider(parent, order, label, minV, maxV, curV, callback, tall)
+function UI.slider(parent, order, label, minV, maxV, curV, callback, tall, hideMinNumber)
     local h = tall and (isMobile and 72 or 78) or (isMobile and 54 or 58)
     local wrap = Instance.new("Frame")
     wrap.Size = UDim2.new(1, 0, 0, h)
@@ -2617,13 +2667,20 @@ function UI.slider(parent, order, label, minV, maxV, curV, callback, tall)
     st.Color = UI.line; st.Transparency = 0.55; st.Thickness = 1
     wrap.Parent = parent
 
+    local function formatLabel(v)
+        if hideMinNumber and v <= minV then
+            return label
+        end
+        return label .. ": " .. tostring(v)
+    end
+
     local lbl = Instance.new("TextLabel", wrap)
     lbl.BackgroundTransparency = 1
     lbl.Size = UDim2.new(1, -28, 0, tall and 22 or 18)
     lbl.Position = UDim2.new(0, 14, 0, tall and 6 or 4)
     lbl.Font = UI.font; lbl.TextSize = tall and 18 or 16; lbl.TextColor3 = UI.text
     lbl.TextXAlignment = Enum.TextXAlignment.Left
-    lbl.Text = label .. ": " .. tostring(curV)
+    lbl.Text = formatLabel(curV)
 
     local barH = tall and 10 or 6
     local barY = tall and 40 or 30
@@ -2664,7 +2721,7 @@ function UI.slider(parent, order, label, minV, maxV, curV, callback, tall)
         local v = math.floor(minV + (maxV - minV) * pos + 0.5)
         fill.Size = UDim2.new(pos, 0, 1, 0)
         kn.Position = UDim2.new(pos, 0, 0.5, 0)
-        lbl.Text = label .. ": " .. tostring(v)
+        lbl.Text = formatLabel(v)
         callback(v)
     end
     hit.InputBegan:Connect(function(i)
@@ -3021,6 +3078,7 @@ end
 
 -- panel size removed
 
+local function CNP_BuildIconSize()
 -- Mini icon size: Small / Medium / Large
 local iconSizeRow = Instance.new("Frame", uiScroll)
 iconSizeRow.Size = UDim2.new(1, -16, 0, 48)
@@ -3127,6 +3185,10 @@ for _, key in ipairs({"small", "medium", "large"}) do
     end)
 end
 
+end
+CNP_BuildIconSize()
+
+local function CNP_BuildBgCells()
 -- Background: one cell per option (Default + artists)
 local BG_LIST = {
     { id = nil,                 name = "Default" },
@@ -3218,6 +3280,9 @@ end
 -- default selected look
 setBgCellSelected(nil)
 
+end
+CNP_BuildBgCells()
+
 local function showTab(which)
     local main = which == "main"
     scroll.Visible = main
@@ -3291,7 +3356,7 @@ UI.toggle(scroll, 1.05, T("Floating Button", "Floating Button", "Floating Button
     end
 end)
 
--- Floating ♡ Speed ♡ ON/OFF (kéo được, theme panel) — ẩn mặc định
+-- Floating ♡ Speed ♡ ON/OFF (kéo được, theme panel) - ẩn mặc định
 do
     local floatGui = Instance.new("ScreenGui")
     floatGui.Name = "CNP_SpeedFloat"
@@ -3387,9 +3452,20 @@ do
     end)
 end
 
-UI.slider(scroll, 2, T("speed value", "giá trị tốc độ", "valor da velocidade"), 16, 1000, SPEED_VALUE, function(v)
-    SPEED_VALUE = v
-end, true)
+do
+    local function actualFromDisp(d)
+        d = math.clamp(tonumber(d) or 0, 0, 100)
+        return math.floor(120 + (d / 100) * (1000 - 120) + 0.5)
+    end
+    local function dispFromActual(a)
+        a = math.clamp(tonumber(a) or 120, 120, 1000)
+        return math.floor((a - 120) / (1000 - 120) * 100 + 0.5)
+    end
+    local initDisp = dispFromActual(SPEED_VALUE)
+    UI.slider(scroll, 2, T("speed value", "giá trị tốc độ", "valor da velocidade"), 0, 100, initDisp, function(d)
+        SPEED_VALUE = actualFromDisp(d)
+    end, true, true)
+end
 UI.switch(scroll, 2.1,
     T("mode", "chế độ", "modo"),
     T("no flick", "không flick", "sem flick"),
@@ -3412,7 +3488,7 @@ local function destroyHotbar()
     for _, c in ipairs(Hotbar.conns) do
         pcall(function() c:Disconnect() end)
     end
-    table.clear(Hotbar.conns)
+    for i = #Hotbar.conns, 1, -1 do Hotbar.conns[i] = nil end
     if Hotbar.gui then
         pcall(function() Hotbar.gui:Destroy() end)
         Hotbar.gui = nil
@@ -4401,14 +4477,161 @@ listGui.Name = "ListUserPanel"; listGui.ResetOnSpawn = false
 listGui.DisplayOrder = 2147483646; listGui.Parent = pg; listGui.Enabled = false
 
 local NAMES = {
-    "riquywz", "fifikamah", "iszaquiho", "totartoor", "caio021213", "jusahxz",
-    "erickpontes8087k", "yysnowzxz", "0Axyyhp", "d9rings", "lunapipoka",
-    "vyperion_gamer", "xXLok_DBXx", "ydedexzk", "0ysbell", "dgsxtz",
-    "MarcosYT224", "miko_yara22", "9dedoslula13", "v1ctorxxzc", "nick23ht",
-    "Miguelb2328p", "ilxNyxz", "florwerxz", "peixinkokkj", "XDBerna7",
-    "vencedor87", "28kxPuppy", "28kxlucaz", "29kxHar", "pdenadai",
-    "43dramalho", "jeremarcospr011", "biel975oi", "nnsochescrivere21", "lokis23162", "yoyok_felipe", "Guhtxk", "dezxql", "samantw540", "dezxql91", "l3nnon_blox", "0_crzxwy", "souruin_nomurder", "doraa2911", "soukaina9999999999", "28kxfrwd",
-    "Doumabr", "mm2_davz", "jerehzxs", "leyaldiecoole12", "kwwhhei", "flxyerz", "gb2013q8", "solit9de", "BALA_LOVE0KKJ",
+    "riquywz",
+    "fifikamah",
+    "iszaquiho",
+    "totartoor",
+    "caio021213",
+    "jusahxz",
+    "erickpontes8087k",
+    "yysnowzxz",
+    "0Axyyhp",
+    "d9rings",
+    "lunapipoka",
+    "vyperion_gamer",
+    "xXLok_DBXx",
+    "ydedexzk",
+    "0ysbell",
+    "dgsxtz",
+    "MarcosYT224",
+    "miko_yara22",
+    "9dedoslula13",
+    "v1ctorxxzc",
+    "nick23ht",
+    "Miguelb2328p",
+    "ilxNyxz",
+    "florwerxz",
+    "peixinkokkj",
+    "XDBerna7",
+    "vencedor87",
+    "28kxPuppy",
+    "28kxlucaz",
+    "29kxHar",
+    "pdenadai",
+    "43dramalho",
+    "jeremarcospr011",
+    "biel975oi",
+    "nnsochescrivere21",
+    "lokis23162",
+    "yoyok_felipe",
+    "Guhtxk",
+    "dezxql",
+    "samantw540",
+    "dezxql91",
+    "l3nnon_blox",
+    "0_crzxwy",
+    "souruin_nomurder",
+    "doraa2911",
+    "soukaina9999999999",
+    "28kxfrwd",
+    "Doumabr",
+    "mm2_davz",
+    "jerehzxs",
+    "leyaldiecoole12",
+    "kwwhhei",
+    "flxyerz",
+    "gb2013q8",
+    "solit9de",
+    "BALA_LOVE0KKJ",
+    "angelxlwr",
+    "07kaarxz",
+    "GUNFWSADR",
+    "IHI0LA",
+    "28kzpink",
+    "dedoslula13",
+    "0_viwx7",
+    "denislamichis",
+    "coconamal12",
+    "Kwh0Xz",
+    "ZooTeamBlox864",
+    "Fujiko100606",
+    "Yduhkxz",
+    "keppkill",
+    "vzllwq",
+    "enzo467373",
+    "porqueme990",
+    "antoniogleidsonblox",
+    "lyzxswz",
+    "j65ttt",
+    "tequinhof",
+    "cassi_wle",
+    "roqueiro123k",
+    "joushuoxz",
+    "keishy_cooper13",
+    "lczzql",
+    "samxqvz",
+    "yyarthurr",
+    "xuru2020",
+    "Flavzi",
+    "xkzcoby",
+    "0yxRohz",
+    "niina_X2",
+    "eriimxe",
+    "guisimone123",
+    "Viniv_gamer8707",
+    "arthur_lindo123456",
+    "iMathhxz",
+    "igor123adriel",
+    "M1nd_Mask",
+    "NCJM342",
+    "fylf8tfor",
+    "dnaxo_1018",
+    "ratybeibi",
+    "bielzindacocada",
+    "tortatoor",
+    "espiderman12781",
+    "julinha_ganev",
+    "EDUARDARYTY",
+    "y0llwz",
+    "thurfxz",
+    "MajjaOFC3z",
+    "exci6ted",
+    "tauahfhhgghggghfjh",
+    "Gustavoespadachin08",
+    "ITZ_pedrin73",
+    "kowerxx",
+    "12kgutinxz",
+    "Hey_vitor0",
+    "jordangamerofc22",
+    "sickwnre",
+    "https_s4ahh",
+    "Txrjoabe_23",
+    "Priv_Leo7",
+    "simplyxnicolas12",
+    "mael_roblox161",
+    "TobYT_roblox",
+    "massareco",
+    "0_maxwy",
+    "misonize",
+    "dznwql",
+    "Lunar_gui",
+    "xszrafaa",
+    "mathhzxs",
+    "yypaulo_x",
+    "vitorrzxs",
+    "Brattxsz",
+    "Shevvtt",
+    "lekilove1972",
+    "xkzben",
+    "sta4rzww",
+    "Illayy2",
+    "gigi2512p2",
+    "17kvixz",
+    "luhhwzl",
+    "rafaelgamer201387",
+    "luisangel9142",
+    "yluxhz",
+    "Benxzk10",
+    "Guuhszkn",
+    "MiirandaCry",
+    "4f0ns0_mm2",
+    "lvxusrz",
+    "vamp_sthe1",
+    "Willmary13623",
+    "Eu_nandox",
+    "zythurzfx",
+    "B1nnx",
+    "Ticimaezinha",
 }
 local TOTAL = #NAMES
 local TOTAL_OK = TOTAL
@@ -4571,7 +4794,7 @@ searchBox:GetPropertyChangedSignal("Text"):Connect(function()
     end
 end)
 
--- Teleport to player (list panel — click name to TP)
+-- Teleport to player (list panel - click name to TP)
 do
     local tpGui = Instance.new("ScreenGui")
     tpGui.Name = "CNP_TeleportPanel"
@@ -4730,7 +4953,7 @@ do
         end
     end
 
-    -- Luau may not have `continue` in all executors — rewrite loop without continue
+    -- Luau may not have `continue` in all executors - rewrite loop without continue
     -- (patch below if needed)
 
     refreshBtn.Activated:Connect(rebuildList)
@@ -4770,6 +4993,479 @@ UI.action(scroll, 62, T("old chat", "old chat", "old chat"), function()
         end)
     end
 end)
+
+-- Reticle Notice (MM2 body reticle + knife/shoot tips)
+do
+    local LocalizationService = game:GetService("LocalizationService")
+    local RN = {
+        active = false,
+        mode = nil, -- table | phone
+        conns = {},
+        guis = {},
+        gunTrack = {},
+        knifeTrack = {},
+        throwing = false,
+        throwUntil = 0,
+        loop = nil,
+    }
+
+    local RED_ID = "rbxassetid://115774421225973"
+    local WHITE_ID = "rbxassetid://99464872808246"
+    local BLUE_ID = "rbxassetid://137414799083140"
+    local HITBOX = Vector3.new(4, 6, 4)
+
+    local TEXT = {
+        knife = {
+            en = "Press equip and stand near someone to stab",
+            vi = "Bấm trang bị và đứng gần ai đó để đâm",
+            pt = "Equipe e fique perto de alguém para esfaquear",
+        },
+        shoot1 = {
+            en = "In 3rd person, tap a person to shoot",
+            vi = "Ở góc nhìn thứ 3, chạm vào người để bắn",
+            pt = "Em 3ª pessoa, toque em uma pessoa para atirar",
+        },
+        shoot2 = {
+            en = "In 1st person, aim and let go, then press shoot.",
+            vi = "Ở góc nhìn thứ 1, ngắm và thả ra, rồi bấm bắn.",
+            pt = "Em 1ª pessoa, mire e solte, depois pressione atirar.",
+        },
+        title = { en = "SELECT MODE", vi = "CHỌN MODE", pt = "SELECIONAR MODO" },
+        table = { en = "Table", vi = "Bàn", pt = "Mesa" },
+        phone = { en = "Phone", vi = "Điện thoại", pt = "Celular" },
+    }
+
+    local function rt(key)
+        local e = TEXT[key]
+        if not e then return key end
+        local lang = (LANG == "VI" and "vi") or (LANG == "BR" and "pt") or "en"
+        return e[lang] or e.en
+    end
+
+    local function disconnectAll()
+        for _, c in ipairs(RN.conns) do pcall(function() c:Disconnect() end) end
+        for i = #RN.conns, 1, -1 do RN.conns[i] = nil end
+        for _, g in ipairs(RN.guis) do pcall(function() g:Destroy() end) end
+        for i = #RN.guis, 1, -1 do RN.guis[i] = nil end
+        if RN.loop then pcall(function() RN.loop:Disconnect() end) RN.loop = nil end
+        for _, d in pairs(RN.gunTrack) do
+            if d.billboard then pcall(function() d.billboard:Destroy() end) end
+        end
+        for _, d in pairs(RN.knifeTrack) do
+            if d.billboard then pcall(function() d.billboard:Destroy() end) end
+        end
+        RN.gunTrack, RN.knifeTrack = {}, {}
+        RN.active, RN.mode = false, nil
+        for _, name in ipairs({"ModeSelectorPanel", "MM2_MMV_KnifeNotice", "MM2_MMV_ShootNotice"}) do
+            local g = pg:FindFirstChild(name)
+            if g then pcall(function() g:Destroy() end) end
+        end
+    end
+
+    local function rootOf(char)
+        if not char then return nil end
+        return char:FindFirstChild("HumanoidRootPart")
+            or char:FindFirstChild("UpperTorso")
+            or char:FindFirstChild("Torso")
+    end
+
+    local function toolNamed(container, names)
+        if not container then return false end
+        for _, it in ipairs(container:GetChildren()) do
+            if it:IsA("Tool") and names[it.Name] then return true end
+        end
+        return false
+    end
+
+    local function hasAny(names)
+        local char = player.Character
+        local bag = player:FindFirstChild("Backpack")
+        return toolNamed(char, names) or toolNamed(bag, names)
+    end
+
+    local function hasGun()
+        return hasAny({ Gun = true, Sheriff = true, Hero = true })
+            or hasAny({ gun = true }) -- fallback
+    end
+
+    local function hasKnife()
+        return hasAny({ Knife = true })
+    end
+
+    local function findToolKw(container, kw)
+        if not container then return nil end
+        for _, it in ipairs(container:GetChildren()) do
+            if it:IsA("Tool") and string.find(string.lower(it.Name), kw, 1, true) then
+                return it
+            end
+        end
+        return nil
+    end
+
+    local function localHasGun()
+        local char, bag = player.Character, player:FindFirstChild("Backpack")
+        return findToolKw(char, "gun") or findToolKw(bag, "gun")
+            or findToolKw(char, "sheriff") or findToolKw(bag, "sheriff")
+            or findToolKw(char, "hero") or findToolKw(bag, "hero")
+    end
+
+    local function localHasKnife()
+        local char, bag = player.Character, player:FindFirstChild("Backpack")
+        return findToolKw(char, "knife") or findToolKw(bag, "knife")
+    end
+
+    local function createNotice(cfg)
+        local gui = Instance.new("ScreenGui")
+        gui.Name = cfg.guiName
+        gui.ResetOnSpawn = false
+        gui.IgnoreGuiInset = true
+        gui.Parent = pg
+        local label = Instance.new("TextLabel")
+        label.Name = cfg.labelName
+        label.Size = cfg.size
+        label.Position = cfg.position
+        label.AnchorPoint = cfg.anchor
+        label.BackgroundTransparency = 1
+        label.Text = cfg.text
+        label.TextColor3 = Color3.new(1, 1, 1)
+        label.TextSize = 18
+        label.Font = Enum.Font.SourceSansBold
+        label.TextStrokeTransparency = 0.4
+        label.TextStrokeColor3 = Color3.new(0, 0, 0)
+        label.TextWrapped = true
+        if cfg.lineHeight then label.LineHeight = cfg.lineHeight end
+        label.Visible = false
+        label.Parent = gui
+        table.insert(RN.guis, gui)
+
+        local names = cfg.toolNames
+        local function visibleNow()
+            local char = player.Character
+            local bag = player:FindFirstChild("Backpack")
+            return toolNamed(char, names) or toolNamed(bag, names)
+        end
+        local function refresh()
+            label.Visible = visibleNow()
+        end
+        local function watch(container)
+            if not container then return end
+            table.insert(RN.conns, container.ChildAdded:Connect(refresh))
+            table.insert(RN.conns, container.ChildRemoved:Connect(refresh))
+        end
+        watch(player.Character)
+        watch(player:FindFirstChild("Backpack"))
+        table.insert(RN.conns, player.CharacterAdded:Connect(function(char)
+            task.wait(0.2)
+            watch(char)
+            watch(player:FindFirstChild("Backpack"))
+            refresh()
+        end))
+        refresh()
+        return label
+    end
+
+    local knifeLabel, shootLabel
+
+    local function runTableMode()
+        disconnectAll()
+        RN.active, RN.mode = true, "table"
+        knifeLabel = createNotice({
+            guiName = "MM2_MMV_KnifeNotice", labelName = "KnifeNoticeLabel",
+            text = rt("knife"),
+            size = UDim2.new(0, 450, 0, 30),
+            position = UDim2.new(0.5, 0, 1, -120),
+            anchor = Vector2.new(0.5, 1),
+            toolNames = { Knife = true },
+        })
+        shootLabel = createNotice({
+            guiName = "MM2_MMV_ShootNotice", labelName = "ShootNoticeLabel",
+            text = rt("shoot1") .. "\n" .. rt("shoot2"),
+            size = UDim2.new(0, 450, 0, 70),
+            position = UDim2.new(0.5, 0, 1, -80),
+            anchor = Vector2.new(0.5, 1),
+            lineHeight = 1.6,
+            toolNames = { Gun = true, Sheriff = true, Hero = true },
+        })
+        RN_startReticle()
+    end
+
+    local function runPhoneMode()
+        disconnectAll()
+        RN.active, RN.mode = true, "phone"
+        knifeLabel = createNotice({
+            guiName = "MM2_MMV_KnifeNotice", labelName = "KnifeNoticeLabel",
+            text = rt("knife"),
+            size = UDim2.new(0, 450, 0, 30),
+            position = UDim2.new(0.5, 0, 0, 2),
+            anchor = Vector2.new(0.5, 0),
+            toolNames = { Knife = true },
+        })
+        shootLabel = createNotice({
+            guiName = "MM2_MMV_ShootNotice", labelName = "ShootNoticeLabel",
+            text = rt("shoot1"),
+            size = UDim2.new(0, 350, 0, 30),
+            position = UDim2.new(0.5, 0, 0, 40),
+            anchor = Vector2.new(0.5, 0),
+            toolNames = { Gun = true, Sheriff = true, Hero = true },
+        })
+        RN_startReticle()
+    end
+
+    function RN_startReticle()
+        local function clearGui(root, name)
+            for _, ch in ipairs(root:GetChildren()) do
+                if ch.Name == name then ch:Destroy() end
+            end
+        end
+        local function attach(plr, char, isKnife)
+            if not char or plr == player then return end
+            local root = rootOf(char)
+            if not root then return end
+            local guiName = isKnife and "KnifeReticleGui" or "BodyReticleGui"
+            clearGui(root, guiName)
+            local bb = Instance.new("BillboardGui")
+            bb.Name = guiName
+            bb.Adornee = root
+            bb.Size = UDim2.new(10, 0, 10, 0)
+            bb.AlwaysOnTop = true
+            bb.MaxDistance = math.huge
+            bb.Enabled = false
+            bb.Parent = root
+            local img = Instance.new("ImageLabel")
+            img.AnchorPoint = Vector2.new(0.5, 0.5)
+            img.Position = UDim2.fromScale(0.5, 0.5)
+            img.Size = UDim2.fromScale(1, 1)
+            img.BackgroundTransparency = 1
+            img.Image = isKnife and BLUE_ID or RED_ID
+            img.ScaleType = Enum.ScaleType.Fit
+            img.Parent = bb
+            local data = { character = char, root = root, img = img, billboard = bb }
+            if isKnife then RN.knifeTrack[plr] = data else RN.gunTrack[plr] = data end
+        end
+        local function setup(plr)
+            if plr == player then return end
+            table.insert(RN.conns, plr.CharacterRemoving:Connect(function()
+                RN.gunTrack[plr] = nil
+                RN.knifeTrack[plr] = nil
+            end))
+            if plr.Character then
+                task.spawn(attach, plr, plr.Character, false)
+                task.spawn(attach, plr, plr.Character, true)
+            end
+            table.insert(RN.conns, plr.CharacterAdded:Connect(function(char)
+                task.wait(0.3)
+                attach(plr, char, false)
+                attach(plr, char, true)
+            end))
+        end
+        for _, plr in ipairs(Players:GetPlayers()) do setup(plr) end
+        table.insert(RN.conns, Players.PlayerAdded:Connect(setup))
+        table.insert(RN.conns, Players.PlayerRemoving:Connect(function(plr)
+            RN.gunTrack[plr] = nil
+            RN.knifeTrack[plr] = nil
+        end))
+
+        -- knife throw hook
+        task.spawn(function()
+            while RN.active do
+                task.wait(1)
+                local events = player:FindFirstChild("Events")
+                local knifeThrown = events and events:FindFirstChild("KnifeThrown")
+                if knifeThrown and not knifeThrown:GetAttribute("CNP_RN_Hook") then
+                    knifeThrown:SetAttribute("CNP_RN_Hook", true)
+                    if getconnections then
+                        pcall(function()
+                            for _, conn in pairs(getconnections(knifeThrown.OnClientEvent)) do
+                                local old = conn.Function
+                                if old then
+                                    conn:Disconnect()
+                                    knifeThrown.OnClientEvent:Connect(function(...)
+                                        RN.throwing = true
+                                        RN.throwUntil = tick() + 1.5
+                                        old(...)
+                                    end)
+                                end
+                            end
+                        end)
+                    end
+                end
+            end
+        end)
+
+        local function bodyParts(char)
+            local parts = {}
+            for _, d in ipairs(char:GetDescendants()) do
+                if d:IsA("BasePart") then
+                    local p, isTool = d.Parent, false
+                    while p and p ~= char do
+                        if p:IsA("Tool") then isTool = true break end
+                        p = p.Parent
+                    end
+                    if not isTool then table.insert(parts, d) end
+                end
+            end
+            return parts
+        end
+
+        local function hitboxTouch(targetChar)
+            local myRoot = rootOf(player.Character)
+            if not myRoot then return false end
+            local parts = bodyParts(targetChar)
+            if #parts == 0 then return false end
+            local params = OverlapParams.new()
+            params.FilterType = Enum.RaycastFilterType.Include
+            params.FilterDescendantsInstances = parts
+            params.MaxParts = 1
+            return #Workspace:GetPartBoundsInBox(myRoot.CFrame, HITBOX, params) > 0
+        end
+
+        local function visibility(targetRoot, targetChar)
+            local cam = Workspace.CurrentCamera
+            if not cam then return false, false end
+            local camPos = cam.CFrame.Position
+            local rp = RaycastParams.new()
+            rp.FilterType = Enum.RaycastFilterType.Exclude
+            rp.IgnoreWater = true
+            local ex = { cam }
+            if player.Character then table.insert(ex, player.Character) end
+            if targetChar then table.insert(ex, targetChar) end
+            rp.FilterDescendantsInstances = ex
+
+            local anyVis, blockedTool = false, false
+            local camCF = cam.CFrame
+            local pts = {
+                targetRoot.Position,
+                targetRoot.Position + camCF.UpVector * 0.6,
+                targetRoot.Position - camCF.UpVector * 0.5,
+                targetRoot.Position - camCF.RightVector * 0.4,
+                targetRoot.Position + camCF.RightVector * 0.4,
+            }
+            for _, pt in ipairs(pts) do
+                local delta = pt - camPos
+                if delta.Magnitude > 0.1 then
+                    local dir = delta.Unit * (delta.Magnitude - 0.15)
+                    local r1 = Workspace:Raycast(camPos, dir, rp)
+                    if (not r1) or (r1.Instance.Transparency >= 0.98) then
+                        anyVis = true
+                    end
+                end
+            end
+            return anyVis, blockedTool
+        end
+
+        if RN.loop then RN.loop:Disconnect() end
+        RN.loop = RunService.RenderStepped:Connect(function()
+            if not RN.active then return end
+            if RN.throwing and tick() > RN.throwUntil then RN.throwing = false end
+            local gunOn = localHasGun()
+            local knifeOn = localHasKnife()
+
+            for plr, data in pairs(RN.gunTrack) do
+                if plr.Parent and data.root and data.root.Parent and data.billboard and data.billboard.Parent then
+                    if not gunOn then
+                        data.billboard.Enabled = false
+                    else
+                        local vis = select(1, visibility(data.root, data.character))
+                        if not vis then
+                            data.billboard.Enabled = false
+                        else
+                            data.billboard.Enabled = true
+                            data.img.Image = hitboxTouch(data.character) and WHITE_ID or RED_ID
+                        end
+                    end
+                end
+            end
+            for plr, data in pairs(RN.knifeTrack) do
+                if plr.Parent and data.root and data.root.Parent and data.billboard and data.billboard.Parent then
+                    if not knifeOn or not RN.throwing then
+                        data.billboard.Enabled = false
+                    else
+                        local vis = select(1, visibility(data.root, data.character))
+                        if not vis then
+                            data.billboard.Enabled = false
+                        else
+                            data.billboard.Enabled = true
+                            data.img.Image = hitboxTouch(data.character) and WHITE_ID or BLUE_ID
+                        end
+                    end
+                end
+            end
+        end)
+    end
+
+    local function openModePanel()
+        for _, name in ipairs({"ModeSelectorPanel"}) do
+            local g = pg:FindFirstChild(name)
+            if g then g:Destroy() end
+        end
+        local panelGui = Instance.new("ScreenGui")
+        panelGui.Name = "ModeSelectorPanel"
+        panelGui.ResetOnSpawn = false
+        panelGui.DisplayOrder = 1000
+        panelGui.IgnoreGuiInset = true
+        panelGui.Parent = pg
+        table.insert(RN.guis, panelGui)
+
+        local overlay = Instance.new("Frame", panelGui)
+        overlay.Size = UDim2.fromScale(1, 1)
+        overlay.BackgroundColor3 = Color3.new(0, 0, 0)
+        overlay.BackgroundTransparency = 0.35
+        overlay.BorderSizePixel = 0
+        overlay.Active = true
+
+        local box = Instance.new("Frame", overlay)
+        box.Size = UDim2.fromOffset(420, 200)
+        box.Position = UDim2.fromScale(0.5, 0.5)
+        box.AnchorPoint = Vector2.new(0.5, 0.5)
+        box.BackgroundColor3 = UI.bg
+        box.BorderSizePixel = 0
+        Instance.new("UICorner", box).CornerRadius = UDim.new(0, 16)
+        local st = Instance.new("UIStroke", box)
+        st.Color = UI.accent
+        st.Thickness = 1.5
+
+        local title = Instance.new("TextLabel", box)
+        title.Size = UDim2.new(1, 0, 0, 44)
+        title.Position = UDim2.fromOffset(0, 14)
+        title.BackgroundTransparency = 1
+        title.Text = rt("title")
+        title.TextColor3 = UI.accent
+        title.TextSize = 22
+        title.Font = UI.titleFont
+
+        local function mk(txt, xScale, color, fn)
+            local btn = Instance.new("TextButton", box)
+            btn.Size = UDim2.fromOffset(160, 70)
+            btn.Position = UDim2.new(xScale, 0, 0, 90)
+            btn.BackgroundColor3 = color
+            btn.Text = txt
+            btn.TextColor3 = Color3.new(1, 1, 1)
+            btn.TextSize = 18
+            btn.Font = UI.titleFont
+            btn.BorderSizePixel = 0
+            Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 12)
+            btn.Activated:Connect(fn)
+            return btn
+        end
+        mk(rt("table"), 0.1, Color3.fromRGB(255, 120, 160), function()
+            pcall(function() panelGui:Destroy() end)
+            runTableMode()
+        end)
+        mk(rt("phone"), 0.52, Color3.fromRGB(255, 105, 150), function()
+            pcall(function() panelGui:Destroy() end)
+            runPhoneMode()
+        end)
+    end
+
+    UI.action(scroll, 63, T("reticle notice", "reticle notice", "reticle notice"), function()
+        if RN.active then
+            disconnectAll()
+        else
+            openModePanel()
+        end
+    end)
+end
+
 -- ESP @sabrine | name + role color + invisible + dropped gun
 -- Knife=red Gun=blue NoWeapon=green | AlwaysOnTop
 do
@@ -6709,7 +7405,7 @@ local function launchOut()
     lastJumpTime = tick()
     pcall(function() hum:ChangeState(Enum.HumanoidStateType.Freefall) end)
     local bv = Instance.new("BodyVelocity")
-    bv.MaxForce = Vector3.new(0, math.huge, 0) -- only vertical — less fling
+    bv.MaxForce = Vector3.new(0, math.huge, 0) -- only vertical - less fling
     bv.Velocity = Vector3.new(0, power, 0)
     bv.Parent = root
     task.delay(0.15, function() if bv then bv:Destroy() end end)
@@ -7312,7 +8008,7 @@ local function openKeyPanel()
     -- key system removed
 end
 
--- không đóng khi bấm ra ngoài / nút x — chỉ đóng khi nhập đúng hoặc sai key
+-- không đóng khi bấm ra ngoài / nút x - chỉ đóng khi nhập đúng hoặc sai key
 closeKey.Visible = false
 dim.Active = true
 local gearGui = Instance.new("ScreenGui")
@@ -8675,7 +9371,7 @@ do
         OriginalByBeam[beam] = st
     end
 
-    -- shot beams live under Workspace (e.g. Workspace.Part.Beam) — color only, never force glow/width
+    -- shot beams live under Workspace (e.g. Workspace.Part.Beam) - color only, never force glow/width
     local function isCharacterBeam(beam)
         local char = player.Character
         return char and beam:IsDescendantOf(char)
@@ -8715,7 +9411,7 @@ do
 
         -- width from gun beam (do not force size) | EN/VI/BR: keep native beam size
         if not onChar then return end
-        -- no glow button — keep native emission; color only
+        -- no glow button - keep native emission; color only
         beam.LightEmission = beam.LightEmission
         local ob = OriginalByBeam[beam]
         SetBrightness(beam, (ob and ob.Brightness) or BaseBrightness)
@@ -8879,7 +9575,7 @@ do
         btn.BackgroundColor3 = on and onColor or Color3.fromRGB(40, 58, 48)
     end
 
-    NeonEnabled = false -- neon/glow removed — beam size follows gun
+    NeonEnabled = false -- neon/glow removed - beam size follows gun
     -- Glow button removed | EN/VI/BR: no glow toggle
 
     Track(CloseBtn.MouseButton1Click:Connect(function()
